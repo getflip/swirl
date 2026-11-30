@@ -2744,6 +2744,14 @@ export namespace Components {
          */
         "size": SwirlIconSize;
     }
+    interface SwirlIconPalette {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size": SwirlIconSize;
+    }
     interface SwirlIconPasskey {
         "color"?: SwirlIconColor1;
         "label"?: string;
@@ -7949,6 +7957,12 @@ declare global {
         prototype: HTMLSwirlIconOpenInNewElement;
         new (): HTMLSwirlIconOpenInNewElement;
     };
+    interface HTMLSwirlIconPaletteElement extends Components.SwirlIconPalette, HTMLStencilElement {
+    }
+    var HTMLSwirlIconPaletteElement: {
+        prototype: HTMLSwirlIconPaletteElement;
+        new (): HTMLSwirlIconPaletteElement;
+    };
     interface HTMLSwirlIconPasskeyElement extends Components.SwirlIconPasskey, HTMLStencilElement {
     }
     var HTMLSwirlIconPasskeyElement: {
@@ -10551,6 +10565,7 @@ declare global {
         "swirl-icon-notifications-off": HTMLSwirlIconNotificationsOffElement;
         "swirl-icon-open-in-full": HTMLSwirlIconOpenInFullElement;
         "swirl-icon-open-in-new": HTMLSwirlIconOpenInNewElement;
+        "swirl-icon-palette": HTMLSwirlIconPaletteElement;
         "swirl-icon-passkey": HTMLSwirlIconPasskeyElement;
         "swirl-icon-password": HTMLSwirlIconPasswordElement;
         "swirl-icon-patient-list": HTMLSwirlIconPatientListElement;
@@ -13381,6 +13396,14 @@ declare namespace LocalJSX {
         "size"?: SwirlIconSize;
     }
     interface SwirlIconOpenInNew {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size"?: SwirlIconSize;
+    }
+    interface SwirlIconPalette {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -17958,6 +17981,11 @@ declare namespace LocalJSX {
         "label": string;
         "size": SwirlIconSize;
     }
+    interface SwirlIconPaletteAttributes {
+        "color": SwirlIconColor;
+        "label": string;
+        "size": SwirlIconSize;
+    }
     interface SwirlIconPasskeyAttributes {
         "color": SwirlIconColor;
         "label": string;
@@ -19757,6 +19785,7 @@ declare namespace LocalJSX {
         "swirl-icon-notifications-off": Omit<SwirlIconNotificationsOff, keyof SwirlIconNotificationsOffAttributes> & { [K in keyof SwirlIconNotificationsOff & keyof SwirlIconNotificationsOffAttributes]?: SwirlIconNotificationsOff[K] } & { [K in keyof SwirlIconNotificationsOff & keyof SwirlIconNotificationsOffAttributes as `attr:${K}`]?: SwirlIconNotificationsOffAttributes[K] } & { [K in keyof SwirlIconNotificationsOff & keyof SwirlIconNotificationsOffAttributes as `prop:${K}`]?: SwirlIconNotificationsOff[K] };
         "swirl-icon-open-in-full": Omit<SwirlIconOpenInFull, keyof SwirlIconOpenInFullAttributes> & { [K in keyof SwirlIconOpenInFull & keyof SwirlIconOpenInFullAttributes]?: SwirlIconOpenInFull[K] } & { [K in keyof SwirlIconOpenInFull & keyof SwirlIconOpenInFullAttributes as `attr:${K}`]?: SwirlIconOpenInFullAttributes[K] } & { [K in keyof SwirlIconOpenInFull & keyof SwirlIconOpenInFullAttributes as `prop:${K}`]?: SwirlIconOpenInFull[K] };
         "swirl-icon-open-in-new": Omit<SwirlIconOpenInNew, keyof SwirlIconOpenInNewAttributes> & { [K in keyof SwirlIconOpenInNew & keyof SwirlIconOpenInNewAttributes]?: SwirlIconOpenInNew[K] } & { [K in keyof SwirlIconOpenInNew & keyof SwirlIconOpenInNewAttributes as `attr:${K}`]?: SwirlIconOpenInNewAttributes[K] } & { [K in keyof SwirlIconOpenInNew & keyof SwirlIconOpenInNewAttributes as `prop:${K}`]?: SwirlIconOpenInNew[K] };
+        "swirl-icon-palette": Omit<SwirlIconPalette, keyof SwirlIconPaletteAttributes> & { [K in keyof SwirlIconPalette & keyof SwirlIconPaletteAttributes]?: SwirlIconPalette[K] } & { [K in keyof SwirlIconPalette & keyof SwirlIconPaletteAttributes as `attr:${K}`]?: SwirlIconPaletteAttributes[K] } & { [K in keyof SwirlIconPalette & keyof SwirlIconPaletteAttributes as `prop:${K}`]?: SwirlIconPalette[K] };
         "swirl-icon-passkey": Omit<SwirlIconPasskey, keyof SwirlIconPasskeyAttributes> & { [K in keyof SwirlIconPasskey & keyof SwirlIconPasskeyAttributes]?: SwirlIconPasskey[K] } & { [K in keyof SwirlIconPasskey & keyof SwirlIconPasskeyAttributes as `attr:${K}`]?: SwirlIconPasskeyAttributes[K] } & { [K in keyof SwirlIconPasskey & keyof SwirlIconPasskeyAttributes as `prop:${K}`]?: SwirlIconPasskey[K] };
         "swirl-icon-password": Omit<SwirlIconPassword, keyof SwirlIconPasswordAttributes> & { [K in keyof SwirlIconPassword & keyof SwirlIconPasswordAttributes]?: SwirlIconPassword[K] } & { [K in keyof SwirlIconPassword & keyof SwirlIconPasswordAttributes as `attr:${K}`]?: SwirlIconPasswordAttributes[K] } & { [K in keyof SwirlIconPassword & keyof SwirlIconPasswordAttributes as `prop:${K}`]?: SwirlIconPassword[K] };
         "swirl-icon-patient-list": Omit<SwirlIconPatientList, keyof SwirlIconPatientListAttributes> & { [K in keyof SwirlIconPatientList & keyof SwirlIconPatientListAttributes]?: SwirlIconPatientList[K] } & { [K in keyof SwirlIconPatientList & keyof SwirlIconPatientListAttributes as `attr:${K}`]?: SwirlIconPatientListAttributes[K] } & { [K in keyof SwirlIconPatientList & keyof SwirlIconPatientListAttributes as `prop:${K}`]?: SwirlIconPatientList[K] };
@@ -20323,6 +20352,7 @@ declare module "@stencil/core" {
             "swirl-icon-notifications-off": LocalJSX.IntrinsicElements["swirl-icon-notifications-off"] & JSXBase.HTMLAttributes<HTMLSwirlIconNotificationsOffElement>;
             "swirl-icon-open-in-full": LocalJSX.IntrinsicElements["swirl-icon-open-in-full"] & JSXBase.HTMLAttributes<HTMLSwirlIconOpenInFullElement>;
             "swirl-icon-open-in-new": LocalJSX.IntrinsicElements["swirl-icon-open-in-new"] & JSXBase.HTMLAttributes<HTMLSwirlIconOpenInNewElement>;
+            "swirl-icon-palette": LocalJSX.IntrinsicElements["swirl-icon-palette"] & JSXBase.HTMLAttributes<HTMLSwirlIconPaletteElement>;
             "swirl-icon-passkey": LocalJSX.IntrinsicElements["swirl-icon-passkey"] & JSXBase.HTMLAttributes<HTMLSwirlIconPasskeyElement>;
             "swirl-icon-password": LocalJSX.IntrinsicElements["swirl-icon-password"] & JSXBase.HTMLAttributes<HTMLSwirlIconPasswordElement>;
             "swirl-icon-patient-list": LocalJSX.IntrinsicElements["swirl-icon-patient-list"] & JSXBase.HTMLAttributes<HTMLSwirlIconPatientListElement>;
