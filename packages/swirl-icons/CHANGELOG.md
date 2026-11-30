@@ -1,5 +1,14 @@
 # @getflip/swirl-icons
 
+## 0.101.0
+
+### Minor Changes
+
+- [#1861](https://github.com/getflip/swirl/pull/1861)
+  [`846ab5a1d`](https://github.com/getflip/swirl/commit/846ab5a1de3af233c65e1fbda6a4f402a69448b8)
+  Thanks [@joseabernardes](https://github.com/joseabernardes)! - Add podcast
+  icon
+
 ## 0.100.0
 
 ### Minor Changes
