@@ -2896,6 +2896,14 @@ export namespace Components {
          */
         "size": SwirlIconSize;
     }
+    interface SwirlIconPodcast {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size": SwirlIconSize;
+    }
     interface SwirlIconPoll {
         "color"?: SwirlIconColor1;
         "label"?: string;
@@ -8071,6 +8079,12 @@ declare global {
         prototype: HTMLSwirlIconPlayArrowElement;
         new (): HTMLSwirlIconPlayArrowElement;
     };
+    interface HTMLSwirlIconPodcastElement extends Components.SwirlIconPodcast, HTMLStencilElement {
+    }
+    var HTMLSwirlIconPodcastElement: {
+        prototype: HTMLSwirlIconPodcastElement;
+        new (): HTMLSwirlIconPodcastElement;
+    };
     interface HTMLSwirlIconPollElement extends Components.SwirlIconPoll, HTMLStencilElement {
     }
     var HTMLSwirlIconPollElement: {
@@ -10584,6 +10598,7 @@ declare global {
         "swirl-icon-pin-off": HTMLSwirlIconPinOffElement;
         "swirl-icon-place": HTMLSwirlIconPlaceElement;
         "swirl-icon-play-arrow": HTMLSwirlIconPlayArrowElement;
+        "swirl-icon-podcast": HTMLSwirlIconPodcastElement;
         "swirl-icon-poll": HTMLSwirlIconPollElement;
         "swirl-icon-post-approval": HTMLSwirlIconPostApprovalElement;
         "swirl-icon-present": HTMLSwirlIconPresentElement;
@@ -13548,6 +13563,14 @@ declare namespace LocalJSX {
         "size"?: SwirlIconSize;
     }
     interface SwirlIconPlayArrow {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size"?: SwirlIconSize;
+    }
+    interface SwirlIconPodcast {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -18076,6 +18099,11 @@ declare namespace LocalJSX {
         "label": string;
         "size": SwirlIconSize;
     }
+    interface SwirlIconPodcastAttributes {
+        "color": SwirlIconColor;
+        "label": string;
+        "size": SwirlIconSize;
+    }
     interface SwirlIconPollAttributes {
         "color": SwirlIconColor;
         "label": string;
@@ -19804,6 +19832,7 @@ declare namespace LocalJSX {
         "swirl-icon-pin-off": Omit<SwirlIconPinOff, keyof SwirlIconPinOffAttributes> & { [K in keyof SwirlIconPinOff & keyof SwirlIconPinOffAttributes]?: SwirlIconPinOff[K] } & { [K in keyof SwirlIconPinOff & keyof SwirlIconPinOffAttributes as `attr:${K}`]?: SwirlIconPinOffAttributes[K] } & { [K in keyof SwirlIconPinOff & keyof SwirlIconPinOffAttributes as `prop:${K}`]?: SwirlIconPinOff[K] };
         "swirl-icon-place": Omit<SwirlIconPlace, keyof SwirlIconPlaceAttributes> & { [K in keyof SwirlIconPlace & keyof SwirlIconPlaceAttributes]?: SwirlIconPlace[K] } & { [K in keyof SwirlIconPlace & keyof SwirlIconPlaceAttributes as `attr:${K}`]?: SwirlIconPlaceAttributes[K] } & { [K in keyof SwirlIconPlace & keyof SwirlIconPlaceAttributes as `prop:${K}`]?: SwirlIconPlace[K] };
         "swirl-icon-play-arrow": Omit<SwirlIconPlayArrow, keyof SwirlIconPlayArrowAttributes> & { [K in keyof SwirlIconPlayArrow & keyof SwirlIconPlayArrowAttributes]?: SwirlIconPlayArrow[K] } & { [K in keyof SwirlIconPlayArrow & keyof SwirlIconPlayArrowAttributes as `attr:${K}`]?: SwirlIconPlayArrowAttributes[K] } & { [K in keyof SwirlIconPlayArrow & keyof SwirlIconPlayArrowAttributes as `prop:${K}`]?: SwirlIconPlayArrow[K] };
+        "swirl-icon-podcast": Omit<SwirlIconPodcast, keyof SwirlIconPodcastAttributes> & { [K in keyof SwirlIconPodcast & keyof SwirlIconPodcastAttributes]?: SwirlIconPodcast[K] } & { [K in keyof SwirlIconPodcast & keyof SwirlIconPodcastAttributes as `attr:${K}`]?: SwirlIconPodcastAttributes[K] } & { [K in keyof SwirlIconPodcast & keyof SwirlIconPodcastAttributes as `prop:${K}`]?: SwirlIconPodcast[K] };
         "swirl-icon-poll": Omit<SwirlIconPoll, keyof SwirlIconPollAttributes> & { [K in keyof SwirlIconPoll & keyof SwirlIconPollAttributes]?: SwirlIconPoll[K] } & { [K in keyof SwirlIconPoll & keyof SwirlIconPollAttributes as `attr:${K}`]?: SwirlIconPollAttributes[K] } & { [K in keyof SwirlIconPoll & keyof SwirlIconPollAttributes as `prop:${K}`]?: SwirlIconPoll[K] };
         "swirl-icon-post-approval": Omit<SwirlIconPostApproval, keyof SwirlIconPostApprovalAttributes> & { [K in keyof SwirlIconPostApproval & keyof SwirlIconPostApprovalAttributes]?: SwirlIconPostApproval[K] } & { [K in keyof SwirlIconPostApproval & keyof SwirlIconPostApprovalAttributes as `attr:${K}`]?: SwirlIconPostApprovalAttributes[K] } & { [K in keyof SwirlIconPostApproval & keyof SwirlIconPostApprovalAttributes as `prop:${K}`]?: SwirlIconPostApproval[K] };
         "swirl-icon-present": Omit<SwirlIconPresent, keyof SwirlIconPresentAttributes> & { [K in keyof SwirlIconPresent & keyof SwirlIconPresentAttributes]?: SwirlIconPresent[K] } & { [K in keyof SwirlIconPresent & keyof SwirlIconPresentAttributes as `attr:${K}`]?: SwirlIconPresentAttributes[K] } & { [K in keyof SwirlIconPresent & keyof SwirlIconPresentAttributes as `prop:${K}`]?: SwirlIconPresent[K] };
@@ -20371,6 +20400,7 @@ declare module "@stencil/core" {
             "swirl-icon-pin-off": LocalJSX.IntrinsicElements["swirl-icon-pin-off"] & JSXBase.HTMLAttributes<HTMLSwirlIconPinOffElement>;
             "swirl-icon-place": LocalJSX.IntrinsicElements["swirl-icon-place"] & JSXBase.HTMLAttributes<HTMLSwirlIconPlaceElement>;
             "swirl-icon-play-arrow": LocalJSX.IntrinsicElements["swirl-icon-play-arrow"] & JSXBase.HTMLAttributes<HTMLSwirlIconPlayArrowElement>;
+            "swirl-icon-podcast": LocalJSX.IntrinsicElements["swirl-icon-podcast"] & JSXBase.HTMLAttributes<HTMLSwirlIconPodcastElement>;
             "swirl-icon-poll": LocalJSX.IntrinsicElements["swirl-icon-poll"] & JSXBase.HTMLAttributes<HTMLSwirlIconPollElement>;
             "swirl-icon-post-approval": LocalJSX.IntrinsicElements["swirl-icon-post-approval"] & JSXBase.HTMLAttributes<HTMLSwirlIconPostApprovalElement>;
             "swirl-icon-present": LocalJSX.IntrinsicElements["swirl-icon-present"] & JSXBase.HTMLAttributes<HTMLSwirlIconPresentElement>;
