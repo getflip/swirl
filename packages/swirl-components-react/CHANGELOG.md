@@ -1,5 +1,20 @@
 # @getflip/swirl-components-react
 
+## 0.543.0
+
+### Minor Changes
+
+- [#1861](https://github.com/getflip/swirl/pull/1861)
+  [`846ab5a1d`](https://github.com/getflip/swirl/commit/846ab5a1de3af233c65e1fbda6a4f402a69448b8)
+  Thanks [@joseabernardes](https://github.com/joseabernardes)! - Add podcast
+  icon
+
+### Patch Changes
+
+- Updated dependencies
+  [[`846ab5a1d`](https://github.com/getflip/swirl/commit/846ab5a1de3af233c65e1fbda6a4f402a69448b8)]:
+  - @getflip/swirl-components@0.543.0
+
 ## 0.542.0
 
 ### Minor Changes
