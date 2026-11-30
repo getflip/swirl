@@ -1,5 +1,14 @@
 # @getflip/swirl-icons
 
+## 0.100.0
+
+### Minor Changes
+
+- [#1859](https://github.com/getflip/swirl/pull/1859)
+  [`51afeb339`](https://github.com/getflip/swirl/commit/51afeb339c097df4426dcb380927aa4445e5d154)
+  Thanks [@matvlaovi-flip](https://github.com/matvlaovi-flip)! - Add palette
+  icon
+
 ## 0.99.0
 
 ### Minor Changes

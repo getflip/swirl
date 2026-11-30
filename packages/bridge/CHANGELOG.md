@@ -1,5 +1,12 @@
 # @getflip/bridge
 
+## 0.12.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @getflip/swirl-components@0.542.0
+
 ## 0.12.4
 
 ### Patch Changes
