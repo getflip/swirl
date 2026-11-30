@@ -1,5 +1,19 @@
 # @getflip/swirl-components-angular
 
+## 0.542.0
+
+### Minor Changes
+
+- [#1859](https://github.com/getflip/swirl/pull/1859)
+  [`51afeb339`](https://github.com/getflip/swirl/commit/51afeb339c097df4426dcb380927aa4445e5d154)
+  Thanks [@matvlaovi-flip](https://github.com/matvlaovi-flip)! - Add palette
+  icon
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @getflip/swirl-components@0.542.0
+
 ## 0.541.0
 
 ### Minor Changes
