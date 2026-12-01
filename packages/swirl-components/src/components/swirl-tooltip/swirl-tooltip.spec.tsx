@@ -193,4 +193,61 @@ describe("swirl-tooltip", () => {
       page.root.shadowRoot.querySelector("tooltip--intent-primary")
     ).toBeDefined();
   });
+
+  describe("content rendering", () => {
+    const markup = `<b>x</b><img src="x" onerror="window.__swirlTooltipXss = 1">`;
+
+    const showTooltip = async (page) => {
+      const referenceEl = page.root.shadowRoot.querySelector(
+        ".tooltip__reference"
+      ) as HTMLElement;
+
+      referenceEl.matches = jest.fn(() => true);
+      referenceEl.dispatchEvent(new FocusEvent("focusin"));
+
+      await page.waitForChanges();
+      await new Promise((resolve) => setTimeout(resolve));
+      await page.waitForChanges();
+
+      return page.root.shadowRoot.querySelector(
+        ".tooltip__content"
+      ) as HTMLElement;
+    };
+
+    afterEach(() => {
+      delete (window as any).__swirlTooltipXss;
+    });
+
+    it("renders content as plain text by default", async () => {
+      const page = await newSpecPage({
+        components: [SwirlTooltip],
+        html: `<swirl-tooltip delay="0"><swirl-button label="Trigger"></swirl-button></swirl-tooltip>`,
+      });
+
+      page.root.content = markup;
+      await page.waitForChanges();
+
+      const contentEl = await showTooltip(page);
+
+      expect(contentEl.querySelector("b")).toBeNull();
+      expect(contentEl.querySelector("img")).toBeNull();
+      expect(contentEl.textContent).toBe(markup);
+      expect((window as any).__swirlTooltipXss).toBeUndefined();
+    });
+
+    it("renders content as HTML with allowHtml", async () => {
+      const page = await newSpecPage({
+        components: [SwirlTooltip],
+        html: `<swirl-tooltip allow-html="true" delay="0"><swirl-button label="Trigger"></swirl-button></swirl-tooltip>`,
+      });
+
+      page.root.content = "<b>x</b> text";
+      await page.waitForChanges();
+
+      const contentEl = await showTooltip(page);
+
+      expect(contentEl.querySelector("b")?.textContent).toBe("x");
+      expect(contentEl.textContent).toBe("x text");
+    });
+  });
 });

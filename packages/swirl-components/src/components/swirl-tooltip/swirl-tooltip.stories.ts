@@ -37,6 +37,14 @@ const Template = (args) => {
 export const SwirlTooltip = Template.bind({});
 
 SwirlTooltip.args = {
+  content: `Lorem ipsum dolor sit amet, contetur sadipscing.`,
+  position: "top",
+};
+
+export const WithHtml = Template.bind({});
+
+WithHtml.args = {
+  allowHtml: true,
   content: `<strong>NEW:</strong> Lorem ipsum dolor sit amet, contetur sadipscing.`,
   position: "top",
 };

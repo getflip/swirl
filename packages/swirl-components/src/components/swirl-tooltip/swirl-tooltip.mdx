@@ -25,6 +25,24 @@ to an element.
 </swirl-tooltip>`}
 />
 
+## HTML content
+
+The `content` prop renders as plain text by default. Markup like
+`<strong>` shows up as literal text. To render HTML, set `allow-html`
+(`allowHtml`).
+
+Only pass HTML you control. If HTML content includes user data (names, titles,
+messages), escape or sanitize that data first. Otherwise the tooltip can run
+injected scripts.
+
+<Canvas of={Stories.WithHtml}></Canvas>
+
+<Source
+  code={`<swirl-tooltip allow-html="true" content="<strong>NEW:</strong> Lorem ipsum dolor sit amet." position="top">
+    <swirl-button label="Hover or focus me"></swirl-button>
+</swirl-tooltip>`}
+/>
+
 ## Related components
 
 No related components.
