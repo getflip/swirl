@@ -1,5 +1,15 @@
 # @getflip/swirl-components
 
+## 0.544.0
+
+### Minor Changes
+
+- [#1863](https://github.com/getflip/swirl/pull/1863)
+  [`14cfeba11`](https://github.com/getflip/swirl/commit/14cfeba11487d887a2a1cca1785c4b684d9cb083)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - BREAKING: swirl-tooltip now
+  renders `content` as plain text. Set the new `allowHtml` prop to render HTML,
+  and escape any user data in HTML content.
+
 ## 0.543.0
 
 ### Minor Changes
