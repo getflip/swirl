@@ -27813,6 +27813,10 @@
           "description": ""
         },
         {
+          "name": "allow-html",
+          "description": ""
+        },
+        {
           "name": "content",
           "description": ""
         },

@@ -5905,6 +5905,7 @@ export namespace Components {
           * @default true
          */
         "active": boolean;
+        "allowHtml"?: boolean;
         "content": string;
         /**
           * @default 200
@@ -16485,6 +16486,7 @@ declare namespace LocalJSX {
           * @default true
          */
         "active"?: boolean;
+        "allowHtml"?: boolean;
         "content": string;
         /**
           * @default 200
@@ -19534,6 +19536,7 @@ declare namespace LocalJSX {
     }
     interface SwirlTooltipAttributes {
         "active": boolean;
+        "allowHtml": boolean;
         "content": string;
         "delay": number;
         "enableFlip": boolean;

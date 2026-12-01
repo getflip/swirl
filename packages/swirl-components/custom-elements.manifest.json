@@ -66250,6 +66250,13 @@
               "fieldName": "active"
             },
             {
+              "name": "allow-html",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "allowHtml"
+            },
+            {
               "name": "content",
               "type": {
                 "text": "string"
@@ -66330,6 +66337,15 @@
               "default": "true",
               "readonly": true,
               "attribute": "active"
+            },
+            {
+              "kind": "field",
+              "name": "allowHtml",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "attribute": "allow-html"
             },
             {
               "kind": "field",
