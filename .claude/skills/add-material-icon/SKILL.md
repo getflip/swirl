@@ -13,9 +13,9 @@ description:
 Input: a Material Symbols name in snake_case, as shown on
 https://fonts.google.com/icons, optionally "filled".
 
-**Never write to `packages/swirl-icons/icons/` before the human has explicitly
-approved the icon in this conversation.** Running unattended, with nobody to
-ask, means: prepare the preview, report it, and stop.
+**Never add an icon before the human has explicitly approved it in this
+conversation.** Running unattended, with nobody to ask, means: report the
+proposed icon and name, and stop.
 
 ## 1. Choose the Swirl name
 
@@ -25,32 +25,31 @@ ask, means: prepare the preview, report it, and stop.
 - Check `packages/swirl-icons/icons/` for the name and for an existing icon of
   the same meaning under another name. If one exists, stop and tell the human.
 
-## 2. Build a preview outside the repository
+## 2. Ask for permission
 
-From the repository root:
+State:
 
-```bash
-node .claude/skills/add-material-icon/scripts/material-icon.mjs <material_name> <SwirlName> --out <scratch dir> [--filled]
-```
-
-The script downloads Material Symbols Rounded (weight 400, grade 0, optical
-size 24) and writes `<SwirlName>16.svg`, `24.svg` and `28.svg` in the Swirl
-format. Exit code 2 means the icon does not exist: ask for the correct name.
-
-## 3. Ask for permission
-
-Show the human the 24 px preview (render or open the file) and state:
-
-- the Material icon and the source URL the script printed
+- the Material icon, linked as
+  `https://fonts.google.com/icons?selected=Material+Symbols+Rounded:<material_name>`
 - the Swirl name and the tag `swirl-icon-<kebab-case-name>`
 - that this adds three SVG files plus generated component, font and Dart files
 
 Ask whether to add it, and whether the name is right. Wait for an explicit yes.
 Anything else is a no: leave the repository untouched.
 
-## 4. Add the icon
+## 3. Add the icon
 
-1. Copy the three previewed files into `packages/swirl-icons/icons/`.
+1. Write the SVG files:
+
+   ```bash
+   node .claude/skills/add-material-icon/scripts/material-icon.mjs <material_name> <SwirlName> [--filled]
+   ```
+
+   It writes `<SwirlName>16.svg`, `24.svg` and `28.svg` into
+   `packages/swirl-icons/icons/` and never overwrites. Exit code 2: the icon
+   does not exist, ask for the correct name. Exit code 3: the source SVG has
+   unexpected content, report it and stop.
+
 2. Follow steps 2–5 of "Add or update icons" in
    [packages/swirl-icons/README.md](../../../packages/swirl-icons/README.md):
    generate, rebuild, changeset, files to commit. Changeset rules are in the
@@ -58,5 +57,6 @@ Anything else is a no: leave the repository untouched.
 3. Check `git status`: the new SVGs and component, the four regenerated
    `swirl-components` files and `packages/swirl-icons/dart/lib/`. Any other icon
    component changing means the generator misbehaved: stop and report.
+4. Show the human the new 24 px SVG.
 
 Commit only if the human asks for it.
