@@ -50,15 +50,59 @@ via the `img` tag.
 
 ## Add or update icons
 
-All icon deliverables are generated from the svg files inside
-`packages/swirl-icons/icons`. To change, add or delete icons, modify the
-corresponding svg file.
+All icon deliverables are generated from the SVG files in
+`packages/swirl-icons/icons`. To add, change or delete an icon, change those
+files.
 
-**⚠️ Every icon svg file needs to come in three sizes (16, 24, 28). The files
-have to be named in PascalCase followed by the size, e.g. `AddPhoto16.svg`!**
+### Source and format
 
-1. Modify the icon files in a new branch
-2. Run `yarn generate`, select "icons" when prompted
-3. Run `yarn build`
-4. Run `yarn changeset` to create a corresponding changelog item
-5. Check, commit and push all changes and create a PR
+New icons are taken from [Material Symbols](https://fonts.google.com/icons) in
+the **Rounded** style, weight 400, grade 0, optical size 24. Filled variants use
+the filled version of the same icon and get a `Filled` suffix, e.g.
+`BeachAccessFilled`.
+
+**⚠️ Every icon comes in three sizes: 16, 24 and 28. Files are named in
+PascalCase followed by the size, e.g. `AddPhoto16.svg`.**
+
+Each file has a single color, `fill="black"`, and a viewBox matching its size:
+
+```svg
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="…" fill="black"/>
+</svg>
+```
+
+The 16 and 28 versions are the 24 version scaled to that viewBox. Material
+Symbols SVGs use `viewBox="0 -960 960 960"`, so their paths have to be scaled
+and shifted, not copied.
+
+Claude Code and Cursor can do the conversion for you with the
+`add-material-icon` skill.
+
+### Steps
+
+1. Add or change the SVG files in a new branch.
+2. Generate the icon components, from `packages/swirl-components`:
+
+   ```bash
+   yarn generate icons
+   yarn stencil:build
+   ```
+
+3. Rebuild the icon fonts and the Dart package, from the repository root:
+
+   ```bash
+   yarn build --filter=@getflip/swirl-icons
+   ```
+
+4. Add a changeset for `@getflip/swirl-icons`, `@getflip/swirl-components`,
+   `@getflip/swirl-components-angular` and `@getflip/swirl-components-react`
+   (`minor` for new icons).
+5. Commit the SVG files and everything the steps regenerated:
+
+   - `packages/swirl-components/src/components/swirl-icon/icons/swirl-icon-<name>.tsx`
+   - `packages/swirl-components/icons.json`, `src/components.d.ts`,
+     `vscode-data.json` and `custom-elements.manifest.json`
+   - `packages/swirl-icons/dart/lib/` (fonts and `swirl_icons.dart`)
+
+   Revert changes to `packages/swirl-tokens/dart/lib/` if a build touched them.

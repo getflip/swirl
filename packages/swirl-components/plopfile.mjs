@@ -167,7 +167,7 @@ export default function (
         }
 
         execSync(
-          "PATH=$(npm bin):$PATH prettier ./src/components/swirl-icon/icons/* --write"
+          "yarn run -T prettier ./src/components/swirl-icon/icons/* --write"
         );
 
         return `${iconNames.length} icons generated.`;
@@ -260,7 +260,7 @@ export default function (
         }
 
         execSync(
-          "PATH=$(npm bin):$PATH prettier ./src/components/swirl-symbol/symbols/* --write"
+          "yarn run -T prettier ./src/components/swirl-symbol/symbols/* --write"
         );
 
         return `${symbolNames.length} symbols generated.`;
@@ -344,7 +344,7 @@ export default function (
         }
 
         execSync(
-          "PATH=$(npm bin):$PATH prettier ./src/components/swirl-illustration/illustrations/* --write"
+          "yarn run -T prettier ./src/components/swirl-illustration/illustrations/* --write"
         );
 
         return `${illustrationNames.length} illustrations generated.`;
@@ -424,7 +424,7 @@ export default function (
         }
 
         execSync(
-          "PATH=$(npm bin):$PATH prettier ./src/components/swirl-emoji/emojis/* --write"
+          "yarn run -T prettier ./src/components/swirl-emoji/emojis/* --write"
         );
 
         return `${emojiNames.length} emojis generated.`;
