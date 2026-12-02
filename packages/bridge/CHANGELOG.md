@@ -1,5 +1,130 @@
 # @getflip/bridge
 
+## 0.12.7
+
+### Patch Changes
+
+- Updated dependencies
+  [[`14cfeba11`](https://github.com/getflip/swirl/commit/14cfeba11487d887a2a1cca1785c4b684d9cb083)]:
+  - @getflip/swirl-components@0.544.0
+
+## 0.12.6
+
+### Patch Changes
+
+- Updated dependencies
+  [[`846ab5a1d`](https://github.com/getflip/swirl/commit/846ab5a1de3af233c65e1fbda6a4f402a69448b8)]:
+  - @getflip/swirl-components@0.543.0
+
+## 0.12.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @getflip/swirl-components@0.542.0
+
+## 0.12.4
+
+### Patch Changes
+
+- Updated dependencies
+  [[`133e8d986`](https://github.com/getflip/swirl/commit/133e8d9868c70d70ddd1b8c64388a4d611071b15),
+  [`bb61e0aa7`](https://github.com/getflip/swirl/commit/bb61e0aa70d2cd92f1cfeb675c427dbcfd77a58b)]:
+  - @getflip/swirl-components@0.541.0
+
+## 0.12.3
+
+### Patch Changes
+
+- Updated dependencies
+  [[`98f5b53fd`](https://github.com/getflip/swirl/commit/98f5b53fdf7a581e5fc5e63f91718468e5a30163),
+  [`32b8a63da`](https://github.com/getflip/swirl/commit/32b8a63da89e342387792c39d8599e35d1ab7fc4)]:
+  - @getflip/swirl-components@0.540.0
+
+## 0.12.2
+
+### Patch Changes
+
+- Updated dependencies
+  [[`caea8df81`](https://github.com/getflip/swirl/commit/caea8df8135fa8484775efa3a59950a03ffd3b30),
+  [`cbd91620b`](https://github.com/getflip/swirl/commit/cbd91620b3fd7f39c7be04dccb9d1ab9e81deb7f)]:
+  - @getflip/swirl-components@0.539.0
+
+## 0.12.1
+
+### Patch Changes
+
+- Updated dependencies
+  [[`5663a7c76`](https://github.com/getflip/swirl/commit/5663a7c76d81b7f559d836c418eea932d04383ae),
+  [`78e0efabe`](https://github.com/getflip/swirl/commit/78e0efabee863fba0976244e060de3d65352add3),
+  [`1e2467866`](https://github.com/getflip/swirl/commit/1e2467866d4cf7d03b6077008c6a576511a46ceb)]:
+  - @getflip/swirl-components@0.538.0
+
+## 0.12.0
+
+### Minor Changes
+
+- [#1844](https://github.com/getflip/swirl/pull/1844)
+  [`207cc0413`](https://github.com/getflip/swirl/commit/207cc0413873168e1a9310a030ce7d237168bff2)
+  Thanks [@sobimor](https://github.com/sobimor)! - Add `isMdmManaged` method to
+  detect whether the mobile device is MDM managed.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`0d03bdeb5`](https://github.com/getflip/swirl/commit/0d03bdeb599d7c6a984aa852e51bc0e5a913afe4)]:
+  - @getflip/swirl-components@0.537.0
+
+## 0.11.93
+
+### Patch Changes
+
+- Updated dependencies
+  [[`f5a35f769`](https://github.com/getflip/swirl/commit/f5a35f769ed2a62f63934284a026b0d92ecbed67),
+  [`56cab5836`](https://github.com/getflip/swirl/commit/56cab583602615ea1bc46a33ed3b2970fb2ae417)]:
+  - @getflip/swirl-components@0.536.0
+
+## 0.11.92
+
+### Patch Changes
+
+- Updated dependencies
+  [[`3f839ba01`](https://github.com/getflip/swirl/commit/3f839ba010f3baacc04f522bba11d85308d0ce25)]:
+  - @getflip/swirl-components@0.535.0
+
+## 0.11.91
+
+### Patch Changes
+
+- Updated dependencies
+  [[`f9dabc109`](https://github.com/getflip/swirl/commit/f9dabc10943c65d19fd803520b45e6e8372d2a38)]:
+  - @getflip/swirl-components@0.534.1
+
+## 0.11.90
+
+### Patch Changes
+
+- Updated dependencies
+  [[`61bd35040`](https://github.com/getflip/swirl/commit/61bd3504027d106f9f8eb3061d90e67f3c44fd4c)]:
+  - @getflip/swirl-components@0.534.0
+
+## 0.11.89
+
+### Patch Changes
+
+- Updated dependencies
+  [[`ea425cddc`](https://github.com/getflip/swirl/commit/ea425cddc10d67d9089a6ebec667c1f03c2eb061),
+  [`7ad8729e6`](https://github.com/getflip/swirl/commit/7ad8729e6eb5aab0db54b63ac0a7c87e0aece309)]:
+  - @getflip/swirl-components@0.533.0
+
+## 0.11.88
+
+### Patch Changes
+
+- Updated dependencies
+  [[`622b884bf`](https://github.com/getflip/swirl/commit/622b884bff6769317e203f08fa209d86cfaf696b)]:
+  - @getflip/swirl-components@0.532.1
+
 ## 0.11.87
 
 ### Patch Changes

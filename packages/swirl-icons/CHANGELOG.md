@@ -1,5 +1,41 @@
 # @getflip/swirl-icons
 
+## 0.101.0
+
+### Minor Changes
+
+- [#1861](https://github.com/getflip/swirl/pull/1861)
+  [`846ab5a1d`](https://github.com/getflip/swirl/commit/846ab5a1de3af233c65e1fbda6a4f402a69448b8)
+  Thanks [@joseabernardes](https://github.com/joseabernardes)! - Add podcast
+  icon
+
+## 0.100.0
+
+### Minor Changes
+
+- [#1859](https://github.com/getflip/swirl/pull/1859)
+  [`51afeb339`](https://github.com/getflip/swirl/commit/51afeb339c097df4426dcb380927aa4445e5d154)
+  Thanks [@matvlaovi-flip](https://github.com/matvlaovi-flip)! - Add palette
+  icon
+
+## 0.99.0
+
+### Minor Changes
+
+- [#1855](https://github.com/getflip/swirl/pull/1855)
+  [`133e8d986`](https://github.com/getflip/swirl/commit/133e8d9868c70d70ddd1b8c64388a4d611071b15)
+  Thanks [@joseabernardes](https://github.com/joseabernardes)! - Add replay-10
+  and forward-10 icons
+
+## 0.98.0
+
+### Minor Changes
+
+- [#1852](https://github.com/getflip/swirl/pull/1852)
+  [`32b8a63da`](https://github.com/getflip/swirl/commit/32b8a63da89e342387792c39d8599e35d1ab7fc4)
+  Thanks [@nunofaria11](https://github.com/nunofaria11)! - Add hub and
+  folder-supervised icons
+
 ## 0.97.0
 
 ### Minor Changes

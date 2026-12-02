@@ -39,6 +39,7 @@ export class SwirlTooltip {
   @Element() el: HTMLElement;
 
   @Prop() active = true;
+  @Prop() allowHtml?: boolean;
   @Prop() content!: string;
   @Prop() delay?: number = 200;
   @Prop() enableFlip?: boolean = true;
@@ -158,8 +159,10 @@ export class SwirlTooltip {
     }
   };
 
-  private onFocusIn = () => {
-    if (this.trigger.includes("focus")) {
+  private onFocusIn = (event: FocusEvent) => {
+    const target = event.composedPath()[0] as HTMLElement;
+
+    if (this.trigger.includes("focus") && target.matches(":focus-visible")) {
       this.show();
     }
   };
@@ -288,7 +291,12 @@ export class SwirlTooltip {
                 part="tooltip__bubble"
                 role="tooltip"
               >
-                <span class="tooltip__content" innerHTML={this.content}></span>
+                <span
+                  class="tooltip__content"
+                  innerHTML={this.allowHtml ? this.content : undefined}
+                >
+                  {!this.allowHtml && this.content}
+                </span>
               </span>
             )}
             <span

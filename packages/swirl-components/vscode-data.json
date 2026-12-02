@@ -537,6 +537,10 @@
           "description": ""
         },
         {
+          "name": "readonly",
+          "description": ""
+        },
+        {
           "name": "required",
           "description": ""
         },
@@ -1628,6 +1632,10 @@
         {
           "name": "swirl-aria-describedby",
           "description": ""
+        },
+        {
+          "name": "swirl-aria-disabled",
+          "description": "Looks and acts disabled, but stays focusable and hoverable, e.g. so a\nwrapping swirl-tooltip can explain why."
         },
         {
           "name": "swirl-aria-expanded",
@@ -3303,6 +3311,10 @@
         },
         {
           "name": "multiple",
+          "description": ""
+        },
+        {
+          "name": "readonly",
           "description": ""
         },
         {
@@ -9858,6 +9870,68 @@
       ]
     },
     {
+      "name": "swirl-icon-folder-supervised",
+      "description": {
+        "kind": "markdown",
+        "value": ""
+      },
+      "attributes": [
+        {
+          "name": "color",
+          "description": "",
+          "values": [
+            {
+              "name": "critical"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "highlight"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "on-action-primary"
+            },
+            {
+              "name": "on-image"
+            },
+            {
+              "name": "on-status"
+            },
+            {
+              "name": "on-surface-highlight"
+            },
+            {
+              "name": "on-surface-highlight-subdued"
+            },
+            {
+              "name": "strong"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": ""
+        },
+        {
+          "name": "size",
+          "description": ""
+        }
+      ]
+    },
+    {
       "name": "swirl-icon-format-h-one",
       "description": {
         "kind": "markdown",
@@ -10045,6 +10119,68 @@
     },
     {
       "name": "swirl-icon-forward",
+      "description": {
+        "kind": "markdown",
+        "value": ""
+      },
+      "attributes": [
+        {
+          "name": "color",
+          "description": "",
+          "values": [
+            {
+              "name": "critical"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "highlight"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "on-action-primary"
+            },
+            {
+              "name": "on-image"
+            },
+            {
+              "name": "on-status"
+            },
+            {
+              "name": "on-surface-highlight"
+            },
+            {
+              "name": "on-surface-highlight-subdued"
+            },
+            {
+              "name": "strong"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": ""
+        },
+        {
+          "name": "size",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "swirl-icon-forward10",
       "description": {
         "kind": "markdown",
         "value": ""
@@ -11099,6 +11235,68 @@
     },
     {
       "name": "swirl-icon-hr-resting",
+      "description": {
+        "kind": "markdown",
+        "value": ""
+      },
+      "attributes": [
+        {
+          "name": "color",
+          "description": "",
+          "values": [
+            {
+              "name": "critical"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "highlight"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "on-action-primary"
+            },
+            {
+              "name": "on-image"
+            },
+            {
+              "name": "on-status"
+            },
+            {
+              "name": "on-surface-highlight"
+            },
+            {
+              "name": "on-surface-highlight-subdued"
+            },
+            {
+              "name": "strong"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": ""
+        },
+        {
+          "name": "size",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "swirl-icon-hub",
       "description": {
         "kind": "markdown",
         "value": ""
@@ -14508,6 +14706,68 @@
       ]
     },
     {
+      "name": "swirl-icon-palette",
+      "description": {
+        "kind": "markdown",
+        "value": ""
+      },
+      "attributes": [
+        {
+          "name": "color",
+          "description": "",
+          "values": [
+            {
+              "name": "critical"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "highlight"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "on-action-primary"
+            },
+            {
+              "name": "on-image"
+            },
+            {
+              "name": "on-status"
+            },
+            {
+              "name": "on-surface-highlight"
+            },
+            {
+              "name": "on-surface-highlight-subdued"
+            },
+            {
+              "name": "strong"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": ""
+        },
+        {
+          "name": "size",
+          "description": ""
+        }
+      ]
+    },
+    {
       "name": "swirl-icon-passkey",
       "description": {
         "kind": "markdown",
@@ -15563,6 +15823,68 @@
     },
     {
       "name": "swirl-icon-play-arrow",
+      "description": {
+        "kind": "markdown",
+        "value": ""
+      },
+      "attributes": [
+        {
+          "name": "color",
+          "description": "",
+          "values": [
+            {
+              "name": "critical"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "highlight"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "on-action-primary"
+            },
+            {
+              "name": "on-image"
+            },
+            {
+              "name": "on-status"
+            },
+            {
+              "name": "on-surface-highlight"
+            },
+            {
+              "name": "on-surface-highlight-subdued"
+            },
+            {
+              "name": "strong"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": ""
+        },
+        {
+          "name": "size",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "swirl-icon-podcast",
       "description": {
         "kind": "markdown",
         "value": ""
@@ -16927,6 +17249,68 @@
     },
     {
       "name": "swirl-icon-repeat",
+      "description": {
+        "kind": "markdown",
+        "value": ""
+      },
+      "attributes": [
+        {
+          "name": "color",
+          "description": "",
+          "values": [
+            {
+              "name": "critical"
+            },
+            {
+              "name": "default"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "highlight"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "on-action-primary"
+            },
+            {
+              "name": "on-image"
+            },
+            {
+              "name": "on-status"
+            },
+            {
+              "name": "on-surface-highlight"
+            },
+            {
+              "name": "on-surface-highlight-subdued"
+            },
+            {
+              "name": "strong"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": ""
+        },
+        {
+          "name": "size",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "swirl-icon-replay10",
       "description": {
         "kind": "markdown",
         "value": ""
@@ -21534,6 +21918,9 @@
             },
             {
               "name": "s"
+            },
+            {
+              "name": "xs"
             }
           ]
         }
@@ -21745,6 +22132,10 @@
         },
         {
           "name": "level",
+          "description": ""
+        },
+        {
+          "name": "max-height",
           "description": ""
         },
         {
@@ -22836,6 +23227,9 @@
               "name": "s"
             },
             {
+              "name": "xl"
+            },
+            {
               "name": "xs"
             }
           ]
@@ -22883,6 +23277,10 @@
         },
         {
           "name": "disabled",
+          "description": ""
+        },
+        {
+          "name": "icon",
           "description": ""
         },
         {
@@ -23571,6 +23969,10 @@
         },
         {
           "name": "multi-select",
+          "description": ""
+        },
+        {
+          "name": "readonly",
           "description": ""
         },
         {
@@ -26111,12 +26513,28 @@
           "description": ""
         },
         {
+          "name": "enable-virtualization",
+          "description": "Draws only the rows near the visible area. Render the rows from\n`virtualizationRowsChange`, each with its 0-based index in `data-index`.\nRequires `virtualizationRowCount`. Doesn't work with drag & drop or row\ngroups."
+        },
+        {
           "name": "label",
           "description": ""
         },
         {
           "name": "loading",
           "description": ""
+        },
+        {
+          "name": "virtualization-estimated-row-height",
+          "description": "Height in px assumed for rows not drawn yet."
+        },
+        {
+          "name": "virtualization-overscan",
+          "description": "Number of extra rows drawn above and below the visible ones."
+        },
+        {
+          "name": "virtualization-row-count",
+          "description": "Total number of rows when virtualized."
         }
       ]
     },
@@ -27392,6 +27810,10 @@
       "attributes": [
         {
           "name": "active",
+          "description": ""
+        },
+        {
+          "name": "allow-html",
           "description": ""
         },
         {

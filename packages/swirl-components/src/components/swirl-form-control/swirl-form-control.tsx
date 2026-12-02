@@ -15,6 +15,8 @@ export type SwirlFormControlFontSize = "default" | "sm" | "base";
 
 export type SwirlFormControlLabelPosition = "inside" | "outside";
 
+const FORMAT_HINT_INPUT_TAGS = ["SWIRL-DATE-INPUT", "SWIRL-TIME-INPUT"];
+
 /**
  * @slot prefix - The prefix element, e.g. `<select slot="prefix">…</select>`
  * @slot slot - The input element, e.g. `<swirl-text-input></swirl-text-input>`
@@ -59,6 +61,7 @@ export class SwirlFormControl {
 
   private componentLoaded = false;
   private inputEl: HTMLElement & SwirlFormInput;
+  private originalContenteditableValue?: string;
 
   connectedCallback() {
     if (this.componentLoaded) {
@@ -110,6 +113,8 @@ export class SwirlFormControl {
     } else {
       this.inputEl.removeAttribute("disabled");
     }
+
+    this.setContenteditableState();
   }
 
   @Watch("readonly")
@@ -122,6 +127,58 @@ export class SwirlFormControl {
       this.inputEl.setAttribute("readonly", "true");
     } else {
       this.inputEl.removeAttribute("readonly");
+    }
+
+    this.setContenteditableState();
+  }
+
+  /**
+   * Contenteditable elements ignore the disabled and readonly attributes, so
+   * editing has to be turned off via the contenteditable attribute itself. Its
+   * value is set to "false" (not removed), so the element is still detected as
+   * a contenteditable control.
+   *
+   * The previous value is only restored if editing was turned off here and
+   * the attribute is still "false". Values set by the app in the meantime
+   * (e.g. by a form library toggling its own disabled state) are kept.
+   */
+  private setContenteditableState() {
+    if (!this.inputEl.hasAttribute("contenteditable")) {
+      return;
+    }
+
+    const contenteditable = this.inputEl.getAttribute("contenteditable");
+
+    if (this.disabled || this.readonly) {
+      if (
+        this.originalContenteditableValue === undefined &&
+        contenteditable !== "false"
+      ) {
+        this.originalContenteditableValue = contenteditable;
+      }
+
+      this.inputEl.setAttribute("contenteditable", "false");
+    } else if (this.originalContenteditableValue !== undefined) {
+      if (contenteditable === "false") {
+        this.inputEl.setAttribute(
+          "contenteditable",
+          this.originalContenteditableValue
+        );
+      }
+
+      this.originalContenteditableValue = undefined;
+    }
+
+    if (this.disabled) {
+      this.inputEl.setAttribute("aria-disabled", "true");
+    } else {
+      this.inputEl.removeAttribute("aria-disabled");
+    }
+
+    if (this.readonly) {
+      this.inputEl.setAttribute("aria-readonly", "true");
+    } else {
+      this.inputEl.removeAttribute("aria-readonly");
     }
   }
 
@@ -262,11 +319,27 @@ export class SwirlFormControl {
       this.inputEl.getAttribute("show-character-counter")
     );
 
+    // Date and time inputs always carry a format hint ("yyyy-mm-dd", "hh:mm")
+    // as placeholder. It is only meant to be shown while the field is active,
+    // so it must not keep an empty, unfocused field expanded like a real
+    // placeholder.
+    const hasFormatHintPlaceholder = FORMAT_HINT_INPUT_TAGS.includes(
+      this.inputEl.tagName
+    );
+
     const hasPlaceholder =
-      Boolean(this.inputEl.getAttribute("placeholder")) ||
-      Boolean(this.inputEl.placeholder);
+      !hasFormatHintPlaceholder &&
+      (Boolean(this.inputEl.getAttribute("placeholder")) ||
+        Boolean(this.inputEl.placeholder));
 
     const isSelect = this.inputEl.tagName === "SWIRL-SELECT";
+
+    const rows = Number(
+      this.inputEl.getAttribute("rows") ??
+        (this.inputEl as unknown as { rows?: number }).rows
+    );
+
+    const isMultiline = rows > 1;
 
     const className = classnames(
       "form-control",
@@ -285,6 +358,7 @@ export class SwirlFormControl {
         "form-control--hide-label": this.hideLabel,
         "form-control--inline": this.inline,
         "form-control--invalid": this.invalid,
+        "form-control--is-multiline": isMultiline,
         "form-control--is-select": isSelect,
       }
     );
@@ -341,7 +415,7 @@ export class SwirlFormControl {
               <span class="form-control__error-message" id={this.descriptionId}>
                 <swirl-inline-error
                   message={this.errorMessage}
-                  size="s"
+                  size="xs"
                 ></swirl-inline-error>
               </span>
             )}

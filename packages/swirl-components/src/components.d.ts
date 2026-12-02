@@ -75,7 +75,7 @@ import { SwirlSymbolSize } from "./components/swirl-symbol/swirl-symbol.types";
 import { SwirlTabBarJustify as SwirlTabBarJustify1, SwirlTabBarPadding as SwirlTabBarPadding1, SwirlTabBarTabBadge, SwirlTabBarVariant as SwirlTabBarVariant1 } from "./components/swirl-tab-bar/swirl-tab-bar";
 import { SwirlTabPadding } from "./components/swirl-tab/swirl-tab";
 import { SwirlTabBarJustify, SwirlTabBarPadding, SwirlTabBarTab, SwirlTabBarVariant } from "./components/swirl-tab-bar/swirl-tab-bar";
-import { SwirlTableDropRowEvent } from "./components/swirl-table/swirl-table";
+import { SwirlTableDropRowEvent, SwirlTableVirtualizationRows } from "./components/swirl-table/swirl-table";
 import { SwirlTableColumnSort, SwirlTableColumnVariant } from "./components/swirl-table-column/swirl-table-column";
 import { SwirlTagIconPosition, SwirlTagIntent, SwirlTagSize, SwirlTagVariant } from "./components/swirl-tag/swirl-tag";
 import { SwirlTextAlign, SwirlTextColor, SwirlTextFontFamily, SwirlTextFontStyle, SwirlTextSize, SwirlTextTruncateDirection, SwirlTextWeight, SwirlTextWhiteSpace } from "./components/swirl-text/swirl-text";
@@ -160,7 +160,7 @@ export { SwirlSymbolSize } from "./components/swirl-symbol/swirl-symbol.types";
 export { SwirlTabBarJustify as SwirlTabBarJustify1, SwirlTabBarPadding as SwirlTabBarPadding1, SwirlTabBarTabBadge, SwirlTabBarVariant as SwirlTabBarVariant1 } from "./components/swirl-tab-bar/swirl-tab-bar";
 export { SwirlTabPadding } from "./components/swirl-tab/swirl-tab";
 export { SwirlTabBarJustify, SwirlTabBarPadding, SwirlTabBarTab, SwirlTabBarVariant } from "./components/swirl-tab-bar/swirl-tab-bar";
-export { SwirlTableDropRowEvent } from "./components/swirl-table/swirl-table";
+export { SwirlTableDropRowEvent, SwirlTableVirtualizationRows } from "./components/swirl-table/swirl-table";
 export { SwirlTableColumnSort, SwirlTableColumnVariant } from "./components/swirl-table-column/swirl-table-column";
 export { SwirlTagIconPosition, SwirlTagIntent, SwirlTagSize, SwirlTagVariant } from "./components/swirl-tag/swirl-tag";
 export { SwirlTextAlign, SwirlTextColor, SwirlTextFontFamily, SwirlTextFontStyle, SwirlTextSize, SwirlTextTruncateDirection, SwirlTextWeight, SwirlTextWhiteSpace } from "./components/swirl-text/swirl-text";
@@ -402,6 +402,7 @@ export namespace Components {
         "mode"?: SwirlTextInputMode;
         "multiSelect"?: boolean;
         "placeholder"?: string;
+        "readonly"?: boolean;
         "required"?: boolean;
         "spellCheck"?: boolean;
         "swirlAriaDescribedby"?: string;
@@ -587,6 +588,10 @@ export namespace Components {
         "swirlAriaControls"?: string;
         "swirlAriaCurrent"?: string;
         "swirlAriaDescribedby"?: string;
+        /**
+          * Looks and acts disabled, but stays focusable and hoverable, e.g. so a wrapping swirl-tooltip can explain why.
+         */
+        "swirlAriaDisabled"?: boolean;
         "swirlAriaExpanded"?: string;
         "swirlAriaHaspopup"?: string;
         "swirlAriaLabel"?: string;
@@ -729,7 +734,10 @@ export namespace Components {
           * @default false
          */
         "disabled"?: boolean;
-        "inputId": string;
+        /**
+          * @default crypto.randomUUID()
+         */
+        "inputId"?: string;
         "inputName": string;
         "invalid"?: boolean;
         "label"?: string;
@@ -1121,6 +1129,7 @@ export namespace Components {
         "inputName": string;
         "label": string;
         "multiple"?: boolean;
+        "readonly"?: boolean;
         /**
           * Reset the file input.
          */
@@ -2111,6 +2120,14 @@ export namespace Components {
          */
         "size": SwirlIconSize;
     }
+    interface SwirlIconFolderSupervised {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size": SwirlIconSize;
+    }
     interface SwirlIconFormatHOne {
         "color"?: SwirlIconColor1;
         "label"?: string;
@@ -2136,6 +2153,14 @@ export namespace Components {
         "size": SwirlIconSize;
     }
     interface SwirlIconForward {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size": SwirlIconSize;
+    }
+    interface SwirlIconForward10 {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -2272,6 +2297,14 @@ export namespace Components {
         "size": SwirlIconSize;
     }
     interface SwirlIconHrResting {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size": SwirlIconSize;
+    }
+    interface SwirlIconHub {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -2711,6 +2744,14 @@ export namespace Components {
          */
         "size": SwirlIconSize;
     }
+    interface SwirlIconPalette {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size": SwirlIconSize;
+    }
     interface SwirlIconPasskey {
         "color"?: SwirlIconColor1;
         "label"?: string;
@@ -2848,6 +2889,14 @@ export namespace Components {
         "size": SwirlIconSize;
     }
     interface SwirlIconPlayArrow {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size": SwirlIconSize;
+    }
+    interface SwirlIconPodcast {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -3024,6 +3073,14 @@ export namespace Components {
         "size": SwirlIconSize;
     }
     interface SwirlIconRepeat {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size": SwirlIconSize;
+    }
+    interface SwirlIconReplay10 {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -3789,6 +3846,7 @@ export namespace Components {
           * @default 0
          */
         "level"?: number;
+        "maxHeight"?: string;
         /**
           * @default "Back"
          */
@@ -4274,7 +4332,11 @@ export namespace Components {
           * @default false
          */
         "disabled"?: boolean;
-        "inputId": string;
+        "icon"?: string;
+        /**
+          * @default crypto.randomUUID()
+         */
+        "inputId"?: string;
         "inputName": string;
         "invalid"?: boolean;
         "label"?: string;
@@ -4443,6 +4505,7 @@ export namespace Components {
         "invalid"?: boolean;
         "label": string;
         "multiSelect"?: boolean;
+        "readonly"?: boolean;
         "required"?: boolean;
         /**
           * @default "Search options"
@@ -4666,7 +4729,10 @@ export namespace Components {
         "disabled"?: boolean;
         "hideDescription"?: boolean;
         "hideLabel"?: boolean;
-        "inputId": string;
+        /**
+          * @default crypto.randomUUID()
+         */
+        "inputId"?: string;
         "inputName": string;
         "label"?: string;
         /**
@@ -5446,12 +5512,35 @@ export namespace Components {
          */
         "emptyStateLabel"?: string;
         "enableDragDrop"?: boolean;
+        /**
+          * Draws only the rows near the visible area. Render the rows from `virtualizationRowsChange`, each with its 0-based index in `data-index`. Requires `virtualizationRowCount`. Doesn't work with drag & drop or row groups.
+         */
+        "enableVirtualization"?: boolean;
         "label": string;
         "loading"?: boolean;
         /**
           * Force a re-render of the table
          */
         "rerender": () => Promise<void>;
+        /**
+          * Height in px assumed for rows not drawn yet.
+          * @default 56
+         */
+        "virtualizationEstimatedRowHeight"?: number;
+        /**
+          * Indexes of rows to keep drawn when out of view, e.g. a row with an open menu. The focused row is always kept.
+          * @default []
+         */
+        "virtualizationKeepRowsRendered"?: number[];
+        /**
+          * Number of extra rows drawn above and below the visible ones.
+          * @default 10
+         */
+        "virtualizationOverscan"?: number;
+        /**
+          * Total number of rows when virtualized.
+         */
+        "virtualizationRowCount"?: number;
     }
     interface SwirlTableCell {
     }
@@ -5816,6 +5905,7 @@ export namespace Components {
           * @default true
          */
         "active": boolean;
+        "allowHtml"?: boolean;
         "content": string;
         /**
           * @default 200
@@ -7408,6 +7498,12 @@ declare global {
         prototype: HTMLSwirlIconFolderSharedElement;
         new (): HTMLSwirlIconFolderSharedElement;
     };
+    interface HTMLSwirlIconFolderSupervisedElement extends Components.SwirlIconFolderSupervised, HTMLStencilElement {
+    }
+    var HTMLSwirlIconFolderSupervisedElement: {
+        prototype: HTMLSwirlIconFolderSupervisedElement;
+        new (): HTMLSwirlIconFolderSupervisedElement;
+    };
     interface HTMLSwirlIconFormatHOneElement extends Components.SwirlIconFormatHOne, HTMLStencilElement {
     }
     var HTMLSwirlIconFormatHOneElement: {
@@ -7431,6 +7527,12 @@ declare global {
     var HTMLSwirlIconForwardElement: {
         prototype: HTMLSwirlIconForwardElement;
         new (): HTMLSwirlIconForwardElement;
+    };
+    interface HTMLSwirlIconForward10Element extends Components.SwirlIconForward10, HTMLStencilElement {
+    }
+    var HTMLSwirlIconForward10Element: {
+        prototype: HTMLSwirlIconForward10Element;
+        new (): HTMLSwirlIconForward10Element;
     };
     interface HTMLSwirlIconFrontHandElement extends Components.SwirlIconFrontHand, HTMLStencilElement {
     }
@@ -7533,6 +7635,12 @@ declare global {
     var HTMLSwirlIconHrRestingElement: {
         prototype: HTMLSwirlIconHrRestingElement;
         new (): HTMLSwirlIconHrRestingElement;
+    };
+    interface HTMLSwirlIconHubElement extends Components.SwirlIconHub, HTMLStencilElement {
+    }
+    var HTMLSwirlIconHubElement: {
+        prototype: HTMLSwirlIconHubElement;
+        new (): HTMLSwirlIconHubElement;
     };
     interface HTMLSwirlIconImageElement extends Components.SwirlIconImage, HTMLStencilElement {
     }
@@ -7858,6 +7966,12 @@ declare global {
         prototype: HTMLSwirlIconOpenInNewElement;
         new (): HTMLSwirlIconOpenInNewElement;
     };
+    interface HTMLSwirlIconPaletteElement extends Components.SwirlIconPalette, HTMLStencilElement {
+    }
+    var HTMLSwirlIconPaletteElement: {
+        prototype: HTMLSwirlIconPaletteElement;
+        new (): HTMLSwirlIconPaletteElement;
+    };
     interface HTMLSwirlIconPasskeyElement extends Components.SwirlIconPasskey, HTMLStencilElement {
     }
     var HTMLSwirlIconPasskeyElement: {
@@ -7965,6 +8079,12 @@ declare global {
     var HTMLSwirlIconPlayArrowElement: {
         prototype: HTMLSwirlIconPlayArrowElement;
         new (): HTMLSwirlIconPlayArrowElement;
+    };
+    interface HTMLSwirlIconPodcastElement extends Components.SwirlIconPodcast, HTMLStencilElement {
+    }
+    var HTMLSwirlIconPodcastElement: {
+        prototype: HTMLSwirlIconPodcastElement;
+        new (): HTMLSwirlIconPodcastElement;
     };
     interface HTMLSwirlIconPollElement extends Components.SwirlIconPoll, HTMLStencilElement {
     }
@@ -8097,6 +8217,12 @@ declare global {
     var HTMLSwirlIconRepeatElement: {
         prototype: HTMLSwirlIconRepeatElement;
         new (): HTMLSwirlIconRepeatElement;
+    };
+    interface HTMLSwirlIconReplay10Element extends Components.SwirlIconReplay10, HTMLStencilElement {
+    }
+    var HTMLSwirlIconReplay10Element: {
+        prototype: HTMLSwirlIconReplay10Element;
+        new (): HTMLSwirlIconReplay10Element;
     };
     interface HTMLSwirlIconReplyElement extends Components.SwirlIconReply, HTMLStencilElement {
     }
@@ -9932,6 +10058,7 @@ declare global {
     };
     interface HTMLSwirlTableElementEventMap {
         "dropRow": SwirlTableDropRowEvent;
+        "virtualizationRowsChange": SwirlTableVirtualizationRows;
     }
     interface HTMLSwirlTableElement extends Components.SwirlTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSwirlTableElementEventMap>(type: K, listener: (this: HTMLSwirlTableElement, ev: SwirlTableCustomEvent<HTMLSwirlTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10375,10 +10502,12 @@ declare global {
         "swirl-icon-filter": HTMLSwirlIconFilterElement;
         "swirl-icon-folder": HTMLSwirlIconFolderElement;
         "swirl-icon-folder-shared": HTMLSwirlIconFolderSharedElement;
+        "swirl-icon-folder-supervised": HTMLSwirlIconFolderSupervisedElement;
         "swirl-icon-format-h-one": HTMLSwirlIconFormatHOneElement;
         "swirl-icon-format-list-bulleted": HTMLSwirlIconFormatListBulletedElement;
         "swirl-icon-format-list-numbered": HTMLSwirlIconFormatListNumberedElement;
         "swirl-icon-forward": HTMLSwirlIconForwardElement;
+        "swirl-icon-forward10": HTMLSwirlIconForward10Element;
         "swirl-icon-front-hand": HTMLSwirlIconFrontHandElement;
         "swirl-icon-fullscreen": HTMLSwirlIconFullscreenElement;
         "swirl-icon-fullscreen-exit": HTMLSwirlIconFullscreenExitElement;
@@ -10396,6 +10525,7 @@ declare global {
         "swirl-icon-home": HTMLSwirlIconHomeElement;
         "swirl-icon-home-filled": HTMLSwirlIconHomeFilledElement;
         "swirl-icon-hr-resting": HTMLSwirlIconHrRestingElement;
+        "swirl-icon-hub": HTMLSwirlIconHubElement;
         "swirl-icon-image": HTMLSwirlIconImageElement;
         "swirl-icon-improve-text": HTMLSwirlIconImproveTextElement;
         "swirl-icon-info": HTMLSwirlIconInfoElement;
@@ -10450,6 +10580,7 @@ declare global {
         "swirl-icon-notifications-off": HTMLSwirlIconNotificationsOffElement;
         "swirl-icon-open-in-full": HTMLSwirlIconOpenInFullElement;
         "swirl-icon-open-in-new": HTMLSwirlIconOpenInNewElement;
+        "swirl-icon-palette": HTMLSwirlIconPaletteElement;
         "swirl-icon-passkey": HTMLSwirlIconPasskeyElement;
         "swirl-icon-password": HTMLSwirlIconPasswordElement;
         "swirl-icon-patient-list": HTMLSwirlIconPatientListElement;
@@ -10468,6 +10599,7 @@ declare global {
         "swirl-icon-pin-off": HTMLSwirlIconPinOffElement;
         "swirl-icon-place": HTMLSwirlIconPlaceElement;
         "swirl-icon-play-arrow": HTMLSwirlIconPlayArrowElement;
+        "swirl-icon-podcast": HTMLSwirlIconPodcastElement;
         "swirl-icon-poll": HTMLSwirlIconPollElement;
         "swirl-icon-post-approval": HTMLSwirlIconPostApprovalElement;
         "swirl-icon-present": HTMLSwirlIconPresentElement;
@@ -10490,6 +10622,7 @@ declare global {
         "swirl-icon-remove-circle": HTMLSwirlIconRemoveCircleElement;
         "swirl-icon-remove-moderator": HTMLSwirlIconRemoveModeratorElement;
         "swirl-icon-repeat": HTMLSwirlIconRepeatElement;
+        "swirl-icon-replay10": HTMLSwirlIconReplay10Element;
         "swirl-icon-reply": HTMLSwirlIconReplyElement;
         "swirl-icon-report": HTMLSwirlIconReportElement;
         "swirl-icon-roadmap": HTMLSwirlIconRoadmapElement;
@@ -10970,6 +11103,7 @@ declare namespace LocalJSX {
         "multiSelect"?: boolean;
         "onValueChange"?: (event: SwirlAutocompleteCustomEvent<SwirlAutocompleteValue>) => void;
         "placeholder"?: string;
+        "readonly"?: boolean;
         "required"?: boolean;
         "spellCheck"?: boolean;
         "swirlAriaDescribedby"?: string;
@@ -11160,6 +11294,10 @@ declare namespace LocalJSX {
         "swirlAriaControls"?: string;
         "swirlAriaCurrent"?: string;
         "swirlAriaDescribedby"?: string;
+        /**
+          * Looks and acts disabled, but stays focusable and hoverable, e.g. so a wrapping swirl-tooltip can explain why.
+         */
+        "swirlAriaDisabled"?: boolean;
         "swirlAriaExpanded"?: string;
         "swirlAriaHaspopup"?: string;
         "swirlAriaLabel"?: string;
@@ -11296,7 +11434,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
-        "inputId": string;
+        /**
+          * @default crypto.randomUUID()
+         */
+        "inputId"?: string;
         "inputName": string;
         "invalid"?: boolean;
         "label"?: string;
@@ -11685,6 +11826,7 @@ declare namespace LocalJSX {
         "label": string;
         "multiple"?: boolean;
         "onValueChange"?: (event: SwirlFileUploaderCustomEvent<FileList>) => void;
+        "readonly"?: boolean;
         /**
           * @default true
          */
@@ -12653,6 +12795,14 @@ declare namespace LocalJSX {
          */
         "size"?: SwirlIconSize;
     }
+    interface SwirlIconFolderSupervised {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size"?: SwirlIconSize;
+    }
     interface SwirlIconFormatHOne {
         "color"?: SwirlIconColor1;
         "label"?: string;
@@ -12678,6 +12828,14 @@ declare namespace LocalJSX {
         "size"?: SwirlIconSize;
     }
     interface SwirlIconForward {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size"?: SwirlIconSize;
+    }
+    interface SwirlIconForward10 {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -12814,6 +12972,14 @@ declare namespace LocalJSX {
         "size"?: SwirlIconSize;
     }
     interface SwirlIconHrResting {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size"?: SwirlIconSize;
+    }
+    interface SwirlIconHub {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -13253,6 +13419,14 @@ declare namespace LocalJSX {
          */
         "size"?: SwirlIconSize;
     }
+    interface SwirlIconPalette {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size"?: SwirlIconSize;
+    }
     interface SwirlIconPasskey {
         "color"?: SwirlIconColor1;
         "label"?: string;
@@ -13390,6 +13564,14 @@ declare namespace LocalJSX {
         "size"?: SwirlIconSize;
     }
     interface SwirlIconPlayArrow {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size"?: SwirlIconSize;
+    }
+    interface SwirlIconPodcast {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -13566,6 +13748,14 @@ declare namespace LocalJSX {
         "size"?: SwirlIconSize;
     }
     interface SwirlIconRepeat {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size"?: SwirlIconSize;
+    }
+    interface SwirlIconReplay10 {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -14289,6 +14479,7 @@ declare namespace LocalJSX {
           * @default 0
          */
         "level"?: number;
+        "maxHeight"?: string;
         /**
           * @default "Back"
          */
@@ -14737,7 +14928,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
-        "inputId": string;
+        "icon"?: string;
+        /**
+          * @default crypto.randomUUID()
+         */
+        "inputId"?: string;
         "inputName": string;
         "invalid"?: boolean;
         "label"?: string;
@@ -14921,6 +15116,7 @@ declare namespace LocalJSX {
         "multiSelect"?: boolean;
         "onSearchChange"?: (event: SwirlSelectCustomEvent<string>) => void;
         "onValueChange"?: (event: SwirlSelectCustomEvent<string[]>) => void;
+        "readonly"?: boolean;
         "required"?: boolean;
         /**
           * @default "Search options"
@@ -15138,7 +15334,10 @@ declare namespace LocalJSX {
         "disabled"?: boolean;
         "hideDescription"?: boolean;
         "hideLabel"?: boolean;
-        "inputId": string;
+        /**
+          * @default crypto.randomUUID()
+         */
+        "inputId"?: string;
         "inputName": string;
         "label"?: string;
         /**
@@ -15918,9 +16117,36 @@ declare namespace LocalJSX {
          */
         "emptyStateLabel"?: string;
         "enableDragDrop"?: boolean;
+        /**
+          * Draws only the rows near the visible area. Render the rows from `virtualizationRowsChange`, each with its 0-based index in `data-index`. Requires `virtualizationRowCount`. Doesn't work with drag & drop or row groups.
+         */
+        "enableVirtualization"?: boolean;
         "label": string;
         "loading"?: boolean;
         "onDropRow"?: (event: SwirlTableCustomEvent<SwirlTableDropRowEvent>) => void;
+        /**
+          * Emits the indexes of the rows to render.
+         */
+        "onVirtualizationRowsChange"?: (event: SwirlTableCustomEvent<SwirlTableVirtualizationRows>) => void;
+        /**
+          * Height in px assumed for rows not drawn yet.
+          * @default 56
+         */
+        "virtualizationEstimatedRowHeight"?: number;
+        /**
+          * Indexes of rows to keep drawn when out of view, e.g. a row with an open menu. The focused row is always kept.
+          * @default []
+         */
+        "virtualizationKeepRowsRendered"?: number[];
+        /**
+          * Number of extra rows drawn above and below the visible ones.
+          * @default 10
+         */
+        "virtualizationOverscan"?: number;
+        /**
+          * Total number of rows when virtualized.
+         */
+        "virtualizationRowCount"?: number;
     }
     interface SwirlTableCell {
     }
@@ -16260,6 +16486,7 @@ declare namespace LocalJSX {
           * @default true
          */
         "active"?: boolean;
+        "allowHtml"?: boolean;
         "content": string;
         /**
           * @default 200
@@ -16459,6 +16686,7 @@ declare namespace LocalJSX {
         "mode": SwirlTextInputMode;
         "multiSelect": boolean;
         "placeholder": string;
+        "readonly": boolean;
         "required": boolean;
         "spellCheck": boolean;
         "swirlAriaDescribedby": string;
@@ -16565,6 +16793,7 @@ declare namespace LocalJSX {
         "swirlAriaControls": string;
         "swirlAriaCurrent": string;
         "swirlAriaDescribedby": string;
+        "swirlAriaDisabled": boolean;
         "swirlAriaExpanded": string;
         "swirlAriaHaspopup": string;
         "swirlAriaLabel": string;
@@ -16810,6 +17039,7 @@ declare namespace LocalJSX {
         "inputName": string;
         "label": string;
         "multiple": boolean;
+        "readonly": boolean;
         "showDropzone": boolean;
         "uploadButtonIcon": string;
         "uploadButtonLabel": string;
@@ -17386,6 +17616,11 @@ declare namespace LocalJSX {
         "label": string;
         "size": SwirlIconSize;
     }
+    interface SwirlIconFolderSupervisedAttributes {
+        "color": SwirlIconColor;
+        "label": string;
+        "size": SwirlIconSize;
+    }
     interface SwirlIconFormatHOneAttributes {
         "color": SwirlIconColor;
         "label": string;
@@ -17402,6 +17637,11 @@ declare namespace LocalJSX {
         "size": SwirlIconSize;
     }
     interface SwirlIconForwardAttributes {
+        "color": SwirlIconColor;
+        "label": string;
+        "size": SwirlIconSize;
+    }
+    interface SwirlIconForward10Attributes {
         "color": SwirlIconColor;
         "label": string;
         "size": SwirlIconSize;
@@ -17487,6 +17727,11 @@ declare namespace LocalJSX {
         "size": SwirlIconSize;
     }
     interface SwirlIconHrRestingAttributes {
+        "color": SwirlIconColor;
+        "label": string;
+        "size": SwirlIconSize;
+    }
+    interface SwirlIconHubAttributes {
         "color": SwirlIconColor;
         "label": string;
         "size": SwirlIconSize;
@@ -17761,6 +18006,11 @@ declare namespace LocalJSX {
         "label": string;
         "size": SwirlIconSize;
     }
+    interface SwirlIconPaletteAttributes {
+        "color": SwirlIconColor;
+        "label": string;
+        "size": SwirlIconSize;
+    }
     interface SwirlIconPasskeyAttributes {
         "color": SwirlIconColor;
         "label": string;
@@ -17847,6 +18097,11 @@ declare namespace LocalJSX {
         "size": SwirlIconSize;
     }
     interface SwirlIconPlayArrowAttributes {
+        "color": SwirlIconColor;
+        "label": string;
+        "size": SwirlIconSize;
+    }
+    interface SwirlIconPodcastAttributes {
         "color": SwirlIconColor;
         "label": string;
         "size": SwirlIconSize;
@@ -17957,6 +18212,11 @@ declare namespace LocalJSX {
         "size": SwirlIconSize;
     }
     interface SwirlIconRepeatAttributes {
+        "color": SwirlIconColor;
+        "label": string;
+        "size": SwirlIconSize;
+    }
+    interface SwirlIconReplay10Attributes {
         "color": SwirlIconColor;
         "label": string;
         "size": SwirlIconSize;
@@ -18350,6 +18610,7 @@ declare namespace LocalJSX {
         "active": boolean;
         "label": string;
         "level": number;
+        "maxHeight": string;
         "mobileBackButtonLabel": string;
         "mobileCloseMenuButtonLabel": string;
         "placement": Placement;
@@ -18528,6 +18789,7 @@ declare namespace LocalJSX {
         "checked": string;
         "description": string;
         "disabled": boolean;
+        "icon": string;
         "inputId": string;
         "inputName": string;
         "invalid": boolean;
@@ -18622,6 +18884,7 @@ declare namespace LocalJSX {
         "invalid": boolean;
         "label": string;
         "multiSelect": boolean;
+        "readonly": boolean;
         "required": boolean;
         "searchInputLabel": string;
         "searchLoading": boolean;
@@ -19106,6 +19369,10 @@ declare namespace LocalJSX {
         "enableDragDrop": boolean;
         "label": string;
         "loading": boolean;
+        "enableVirtualization": boolean;
+        "virtualizationRowCount": number;
+        "virtualizationEstimatedRowHeight": number;
+        "virtualizationOverscan": number;
     }
     interface SwirlTableColumnAttributes {
         "variant": SwirlTableColumnVariant;
@@ -19269,6 +19536,7 @@ declare namespace LocalJSX {
     }
     interface SwirlTooltipAttributes {
         "active": boolean;
+        "allowHtml": boolean;
         "content": string;
         "delay": number;
         "enableFlip": boolean;
@@ -19340,7 +19608,7 @@ declare namespace LocalJSX {
         "swirl-card": Omit<SwirlCard, keyof SwirlCardAttributes> & { [K in keyof SwirlCard & keyof SwirlCardAttributes]?: SwirlCard[K] } & { [K in keyof SwirlCard & keyof SwirlCardAttributes as `attr:${K}`]?: SwirlCardAttributes[K] } & { [K in keyof SwirlCard & keyof SwirlCardAttributes as `prop:${K}`]?: SwirlCard[K] };
         "swirl-carousel": Omit<SwirlCarousel, keyof SwirlCarouselAttributes> & { [K in keyof SwirlCarousel & keyof SwirlCarouselAttributes]?: SwirlCarousel[K] } & { [K in keyof SwirlCarousel & keyof SwirlCarouselAttributes as `attr:${K}`]?: SwirlCarouselAttributes[K] } & { [K in keyof SwirlCarousel & keyof SwirlCarouselAttributes as `prop:${K}`]?: SwirlCarousel[K] } & OneOf<"label", SwirlCarousel["label"], SwirlCarouselAttributes["label"]>;
         "swirl-carousel-slide": Omit<SwirlCarouselSlide, keyof SwirlCarouselSlideAttributes> & { [K in keyof SwirlCarouselSlide & keyof SwirlCarouselSlideAttributes]?: SwirlCarouselSlide[K] } & { [K in keyof SwirlCarouselSlide & keyof SwirlCarouselSlideAttributes as `attr:${K}`]?: SwirlCarouselSlideAttributes[K] } & { [K in keyof SwirlCarouselSlide & keyof SwirlCarouselSlideAttributes as `prop:${K}`]?: SwirlCarouselSlide[K] };
-        "swirl-checkbox": Omit<SwirlCheckbox, keyof SwirlCheckboxAttributes> & { [K in keyof SwirlCheckbox & keyof SwirlCheckboxAttributes]?: SwirlCheckbox[K] } & { [K in keyof SwirlCheckbox & keyof SwirlCheckboxAttributes as `attr:${K}`]?: SwirlCheckboxAttributes[K] } & { [K in keyof SwirlCheckbox & keyof SwirlCheckboxAttributes as `prop:${K}`]?: SwirlCheckbox[K] } & OneOf<"inputId", SwirlCheckbox["inputId"], SwirlCheckboxAttributes["inputId"]> & OneOf<"inputName", SwirlCheckbox["inputName"], SwirlCheckboxAttributes["inputName"]>;
+        "swirl-checkbox": Omit<SwirlCheckbox, keyof SwirlCheckboxAttributes> & { [K in keyof SwirlCheckbox & keyof SwirlCheckboxAttributes]?: SwirlCheckbox[K] } & { [K in keyof SwirlCheckbox & keyof SwirlCheckboxAttributes as `attr:${K}`]?: SwirlCheckboxAttributes[K] } & { [K in keyof SwirlCheckbox & keyof SwirlCheckboxAttributes as `prop:${K}`]?: SwirlCheckbox[K] } & OneOf<"inputName", SwirlCheckbox["inputName"], SwirlCheckboxAttributes["inputName"]>;
         "swirl-chip": Omit<SwirlChip, keyof SwirlChipAttributes> & { [K in keyof SwirlChip & keyof SwirlChipAttributes]?: SwirlChip[K] } & { [K in keyof SwirlChip & keyof SwirlChipAttributes as `attr:${K}`]?: SwirlChipAttributes[K] } & { [K in keyof SwirlChip & keyof SwirlChipAttributes as `prop:${K}`]?: SwirlChip[K] } & OneOf<"label", SwirlChip["label"], SwirlChipAttributes["label"]>;
         "swirl-color-input": Omit<SwirlColorInput, keyof SwirlColorInputAttributes> & { [K in keyof SwirlColorInput & keyof SwirlColorInputAttributes]?: SwirlColorInput[K] } & { [K in keyof SwirlColorInput & keyof SwirlColorInputAttributes as `attr:${K}`]?: SwirlColorInputAttributes[K] } & { [K in keyof SwirlColorInput & keyof SwirlColorInputAttributes as `prop:${K}`]?: SwirlColorInput[K] };
         "swirl-columns": Omit<SwirlColumns, keyof SwirlColumnsAttributes> & { [K in keyof SwirlColumns & keyof SwirlColumnsAttributes]?: SwirlColumns[K] } & { [K in keyof SwirlColumns & keyof SwirlColumnsAttributes as `attr:${K}`]?: SwirlColumnsAttributes[K] } & { [K in keyof SwirlColumns & keyof SwirlColumnsAttributes as `prop:${K}`]?: SwirlColumns[K] };
@@ -19470,10 +19738,12 @@ declare namespace LocalJSX {
         "swirl-icon-filter": Omit<SwirlIconFilter, keyof SwirlIconFilterAttributes> & { [K in keyof SwirlIconFilter & keyof SwirlIconFilterAttributes]?: SwirlIconFilter[K] } & { [K in keyof SwirlIconFilter & keyof SwirlIconFilterAttributes as `attr:${K}`]?: SwirlIconFilterAttributes[K] } & { [K in keyof SwirlIconFilter & keyof SwirlIconFilterAttributes as `prop:${K}`]?: SwirlIconFilter[K] };
         "swirl-icon-folder": Omit<SwirlIconFolder, keyof SwirlIconFolderAttributes> & { [K in keyof SwirlIconFolder & keyof SwirlIconFolderAttributes]?: SwirlIconFolder[K] } & { [K in keyof SwirlIconFolder & keyof SwirlIconFolderAttributes as `attr:${K}`]?: SwirlIconFolderAttributes[K] } & { [K in keyof SwirlIconFolder & keyof SwirlIconFolderAttributes as `prop:${K}`]?: SwirlIconFolder[K] };
         "swirl-icon-folder-shared": Omit<SwirlIconFolderShared, keyof SwirlIconFolderSharedAttributes> & { [K in keyof SwirlIconFolderShared & keyof SwirlIconFolderSharedAttributes]?: SwirlIconFolderShared[K] } & { [K in keyof SwirlIconFolderShared & keyof SwirlIconFolderSharedAttributes as `attr:${K}`]?: SwirlIconFolderSharedAttributes[K] } & { [K in keyof SwirlIconFolderShared & keyof SwirlIconFolderSharedAttributes as `prop:${K}`]?: SwirlIconFolderShared[K] };
+        "swirl-icon-folder-supervised": Omit<SwirlIconFolderSupervised, keyof SwirlIconFolderSupervisedAttributes> & { [K in keyof SwirlIconFolderSupervised & keyof SwirlIconFolderSupervisedAttributes]?: SwirlIconFolderSupervised[K] } & { [K in keyof SwirlIconFolderSupervised & keyof SwirlIconFolderSupervisedAttributes as `attr:${K}`]?: SwirlIconFolderSupervisedAttributes[K] } & { [K in keyof SwirlIconFolderSupervised & keyof SwirlIconFolderSupervisedAttributes as `prop:${K}`]?: SwirlIconFolderSupervised[K] };
         "swirl-icon-format-h-one": Omit<SwirlIconFormatHOne, keyof SwirlIconFormatHOneAttributes> & { [K in keyof SwirlIconFormatHOne & keyof SwirlIconFormatHOneAttributes]?: SwirlIconFormatHOne[K] } & { [K in keyof SwirlIconFormatHOne & keyof SwirlIconFormatHOneAttributes as `attr:${K}`]?: SwirlIconFormatHOneAttributes[K] } & { [K in keyof SwirlIconFormatHOne & keyof SwirlIconFormatHOneAttributes as `prop:${K}`]?: SwirlIconFormatHOne[K] };
         "swirl-icon-format-list-bulleted": Omit<SwirlIconFormatListBulleted, keyof SwirlIconFormatListBulletedAttributes> & { [K in keyof SwirlIconFormatListBulleted & keyof SwirlIconFormatListBulletedAttributes]?: SwirlIconFormatListBulleted[K] } & { [K in keyof SwirlIconFormatListBulleted & keyof SwirlIconFormatListBulletedAttributes as `attr:${K}`]?: SwirlIconFormatListBulletedAttributes[K] } & { [K in keyof SwirlIconFormatListBulleted & keyof SwirlIconFormatListBulletedAttributes as `prop:${K}`]?: SwirlIconFormatListBulleted[K] };
         "swirl-icon-format-list-numbered": Omit<SwirlIconFormatListNumbered, keyof SwirlIconFormatListNumberedAttributes> & { [K in keyof SwirlIconFormatListNumbered & keyof SwirlIconFormatListNumberedAttributes]?: SwirlIconFormatListNumbered[K] } & { [K in keyof SwirlIconFormatListNumbered & keyof SwirlIconFormatListNumberedAttributes as `attr:${K}`]?: SwirlIconFormatListNumberedAttributes[K] } & { [K in keyof SwirlIconFormatListNumbered & keyof SwirlIconFormatListNumberedAttributes as `prop:${K}`]?: SwirlIconFormatListNumbered[K] };
         "swirl-icon-forward": Omit<SwirlIconForward, keyof SwirlIconForwardAttributes> & { [K in keyof SwirlIconForward & keyof SwirlIconForwardAttributes]?: SwirlIconForward[K] } & { [K in keyof SwirlIconForward & keyof SwirlIconForwardAttributes as `attr:${K}`]?: SwirlIconForwardAttributes[K] } & { [K in keyof SwirlIconForward & keyof SwirlIconForwardAttributes as `prop:${K}`]?: SwirlIconForward[K] };
+        "swirl-icon-forward10": Omit<SwirlIconForward10, keyof SwirlIconForward10Attributes> & { [K in keyof SwirlIconForward10 & keyof SwirlIconForward10Attributes]?: SwirlIconForward10[K] } & { [K in keyof SwirlIconForward10 & keyof SwirlIconForward10Attributes as `attr:${K}`]?: SwirlIconForward10Attributes[K] } & { [K in keyof SwirlIconForward10 & keyof SwirlIconForward10Attributes as `prop:${K}`]?: SwirlIconForward10[K] };
         "swirl-icon-front-hand": Omit<SwirlIconFrontHand, keyof SwirlIconFrontHandAttributes> & { [K in keyof SwirlIconFrontHand & keyof SwirlIconFrontHandAttributes]?: SwirlIconFrontHand[K] } & { [K in keyof SwirlIconFrontHand & keyof SwirlIconFrontHandAttributes as `attr:${K}`]?: SwirlIconFrontHandAttributes[K] } & { [K in keyof SwirlIconFrontHand & keyof SwirlIconFrontHandAttributes as `prop:${K}`]?: SwirlIconFrontHand[K] };
         "swirl-icon-fullscreen": Omit<SwirlIconFullscreen, keyof SwirlIconFullscreenAttributes> & { [K in keyof SwirlIconFullscreen & keyof SwirlIconFullscreenAttributes]?: SwirlIconFullscreen[K] } & { [K in keyof SwirlIconFullscreen & keyof SwirlIconFullscreenAttributes as `attr:${K}`]?: SwirlIconFullscreenAttributes[K] } & { [K in keyof SwirlIconFullscreen & keyof SwirlIconFullscreenAttributes as `prop:${K}`]?: SwirlIconFullscreen[K] };
         "swirl-icon-fullscreen-exit": Omit<SwirlIconFullscreenExit, keyof SwirlIconFullscreenExitAttributes> & { [K in keyof SwirlIconFullscreenExit & keyof SwirlIconFullscreenExitAttributes]?: SwirlIconFullscreenExit[K] } & { [K in keyof SwirlIconFullscreenExit & keyof SwirlIconFullscreenExitAttributes as `attr:${K}`]?: SwirlIconFullscreenExitAttributes[K] } & { [K in keyof SwirlIconFullscreenExit & keyof SwirlIconFullscreenExitAttributes as `prop:${K}`]?: SwirlIconFullscreenExit[K] };
@@ -19491,6 +19761,7 @@ declare namespace LocalJSX {
         "swirl-icon-home": Omit<SwirlIconHome, keyof SwirlIconHomeAttributes> & { [K in keyof SwirlIconHome & keyof SwirlIconHomeAttributes]?: SwirlIconHome[K] } & { [K in keyof SwirlIconHome & keyof SwirlIconHomeAttributes as `attr:${K}`]?: SwirlIconHomeAttributes[K] } & { [K in keyof SwirlIconHome & keyof SwirlIconHomeAttributes as `prop:${K}`]?: SwirlIconHome[K] };
         "swirl-icon-home-filled": Omit<SwirlIconHomeFilled, keyof SwirlIconHomeFilledAttributes> & { [K in keyof SwirlIconHomeFilled & keyof SwirlIconHomeFilledAttributes]?: SwirlIconHomeFilled[K] } & { [K in keyof SwirlIconHomeFilled & keyof SwirlIconHomeFilledAttributes as `attr:${K}`]?: SwirlIconHomeFilledAttributes[K] } & { [K in keyof SwirlIconHomeFilled & keyof SwirlIconHomeFilledAttributes as `prop:${K}`]?: SwirlIconHomeFilled[K] };
         "swirl-icon-hr-resting": Omit<SwirlIconHrResting, keyof SwirlIconHrRestingAttributes> & { [K in keyof SwirlIconHrResting & keyof SwirlIconHrRestingAttributes]?: SwirlIconHrResting[K] } & { [K in keyof SwirlIconHrResting & keyof SwirlIconHrRestingAttributes as `attr:${K}`]?: SwirlIconHrRestingAttributes[K] } & { [K in keyof SwirlIconHrResting & keyof SwirlIconHrRestingAttributes as `prop:${K}`]?: SwirlIconHrResting[K] };
+        "swirl-icon-hub": Omit<SwirlIconHub, keyof SwirlIconHubAttributes> & { [K in keyof SwirlIconHub & keyof SwirlIconHubAttributes]?: SwirlIconHub[K] } & { [K in keyof SwirlIconHub & keyof SwirlIconHubAttributes as `attr:${K}`]?: SwirlIconHubAttributes[K] } & { [K in keyof SwirlIconHub & keyof SwirlIconHubAttributes as `prop:${K}`]?: SwirlIconHub[K] };
         "swirl-icon-image": Omit<SwirlIconImage, keyof SwirlIconImageAttributes> & { [K in keyof SwirlIconImage & keyof SwirlIconImageAttributes]?: SwirlIconImage[K] } & { [K in keyof SwirlIconImage & keyof SwirlIconImageAttributes as `attr:${K}`]?: SwirlIconImageAttributes[K] } & { [K in keyof SwirlIconImage & keyof SwirlIconImageAttributes as `prop:${K}`]?: SwirlIconImage[K] };
         "swirl-icon-improve-text": Omit<SwirlIconImproveText, keyof SwirlIconImproveTextAttributes> & { [K in keyof SwirlIconImproveText & keyof SwirlIconImproveTextAttributes]?: SwirlIconImproveText[K] } & { [K in keyof SwirlIconImproveText & keyof SwirlIconImproveTextAttributes as `attr:${K}`]?: SwirlIconImproveTextAttributes[K] } & { [K in keyof SwirlIconImproveText & keyof SwirlIconImproveTextAttributes as `prop:${K}`]?: SwirlIconImproveText[K] };
         "swirl-icon-info": Omit<SwirlIconInfo, keyof SwirlIconInfoAttributes> & { [K in keyof SwirlIconInfo & keyof SwirlIconInfoAttributes]?: SwirlIconInfo[K] } & { [K in keyof SwirlIconInfo & keyof SwirlIconInfoAttributes as `attr:${K}`]?: SwirlIconInfoAttributes[K] } & { [K in keyof SwirlIconInfo & keyof SwirlIconInfoAttributes as `prop:${K}`]?: SwirlIconInfo[K] };
@@ -19545,6 +19816,7 @@ declare namespace LocalJSX {
         "swirl-icon-notifications-off": Omit<SwirlIconNotificationsOff, keyof SwirlIconNotificationsOffAttributes> & { [K in keyof SwirlIconNotificationsOff & keyof SwirlIconNotificationsOffAttributes]?: SwirlIconNotificationsOff[K] } & { [K in keyof SwirlIconNotificationsOff & keyof SwirlIconNotificationsOffAttributes as `attr:${K}`]?: SwirlIconNotificationsOffAttributes[K] } & { [K in keyof SwirlIconNotificationsOff & keyof SwirlIconNotificationsOffAttributes as `prop:${K}`]?: SwirlIconNotificationsOff[K] };
         "swirl-icon-open-in-full": Omit<SwirlIconOpenInFull, keyof SwirlIconOpenInFullAttributes> & { [K in keyof SwirlIconOpenInFull & keyof SwirlIconOpenInFullAttributes]?: SwirlIconOpenInFull[K] } & { [K in keyof SwirlIconOpenInFull & keyof SwirlIconOpenInFullAttributes as `attr:${K}`]?: SwirlIconOpenInFullAttributes[K] } & { [K in keyof SwirlIconOpenInFull & keyof SwirlIconOpenInFullAttributes as `prop:${K}`]?: SwirlIconOpenInFull[K] };
         "swirl-icon-open-in-new": Omit<SwirlIconOpenInNew, keyof SwirlIconOpenInNewAttributes> & { [K in keyof SwirlIconOpenInNew & keyof SwirlIconOpenInNewAttributes]?: SwirlIconOpenInNew[K] } & { [K in keyof SwirlIconOpenInNew & keyof SwirlIconOpenInNewAttributes as `attr:${K}`]?: SwirlIconOpenInNewAttributes[K] } & { [K in keyof SwirlIconOpenInNew & keyof SwirlIconOpenInNewAttributes as `prop:${K}`]?: SwirlIconOpenInNew[K] };
+        "swirl-icon-palette": Omit<SwirlIconPalette, keyof SwirlIconPaletteAttributes> & { [K in keyof SwirlIconPalette & keyof SwirlIconPaletteAttributes]?: SwirlIconPalette[K] } & { [K in keyof SwirlIconPalette & keyof SwirlIconPaletteAttributes as `attr:${K}`]?: SwirlIconPaletteAttributes[K] } & { [K in keyof SwirlIconPalette & keyof SwirlIconPaletteAttributes as `prop:${K}`]?: SwirlIconPalette[K] };
         "swirl-icon-passkey": Omit<SwirlIconPasskey, keyof SwirlIconPasskeyAttributes> & { [K in keyof SwirlIconPasskey & keyof SwirlIconPasskeyAttributes]?: SwirlIconPasskey[K] } & { [K in keyof SwirlIconPasskey & keyof SwirlIconPasskeyAttributes as `attr:${K}`]?: SwirlIconPasskeyAttributes[K] } & { [K in keyof SwirlIconPasskey & keyof SwirlIconPasskeyAttributes as `prop:${K}`]?: SwirlIconPasskey[K] };
         "swirl-icon-password": Omit<SwirlIconPassword, keyof SwirlIconPasswordAttributes> & { [K in keyof SwirlIconPassword & keyof SwirlIconPasswordAttributes]?: SwirlIconPassword[K] } & { [K in keyof SwirlIconPassword & keyof SwirlIconPasswordAttributes as `attr:${K}`]?: SwirlIconPasswordAttributes[K] } & { [K in keyof SwirlIconPassword & keyof SwirlIconPasswordAttributes as `prop:${K}`]?: SwirlIconPassword[K] };
         "swirl-icon-patient-list": Omit<SwirlIconPatientList, keyof SwirlIconPatientListAttributes> & { [K in keyof SwirlIconPatientList & keyof SwirlIconPatientListAttributes]?: SwirlIconPatientList[K] } & { [K in keyof SwirlIconPatientList & keyof SwirlIconPatientListAttributes as `attr:${K}`]?: SwirlIconPatientListAttributes[K] } & { [K in keyof SwirlIconPatientList & keyof SwirlIconPatientListAttributes as `prop:${K}`]?: SwirlIconPatientList[K] };
@@ -19563,6 +19835,7 @@ declare namespace LocalJSX {
         "swirl-icon-pin-off": Omit<SwirlIconPinOff, keyof SwirlIconPinOffAttributes> & { [K in keyof SwirlIconPinOff & keyof SwirlIconPinOffAttributes]?: SwirlIconPinOff[K] } & { [K in keyof SwirlIconPinOff & keyof SwirlIconPinOffAttributes as `attr:${K}`]?: SwirlIconPinOffAttributes[K] } & { [K in keyof SwirlIconPinOff & keyof SwirlIconPinOffAttributes as `prop:${K}`]?: SwirlIconPinOff[K] };
         "swirl-icon-place": Omit<SwirlIconPlace, keyof SwirlIconPlaceAttributes> & { [K in keyof SwirlIconPlace & keyof SwirlIconPlaceAttributes]?: SwirlIconPlace[K] } & { [K in keyof SwirlIconPlace & keyof SwirlIconPlaceAttributes as `attr:${K}`]?: SwirlIconPlaceAttributes[K] } & { [K in keyof SwirlIconPlace & keyof SwirlIconPlaceAttributes as `prop:${K}`]?: SwirlIconPlace[K] };
         "swirl-icon-play-arrow": Omit<SwirlIconPlayArrow, keyof SwirlIconPlayArrowAttributes> & { [K in keyof SwirlIconPlayArrow & keyof SwirlIconPlayArrowAttributes]?: SwirlIconPlayArrow[K] } & { [K in keyof SwirlIconPlayArrow & keyof SwirlIconPlayArrowAttributes as `attr:${K}`]?: SwirlIconPlayArrowAttributes[K] } & { [K in keyof SwirlIconPlayArrow & keyof SwirlIconPlayArrowAttributes as `prop:${K}`]?: SwirlIconPlayArrow[K] };
+        "swirl-icon-podcast": Omit<SwirlIconPodcast, keyof SwirlIconPodcastAttributes> & { [K in keyof SwirlIconPodcast & keyof SwirlIconPodcastAttributes]?: SwirlIconPodcast[K] } & { [K in keyof SwirlIconPodcast & keyof SwirlIconPodcastAttributes as `attr:${K}`]?: SwirlIconPodcastAttributes[K] } & { [K in keyof SwirlIconPodcast & keyof SwirlIconPodcastAttributes as `prop:${K}`]?: SwirlIconPodcast[K] };
         "swirl-icon-poll": Omit<SwirlIconPoll, keyof SwirlIconPollAttributes> & { [K in keyof SwirlIconPoll & keyof SwirlIconPollAttributes]?: SwirlIconPoll[K] } & { [K in keyof SwirlIconPoll & keyof SwirlIconPollAttributes as `attr:${K}`]?: SwirlIconPollAttributes[K] } & { [K in keyof SwirlIconPoll & keyof SwirlIconPollAttributes as `prop:${K}`]?: SwirlIconPoll[K] };
         "swirl-icon-post-approval": Omit<SwirlIconPostApproval, keyof SwirlIconPostApprovalAttributes> & { [K in keyof SwirlIconPostApproval & keyof SwirlIconPostApprovalAttributes]?: SwirlIconPostApproval[K] } & { [K in keyof SwirlIconPostApproval & keyof SwirlIconPostApprovalAttributes as `attr:${K}`]?: SwirlIconPostApprovalAttributes[K] } & { [K in keyof SwirlIconPostApproval & keyof SwirlIconPostApprovalAttributes as `prop:${K}`]?: SwirlIconPostApproval[K] };
         "swirl-icon-present": Omit<SwirlIconPresent, keyof SwirlIconPresentAttributes> & { [K in keyof SwirlIconPresent & keyof SwirlIconPresentAttributes]?: SwirlIconPresent[K] } & { [K in keyof SwirlIconPresent & keyof SwirlIconPresentAttributes as `attr:${K}`]?: SwirlIconPresentAttributes[K] } & { [K in keyof SwirlIconPresent & keyof SwirlIconPresentAttributes as `prop:${K}`]?: SwirlIconPresent[K] };
@@ -19585,6 +19858,7 @@ declare namespace LocalJSX {
         "swirl-icon-remove-circle": Omit<SwirlIconRemoveCircle, keyof SwirlIconRemoveCircleAttributes> & { [K in keyof SwirlIconRemoveCircle & keyof SwirlIconRemoveCircleAttributes]?: SwirlIconRemoveCircle[K] } & { [K in keyof SwirlIconRemoveCircle & keyof SwirlIconRemoveCircleAttributes as `attr:${K}`]?: SwirlIconRemoveCircleAttributes[K] } & { [K in keyof SwirlIconRemoveCircle & keyof SwirlIconRemoveCircleAttributes as `prop:${K}`]?: SwirlIconRemoveCircle[K] };
         "swirl-icon-remove-moderator": Omit<SwirlIconRemoveModerator, keyof SwirlIconRemoveModeratorAttributes> & { [K in keyof SwirlIconRemoveModerator & keyof SwirlIconRemoveModeratorAttributes]?: SwirlIconRemoveModerator[K] } & { [K in keyof SwirlIconRemoveModerator & keyof SwirlIconRemoveModeratorAttributes as `attr:${K}`]?: SwirlIconRemoveModeratorAttributes[K] } & { [K in keyof SwirlIconRemoveModerator & keyof SwirlIconRemoveModeratorAttributes as `prop:${K}`]?: SwirlIconRemoveModerator[K] };
         "swirl-icon-repeat": Omit<SwirlIconRepeat, keyof SwirlIconRepeatAttributes> & { [K in keyof SwirlIconRepeat & keyof SwirlIconRepeatAttributes]?: SwirlIconRepeat[K] } & { [K in keyof SwirlIconRepeat & keyof SwirlIconRepeatAttributes as `attr:${K}`]?: SwirlIconRepeatAttributes[K] } & { [K in keyof SwirlIconRepeat & keyof SwirlIconRepeatAttributes as `prop:${K}`]?: SwirlIconRepeat[K] };
+        "swirl-icon-replay10": Omit<SwirlIconReplay10, keyof SwirlIconReplay10Attributes> & { [K in keyof SwirlIconReplay10 & keyof SwirlIconReplay10Attributes]?: SwirlIconReplay10[K] } & { [K in keyof SwirlIconReplay10 & keyof SwirlIconReplay10Attributes as `attr:${K}`]?: SwirlIconReplay10Attributes[K] } & { [K in keyof SwirlIconReplay10 & keyof SwirlIconReplay10Attributes as `prop:${K}`]?: SwirlIconReplay10[K] };
         "swirl-icon-reply": Omit<SwirlIconReply, keyof SwirlIconReplyAttributes> & { [K in keyof SwirlIconReply & keyof SwirlIconReplyAttributes]?: SwirlIconReply[K] } & { [K in keyof SwirlIconReply & keyof SwirlIconReplyAttributes as `attr:${K}`]?: SwirlIconReplyAttributes[K] } & { [K in keyof SwirlIconReply & keyof SwirlIconReplyAttributes as `prop:${K}`]?: SwirlIconReply[K] };
         "swirl-icon-report": Omit<SwirlIconReport, keyof SwirlIconReportAttributes> & { [K in keyof SwirlIconReport & keyof SwirlIconReportAttributes]?: SwirlIconReport[K] } & { [K in keyof SwirlIconReport & keyof SwirlIconReportAttributes as `attr:${K}`]?: SwirlIconReportAttributes[K] } & { [K in keyof SwirlIconReport & keyof SwirlIconReportAttributes as `prop:${K}`]?: SwirlIconReport[K] };
         "swirl-icon-roadmap": Omit<SwirlIconRoadmap, keyof SwirlIconRoadmapAttributes> & { [K in keyof SwirlIconRoadmap & keyof SwirlIconRoadmapAttributes]?: SwirlIconRoadmap[K] } & { [K in keyof SwirlIconRoadmap & keyof SwirlIconRoadmapAttributes as `attr:${K}`]?: SwirlIconRoadmapAttributes[K] } & { [K in keyof SwirlIconRoadmap & keyof SwirlIconRoadmapAttributes as `prop:${K}`]?: SwirlIconRoadmap[K] };
@@ -19708,7 +19982,7 @@ declare namespace LocalJSX {
         "swirl-popover": Omit<SwirlPopover, keyof SwirlPopoverAttributes> & { [K in keyof SwirlPopover & keyof SwirlPopoverAttributes]?: SwirlPopover[K] } & { [K in keyof SwirlPopover & keyof SwirlPopoverAttributes as `attr:${K}`]?: SwirlPopoverAttributes[K] } & { [K in keyof SwirlPopover & keyof SwirlPopoverAttributes as `prop:${K}`]?: SwirlPopover[K] } & OneOf<"label", SwirlPopover["label"], SwirlPopoverAttributes["label"]>;
         "swirl-popover-trigger": Omit<SwirlPopoverTrigger, keyof SwirlPopoverTriggerAttributes> & { [K in keyof SwirlPopoverTrigger & keyof SwirlPopoverTriggerAttributes]?: SwirlPopoverTrigger[K] } & { [K in keyof SwirlPopoverTrigger & keyof SwirlPopoverTriggerAttributes as `attr:${K}`]?: SwirlPopoverTriggerAttributes[K] } & { [K in keyof SwirlPopoverTrigger & keyof SwirlPopoverTriggerAttributes as `prop:${K}`]?: SwirlPopoverTrigger[K] } & OneOf<"swirlPopover", SwirlPopoverTrigger["swirlPopover"], SwirlPopoverTriggerAttributes["swirlPopover"]>;
         "swirl-progress-indicator": Omit<SwirlProgressIndicator, keyof SwirlProgressIndicatorAttributes> & { [K in keyof SwirlProgressIndicator & keyof SwirlProgressIndicatorAttributes]?: SwirlProgressIndicator[K] } & { [K in keyof SwirlProgressIndicator & keyof SwirlProgressIndicatorAttributes as `attr:${K}`]?: SwirlProgressIndicatorAttributes[K] } & { [K in keyof SwirlProgressIndicator & keyof SwirlProgressIndicatorAttributes as `prop:${K}`]?: SwirlProgressIndicator[K] } & OneOf<"label", SwirlProgressIndicator["label"], SwirlProgressIndicatorAttributes["label"]>;
-        "swirl-radio": Omit<SwirlRadio, keyof SwirlRadioAttributes> & { [K in keyof SwirlRadio & keyof SwirlRadioAttributes]?: SwirlRadio[K] } & { [K in keyof SwirlRadio & keyof SwirlRadioAttributes as `attr:${K}`]?: SwirlRadioAttributes[K] } & { [K in keyof SwirlRadio & keyof SwirlRadioAttributes as `prop:${K}`]?: SwirlRadio[K] } & OneOf<"inputId", SwirlRadio["inputId"], SwirlRadioAttributes["inputId"]> & OneOf<"inputName", SwirlRadio["inputName"], SwirlRadioAttributes["inputName"]> & OneOf<"value", SwirlRadio["value"], SwirlRadioAttributes["value"]>;
+        "swirl-radio": Omit<SwirlRadio, keyof SwirlRadioAttributes> & { [K in keyof SwirlRadio & keyof SwirlRadioAttributes]?: SwirlRadio[K] } & { [K in keyof SwirlRadio & keyof SwirlRadioAttributes as `attr:${K}`]?: SwirlRadioAttributes[K] } & { [K in keyof SwirlRadio & keyof SwirlRadioAttributes as `prop:${K}`]?: SwirlRadio[K] } & OneOf<"inputName", SwirlRadio["inputName"], SwirlRadioAttributes["inputName"]> & OneOf<"value", SwirlRadio["value"], SwirlRadioAttributes["value"]>;
         "swirl-radio-group": Omit<SwirlRadioGroup, keyof SwirlRadioGroupAttributes> & { [K in keyof SwirlRadioGroup & keyof SwirlRadioGroupAttributes]?: SwirlRadioGroup[K] } & { [K in keyof SwirlRadioGroup & keyof SwirlRadioGroupAttributes as `attr:${K}`]?: SwirlRadioGroupAttributes[K] } & { [K in keyof SwirlRadioGroup & keyof SwirlRadioGroupAttributes as `prop:${K}`]?: SwirlRadioGroup[K] };
         "swirl-resource-list": Omit<SwirlResourceList, keyof SwirlResourceListAttributes> & { [K in keyof SwirlResourceList & keyof SwirlResourceListAttributes]?: SwirlResourceList[K] } & { [K in keyof SwirlResourceList & keyof SwirlResourceListAttributes as `attr:${K}`]?: SwirlResourceListAttributes[K] } & { [K in keyof SwirlResourceList & keyof SwirlResourceListAttributes as `prop:${K}`]?: SwirlResourceList[K] };
         "swirl-resource-list-file-item": Omit<SwirlResourceListFileItem, keyof SwirlResourceListFileItemAttributes> & { [K in keyof SwirlResourceListFileItem & keyof SwirlResourceListFileItemAttributes]?: SwirlResourceListFileItem[K] } & { [K in keyof SwirlResourceListFileItem & keyof SwirlResourceListFileItemAttributes as `attr:${K}`]?: SwirlResourceListFileItemAttributes[K] } & { [K in keyof SwirlResourceListFileItem & keyof SwirlResourceListFileItemAttributes as `prop:${K}`]?: SwirlResourceListFileItem[K] } & OneOf<"label", SwirlResourceListFileItem["label"], SwirlResourceListFileItemAttributes["label"]>;
@@ -19724,7 +19998,7 @@ declare namespace LocalJSX {
         "swirl-spinner": Omit<SwirlSpinner, keyof SwirlSpinnerAttributes> & { [K in keyof SwirlSpinner & keyof SwirlSpinnerAttributes]?: SwirlSpinner[K] } & { [K in keyof SwirlSpinner & keyof SwirlSpinnerAttributes as `attr:${K}`]?: SwirlSpinnerAttributes[K] } & { [K in keyof SwirlSpinner & keyof SwirlSpinnerAttributes as `prop:${K}`]?: SwirlSpinner[K] };
         "swirl-stack": Omit<SwirlStack, keyof SwirlStackAttributes> & { [K in keyof SwirlStack & keyof SwirlStackAttributes]?: SwirlStack[K] } & { [K in keyof SwirlStack & keyof SwirlStackAttributes as `attr:${K}`]?: SwirlStackAttributes[K] } & { [K in keyof SwirlStack & keyof SwirlStackAttributes as `prop:${K}`]?: SwirlStack[K] };
         "swirl-status-indicator": Omit<SwirlStatusIndicator, keyof SwirlStatusIndicatorAttributes> & { [K in keyof SwirlStatusIndicator & keyof SwirlStatusIndicatorAttributes]?: SwirlStatusIndicator[K] } & { [K in keyof SwirlStatusIndicator & keyof SwirlStatusIndicatorAttributes as `attr:${K}`]?: SwirlStatusIndicatorAttributes[K] } & { [K in keyof SwirlStatusIndicator & keyof SwirlStatusIndicatorAttributes as `prop:${K}`]?: SwirlStatusIndicator[K] } & OneOf<"intent", SwirlStatusIndicator["intent"], SwirlStatusIndicatorAttributes["intent"]> & OneOf<"label", SwirlStatusIndicator["label"], SwirlStatusIndicatorAttributes["label"]>;
-        "swirl-switch": Omit<SwirlSwitch, keyof SwirlSwitchAttributes> & { [K in keyof SwirlSwitch & keyof SwirlSwitchAttributes]?: SwirlSwitch[K] } & { [K in keyof SwirlSwitch & keyof SwirlSwitchAttributes as `attr:${K}`]?: SwirlSwitchAttributes[K] } & { [K in keyof SwirlSwitch & keyof SwirlSwitchAttributes as `prop:${K}`]?: SwirlSwitch[K] } & OneOf<"inputId", SwirlSwitch["inputId"], SwirlSwitchAttributes["inputId"]> & OneOf<"inputName", SwirlSwitch["inputName"], SwirlSwitchAttributes["inputName"]>;
+        "swirl-switch": Omit<SwirlSwitch, keyof SwirlSwitchAttributes> & { [K in keyof SwirlSwitch & keyof SwirlSwitchAttributes]?: SwirlSwitch[K] } & { [K in keyof SwirlSwitch & keyof SwirlSwitchAttributes as `attr:${K}`]?: SwirlSwitchAttributes[K] } & { [K in keyof SwirlSwitch & keyof SwirlSwitchAttributes as `prop:${K}`]?: SwirlSwitch[K] } & OneOf<"inputName", SwirlSwitch["inputName"], SwirlSwitchAttributes["inputName"]>;
         "swirl-symbol": Omit<SwirlSymbol, keyof SwirlSymbolAttributes> & { [K in keyof SwirlSymbol & keyof SwirlSymbolAttributes]?: SwirlSymbol[K] } & { [K in keyof SwirlSymbol & keyof SwirlSymbolAttributes as `attr:${K}`]?: SwirlSymbolAttributes[K] } & { [K in keyof SwirlSymbol & keyof SwirlSymbolAttributes as `prop:${K}`]?: SwirlSymbol[K] } & OneOf<"glyph", SwirlSymbol["glyph"], SwirlSymbolAttributes["glyph"]>;
         "swirl-symbol-ac-unit": Omit<SwirlSymbolAcUnit, keyof SwirlSymbolAcUnitAttributes> & { [K in keyof SwirlSymbolAcUnit & keyof SwirlSymbolAcUnitAttributes]?: SwirlSymbolAcUnit[K] } & { [K in keyof SwirlSymbolAcUnit & keyof SwirlSymbolAcUnitAttributes as `attr:${K}`]?: SwirlSymbolAcUnitAttributes[K] } & { [K in keyof SwirlSymbolAcUnit & keyof SwirlSymbolAcUnitAttributes as `prop:${K}`]?: SwirlSymbolAcUnit[K] };
         "swirl-symbol-account-circle": Omit<SwirlSymbolAccountCircle, keyof SwirlSymbolAccountCircleAttributes> & { [K in keyof SwirlSymbolAccountCircle & keyof SwirlSymbolAccountCircleAttributes]?: SwirlSymbolAccountCircle[K] } & { [K in keyof SwirlSymbolAccountCircle & keyof SwirlSymbolAccountCircleAttributes as `attr:${K}`]?: SwirlSymbolAccountCircleAttributes[K] } & { [K in keyof SwirlSymbolAccountCircle & keyof SwirlSymbolAccountCircleAttributes as `prop:${K}`]?: SwirlSymbolAccountCircle[K] };
@@ -20032,10 +20306,12 @@ declare module "@stencil/core" {
             "swirl-icon-filter": LocalJSX.IntrinsicElements["swirl-icon-filter"] & JSXBase.HTMLAttributes<HTMLSwirlIconFilterElement>;
             "swirl-icon-folder": LocalJSX.IntrinsicElements["swirl-icon-folder"] & JSXBase.HTMLAttributes<HTMLSwirlIconFolderElement>;
             "swirl-icon-folder-shared": LocalJSX.IntrinsicElements["swirl-icon-folder-shared"] & JSXBase.HTMLAttributes<HTMLSwirlIconFolderSharedElement>;
+            "swirl-icon-folder-supervised": LocalJSX.IntrinsicElements["swirl-icon-folder-supervised"] & JSXBase.HTMLAttributes<HTMLSwirlIconFolderSupervisedElement>;
             "swirl-icon-format-h-one": LocalJSX.IntrinsicElements["swirl-icon-format-h-one"] & JSXBase.HTMLAttributes<HTMLSwirlIconFormatHOneElement>;
             "swirl-icon-format-list-bulleted": LocalJSX.IntrinsicElements["swirl-icon-format-list-bulleted"] & JSXBase.HTMLAttributes<HTMLSwirlIconFormatListBulletedElement>;
             "swirl-icon-format-list-numbered": LocalJSX.IntrinsicElements["swirl-icon-format-list-numbered"] & JSXBase.HTMLAttributes<HTMLSwirlIconFormatListNumberedElement>;
             "swirl-icon-forward": LocalJSX.IntrinsicElements["swirl-icon-forward"] & JSXBase.HTMLAttributes<HTMLSwirlIconForwardElement>;
+            "swirl-icon-forward10": LocalJSX.IntrinsicElements["swirl-icon-forward10"] & JSXBase.HTMLAttributes<HTMLSwirlIconForward10Element>;
             "swirl-icon-front-hand": LocalJSX.IntrinsicElements["swirl-icon-front-hand"] & JSXBase.HTMLAttributes<HTMLSwirlIconFrontHandElement>;
             "swirl-icon-fullscreen": LocalJSX.IntrinsicElements["swirl-icon-fullscreen"] & JSXBase.HTMLAttributes<HTMLSwirlIconFullscreenElement>;
             "swirl-icon-fullscreen-exit": LocalJSX.IntrinsicElements["swirl-icon-fullscreen-exit"] & JSXBase.HTMLAttributes<HTMLSwirlIconFullscreenExitElement>;
@@ -20053,6 +20329,7 @@ declare module "@stencil/core" {
             "swirl-icon-home": LocalJSX.IntrinsicElements["swirl-icon-home"] & JSXBase.HTMLAttributes<HTMLSwirlIconHomeElement>;
             "swirl-icon-home-filled": LocalJSX.IntrinsicElements["swirl-icon-home-filled"] & JSXBase.HTMLAttributes<HTMLSwirlIconHomeFilledElement>;
             "swirl-icon-hr-resting": LocalJSX.IntrinsicElements["swirl-icon-hr-resting"] & JSXBase.HTMLAttributes<HTMLSwirlIconHrRestingElement>;
+            "swirl-icon-hub": LocalJSX.IntrinsicElements["swirl-icon-hub"] & JSXBase.HTMLAttributes<HTMLSwirlIconHubElement>;
             "swirl-icon-image": LocalJSX.IntrinsicElements["swirl-icon-image"] & JSXBase.HTMLAttributes<HTMLSwirlIconImageElement>;
             "swirl-icon-improve-text": LocalJSX.IntrinsicElements["swirl-icon-improve-text"] & JSXBase.HTMLAttributes<HTMLSwirlIconImproveTextElement>;
             "swirl-icon-info": LocalJSX.IntrinsicElements["swirl-icon-info"] & JSXBase.HTMLAttributes<HTMLSwirlIconInfoElement>;
@@ -20107,6 +20384,7 @@ declare module "@stencil/core" {
             "swirl-icon-notifications-off": LocalJSX.IntrinsicElements["swirl-icon-notifications-off"] & JSXBase.HTMLAttributes<HTMLSwirlIconNotificationsOffElement>;
             "swirl-icon-open-in-full": LocalJSX.IntrinsicElements["swirl-icon-open-in-full"] & JSXBase.HTMLAttributes<HTMLSwirlIconOpenInFullElement>;
             "swirl-icon-open-in-new": LocalJSX.IntrinsicElements["swirl-icon-open-in-new"] & JSXBase.HTMLAttributes<HTMLSwirlIconOpenInNewElement>;
+            "swirl-icon-palette": LocalJSX.IntrinsicElements["swirl-icon-palette"] & JSXBase.HTMLAttributes<HTMLSwirlIconPaletteElement>;
             "swirl-icon-passkey": LocalJSX.IntrinsicElements["swirl-icon-passkey"] & JSXBase.HTMLAttributes<HTMLSwirlIconPasskeyElement>;
             "swirl-icon-password": LocalJSX.IntrinsicElements["swirl-icon-password"] & JSXBase.HTMLAttributes<HTMLSwirlIconPasswordElement>;
             "swirl-icon-patient-list": LocalJSX.IntrinsicElements["swirl-icon-patient-list"] & JSXBase.HTMLAttributes<HTMLSwirlIconPatientListElement>;
@@ -20125,6 +20403,7 @@ declare module "@stencil/core" {
             "swirl-icon-pin-off": LocalJSX.IntrinsicElements["swirl-icon-pin-off"] & JSXBase.HTMLAttributes<HTMLSwirlIconPinOffElement>;
             "swirl-icon-place": LocalJSX.IntrinsicElements["swirl-icon-place"] & JSXBase.HTMLAttributes<HTMLSwirlIconPlaceElement>;
             "swirl-icon-play-arrow": LocalJSX.IntrinsicElements["swirl-icon-play-arrow"] & JSXBase.HTMLAttributes<HTMLSwirlIconPlayArrowElement>;
+            "swirl-icon-podcast": LocalJSX.IntrinsicElements["swirl-icon-podcast"] & JSXBase.HTMLAttributes<HTMLSwirlIconPodcastElement>;
             "swirl-icon-poll": LocalJSX.IntrinsicElements["swirl-icon-poll"] & JSXBase.HTMLAttributes<HTMLSwirlIconPollElement>;
             "swirl-icon-post-approval": LocalJSX.IntrinsicElements["swirl-icon-post-approval"] & JSXBase.HTMLAttributes<HTMLSwirlIconPostApprovalElement>;
             "swirl-icon-present": LocalJSX.IntrinsicElements["swirl-icon-present"] & JSXBase.HTMLAttributes<HTMLSwirlIconPresentElement>;
@@ -20147,6 +20426,7 @@ declare module "@stencil/core" {
             "swirl-icon-remove-circle": LocalJSX.IntrinsicElements["swirl-icon-remove-circle"] & JSXBase.HTMLAttributes<HTMLSwirlIconRemoveCircleElement>;
             "swirl-icon-remove-moderator": LocalJSX.IntrinsicElements["swirl-icon-remove-moderator"] & JSXBase.HTMLAttributes<HTMLSwirlIconRemoveModeratorElement>;
             "swirl-icon-repeat": LocalJSX.IntrinsicElements["swirl-icon-repeat"] & JSXBase.HTMLAttributes<HTMLSwirlIconRepeatElement>;
+            "swirl-icon-replay10": LocalJSX.IntrinsicElements["swirl-icon-replay10"] & JSXBase.HTMLAttributes<HTMLSwirlIconReplay10Element>;
             "swirl-icon-reply": LocalJSX.IntrinsicElements["swirl-icon-reply"] & JSXBase.HTMLAttributes<HTMLSwirlIconReplyElement>;
             "swirl-icon-report": LocalJSX.IntrinsicElements["swirl-icon-report"] & JSXBase.HTMLAttributes<HTMLSwirlIconReportElement>;
             "swirl-icon-roadmap": LocalJSX.IntrinsicElements["swirl-icon-roadmap"] & JSXBase.HTMLAttributes<HTMLSwirlIconRoadmapElement>;
