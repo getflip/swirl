@@ -460,8 +460,8 @@ export class SwirlModal {
     [
       this.scrollContainer,
       this.sidebarScrollContainer,
-      ...(this.contentSlot?.assignedElements() ?? []),
-      ...(this.sidebarContentSlot?.assignedElements() ?? []),
+      ...(this.contentSlot?.assignedElements({ flatten: true }) ?? []),
+      ...(this.sidebarContentSlot?.assignedElements({ flatten: true }) ?? []),
     ]
       .filter(Boolean)
       .forEach((element) =>
