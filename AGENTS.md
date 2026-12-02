@@ -1,12 +1,28 @@
-# AGENTS.md
+# Project overview
 
-This file provides guidance to AI agents ([AGENTS.md](https://AGENTS.md)) when
-working in the Swirl repository.
+Swirl is Flip's design system. Flip apps consume the published npm packages.
+Before working in a package, investigation included, read the file named in
+parentheses.
 
-Swirl is Flip's design system: Stencil web components with generated React and
-Angular wrappers, design tokens, icons, and the Swirl MCP server
-(`packages/swirl-ai` builds its data, `packages/swirl-mcp` serves it). Flip apps
-consume the published npm packages.
+- `packages/swirl-components` (`AGENTS.md`): Stencil web components, their
+  Storybook and the contribution docs
+- `packages/swirl-components-angular`, `packages/swirl-components-react`:
+  Wrappers generated from `swirl-components` at build time. Never edit them;
+  change the component instead.
+- `packages/swirl-tokens` (`README.md`): Design tokens. Exported from Figma into
+  `figma-tokens.json`; never edit `tokens/` by hand.
+- `packages/swirl-icons` (`README.md`): Icon set. Read the README before adding
+  or changing icons; `yarn generate icons` skips the prompt.
+- `packages/swirl-ai` (`README.md`): Builds the agent docs the MCP serves, from
+  the `swirl-components` source and MDX
+- `packages/swirl-mcp` (`README.md`): The Swirl MCP server. Has its own
+  `package-lock.json` for its Docker image; dependency changes update both it
+  and the root `yarn.lock`.
+- `packages/bridge` (`README.md`): Messaging between embedded apps and the Flip
+  App or Admin Console
+- `packages/error-code-generator` (`README.md`): Error codes from OpenAPI specs
+- `apps/swirl-docs` (`README.md`): Developer docs site (Next.js). Its tests need
+  secrets that only CI has.
 
 Bugs handed over from a Flip app are fixed here. Reproduce the consuming call
 site in a spec before changing the component.
@@ -20,10 +36,13 @@ agent started from Linear), follow
 
 # Commands
 
-Yarn 1 workspaces with Turborepo. Do not use npm or pnpm at the root. Run these
+Yarn 4 workspaces with Turborepo. Do not use npm or pnpm at the root. Run these
 from the repository root.
 
 ```bash
+# Once per machine, if `yarn --version` is not 4.x (CI does the same)
+corepack enable
+
 yarn
 
 # Required before any Stencil build or test on a fresh checkout
@@ -69,16 +88,6 @@ output in `packages/swirl-icons/dart/lib/` and
 `packages/swirl-tokens/dart/lib/`. Revert those files unless the change is about
 icons or tokens.
 
-# Packages
-
-- Before adding or changing icons, read
-  [packages/swirl-icons/README.md](packages/swirl-icons/README.md).
-  `yarn generate icons` skips the prompt.
-- Tokens are exported from Figma into `packages/swirl-tokens/figma-tokens.json`.
-  Never edit `packages/swirl-tokens/tokens/` by hand.
-- `packages/swirl-mcp` has its own `package-lock.json` for its Docker image.
-  Dependency changes there update both it and the root `yarn.lock`.
-
 # Pull requests
 
 - Title: a short imperative sentence, e.g. "Add heading prop to banner".
@@ -86,9 +95,15 @@ icons or tokens.
 - Reviewers use the checklist in
   [Merge & Publish](packages/swirl-components/src/docs/02-contributions/05-merge-and-publish.stories.mdx).
 
-# Agent files
+# Code comments
 
-`AGENTS.md` holds the content; the `CLAUDE.md` beside it contains only
-`@AGENTS.md`. One pair per package root. Task workflows are skills in
-`.claude/skills/<name>/SKILL.md`, which Cursor reads too. Point to existing docs
-and code instead of restating them.
+Do not comment what the code already says. A comment earns its place only when
+it carries information the reader cannot get from the code itself.
+
+# Documentation
+
+When creating or modifying any instructions for agents (`AGENTS.md`,
+`CLAUDE.md`, skills, rules), follow [the AI guidelines](docs/ai-guidelines.md).
+
+Tell the user when a change contradicts the documentation. Update the
+documentation when a change alters what it describes.

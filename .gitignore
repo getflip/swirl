@@ -173,4 +173,5 @@ apps/swirl-docs/src/lib/navigation/src/data/apiSpecs.data.ts
 # AI agents
 .claude/*
 !.claude/skills/
+!.claude/launch.json
 .cursor/plans/

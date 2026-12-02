@@ -26,15 +26,10 @@ npx stencil test --spec -- src/components/<tag>
 # Regenerate the committed API files
 yarn stencil:build
 
+yarn lint
+
 # Stencil watch + Storybook on http://localhost:6006
 yarn start
-```
-
-Lint through turbo from the repository root — `yarn lint` here cannot find
-eslint:
-
-```bash
-yarn turbo run lint --filter=@getflip/swirl-components
 ```
 
 # Conventions
