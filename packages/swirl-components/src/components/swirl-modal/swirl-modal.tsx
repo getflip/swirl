@@ -5,7 +5,6 @@ import {
   EventEmitter,
   h,
   Host,
-  Listen,
   Method,
   Prop,
   State,
@@ -143,11 +142,6 @@ export class SwirlModal {
       this.modalEl.close();
     }
     this.unlockBodyScroll();
-  }
-
-  @Listen("resize", { target: "window" })
-  onWindowResize() {
-    this.determineScrollStatus();
   }
 
   /**
