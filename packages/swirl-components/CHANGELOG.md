@@ -1,5 +1,16 @@
 # @getflip/swirl-components
 
+## 0.544.1
+
+### Patch Changes
+
+- [#1858](https://github.com/getflip/swirl/pull/1858)
+  [`adf39620e`](https://github.com/getflip/swirl/commit/adf39620e8aaddbeebc4481ec7ef0f32d2a110ef)
+  Thanks [@nunofaria11](https://github.com/nunofaria11)! - swirl-modal now
+  updates the line above the footer when its content or sidebar content changes
+  size while it is open. Content that only overflows by its bottom padding no
+  longer shows the line flush against it.
+
 ## 0.544.0
 
 ### Minor Changes
