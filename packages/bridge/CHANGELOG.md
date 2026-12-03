@@ -1,5 +1,13 @@
 # @getflip/bridge
 
+## 0.12.8
+
+### Patch Changes
+
+- Updated dependencies
+  [[`adf39620e`](https://github.com/getflip/swirl/commit/adf39620e8aaddbeebc4481ec7ef0f32d2a110ef)]:
+  - @getflip/swirl-components@0.544.1
+
 ## 0.12.7
 
 ### Patch Changes
