@@ -1291,6 +1291,7 @@ export namespace Components {
         "autoplay"?: boolean;
         "disableDownload"?: boolean;
         "file": string;
+        "poster"?: string;
     }
     interface SwirlFormControl {
         "description"?: string;
@@ -11966,6 +11967,7 @@ declare namespace LocalJSX {
         "onPlaybackSeeking"?: (event: SwirlFileViewerVideoCustomEvent<SwirlFileViewerVideoPlaybackDetail>) => void;
         "onPlaybackTeardown"?: (event: SwirlFileViewerVideoCustomEvent<SwirlFileViewerVideoPlaybackDetail>) => void;
         "onPlaybackTimeUpdate"?: (event: SwirlFileViewerVideoCustomEvent<SwirlFileViewerVideoPlaybackDetail>) => void;
+        "poster"?: string;
     }
     interface SwirlFormControl {
         "description"?: string;
@@ -17099,6 +17101,7 @@ declare namespace LocalJSX {
         "autoplay": boolean;
         "disableDownload": boolean;
         "file": string;
+        "poster": string;
     }
     interface SwirlFormControlAttributes {
         "description": string;

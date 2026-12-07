@@ -152,6 +152,7 @@ export class SwirlFileViewer {
                   autoplay={this.autoplay}
                   disableDownload={this.disableDownload}
                   file={this.file}
+                  poster={this.thumbnailUrl}
                   ref={(el) => (this.viewer = el)}
                 ></swirl-file-viewer-video>
               )}

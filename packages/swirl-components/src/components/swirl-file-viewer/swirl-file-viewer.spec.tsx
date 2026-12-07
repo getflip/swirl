@@ -87,6 +87,35 @@ describe("swirl-file-viewer", () => {
     `);
   });
 
+  it("renders video player with thumbnail as poster", async () => {
+    const page = await newSpecPage({
+      components: [SwirlFileViewer, SwirlFileViewerVideo],
+      html: `
+        <swirl-file-viewer
+          file="/sample.mp4"
+          thumbnail-url="/sample.jpg"
+          type="video/mp4"
+        ></swirl-file-viewer>
+      `,
+    });
+
+    expect(page.root).toEqualHtml(`
+      <swirl-file-viewer file="/sample.mp4" thumbnail-url="/sample.jpg" type="video/mp4">
+        <mock:shadow-root>
+          <div class="file-viewer">
+            <div class="file-viewer__file">
+              <swirl-file-viewer-video class="file-viewer-video">
+                <mock:shadow-root>
+                   <video class="file-viewer-video__video" controls="" poster="/sample.jpg" src="/sample.mp4"></video>
+                </mock:shadow-root>
+              </swirl-file-viewer-video>
+            </div>
+          </div>
+        </mock:shadow-root>
+      </swirl-file-viewer>
+    `);
+  });
+
   it("renders audio player", async () => {
     const page = await newSpecPage({
       components: [SwirlFileViewer, SwirlFileViewerAudio],

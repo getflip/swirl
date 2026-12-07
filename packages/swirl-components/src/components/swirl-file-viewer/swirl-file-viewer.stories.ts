@@ -9,6 +9,10 @@ export default {
     file: {
       control: { type: "text" },
     },
+    thumbnailUrl: {
+      description:
+        "Applicable to videos only. Shown as the poster before playback.",
+    },
     zoom: {
       control: { type: "text" },
       description: "Applicable to PDFs only.",

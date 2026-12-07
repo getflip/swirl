@@ -3609,6 +3609,10 @@
         {
           "name": "file",
           "description": ""
+        },
+        {
+          "name": "poster",
+          "description": ""
         }
       ]
     },
