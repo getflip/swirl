@@ -1,5 +1,19 @@
 # @getflip/swirl-components-angular
 
+## 0.545.1
+
+### Patch Changes
+
+- [#1867](https://github.com/getflip/swirl/pull/1867)
+  [`d0c7139c7`](https://github.com/getflip/swirl/commit/d0c7139c70e7d676d2c3007ec0e584e030819438)
+  Thanks [@nunofaria11](https://github.com/nunofaria11)! - Show a
+  swirl-data-cell-stack CTA that is added or removed after the stack first
+  renders
+
+- Updated dependencies
+  [[`d0c7139c7`](https://github.com/getflip/swirl/commit/d0c7139c70e7d676d2c3007ec0e584e030819438)]:
+  - @getflip/swirl-components@0.545.1
+
 ## 0.545.0
 
 ### Minor Changes
