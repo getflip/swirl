@@ -31,6 +31,7 @@ export class SwirlFileViewerVideo {
   @Prop() autoplay?: boolean;
   @Prop() disableDownload?: boolean;
   @Prop() file!: string;
+  @Prop() poster?: string;
 
   @Event() activate: EventEmitter<HTMLElement>;
   @Event({ bubbles: true, composed: true })
@@ -148,6 +149,7 @@ export class SwirlFileViewerVideo {
           onSeeked={this.onNativeSeeked}
           onSeeking={this.onNativeSeeking}
           onTimeUpdate={this.onNativeTimeUpdate}
+          poster={this.poster}
           src={this.file}
           ref={(el) => (this.videoEl = el)}
         ></video>
