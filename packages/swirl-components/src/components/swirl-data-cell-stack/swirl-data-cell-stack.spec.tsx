@@ -2,6 +2,21 @@ import { newSpecPage } from "@stencil/core/testing";
 import { SwirlDataCell } from "../swirl-data-cell/swirl-data-cell";
 import { SwirlDataCellStack } from "./swirl-data-cell-stack";
 
+let mutationCallbacks: MutationCallback[] = [];
+
+(global as any).MutationObserver = class {
+  constructor(private callback: MutationCallback) {}
+  disconnect() {
+    mutationCallbacks = mutationCallbacks.filter((cb) => cb !== this.callback);
+  }
+  observe() {
+    mutationCallbacks.push(this.callback);
+  }
+};
+
+const notifyMutationObservers = () =>
+  mutationCallbacks.forEach((callback) => callback([], undefined));
+
 describe("swirl-data-cell-stack", () => {
   it("renders with label and description", async () => {
     const page = await newSpecPage({
@@ -124,6 +139,60 @@ describe("swirl-data-cell-stack", () => {
 
     const cta = page.root.shadowRoot.querySelector(".data-cell-stack__cta");
     expect(cta).toBeTruthy();
+  });
+
+  it("shows a CTA that is added after the first render", async () => {
+    const page = await newSpecPage({
+      components: [SwirlDataCellStack],
+      html: `<swirl-data-cell-stack label="User Information"></swirl-data-cell-stack>`,
+    });
+
+    expect(
+      page.root.shadowRoot.querySelector(".data-cell-stack__cta")
+    ).toBeNull();
+
+    const button = page.doc.createElement("swirl-button");
+    button.setAttribute("slot", "cta");
+    page.root.appendChild(button);
+    notifyMutationObservers();
+    await page.waitForChanges();
+
+    expect(
+      page.root.shadowRoot
+        .querySelector(".data-cell-stack")
+        .classList.contains("data-cell-stack--has-cta")
+    ).toBeTruthy();
+    expect(
+      page.root.shadowRoot.querySelector(
+        ".data-cell-stack__cta slot[name='cta']"
+      )
+    ).toBeTruthy();
+  });
+
+  it("removes the CTA area when the CTA is removed", async () => {
+    const page = await newSpecPage({
+      components: [SwirlDataCellStack],
+      html: `
+        <swirl-data-cell-stack>
+          <swirl-button slot="cta" label="Edit"></swirl-button>
+        </swirl-data-cell-stack>
+      `,
+    });
+
+    expect(
+      page.root.shadowRoot.querySelector(".data-cell-stack__cta")
+    ).toBeTruthy();
+
+    page.root.querySelector('[slot="cta"]').remove();
+    notifyMutationObservers();
+    await page.waitForChanges();
+
+    expect(
+      page.root.shadowRoot.querySelector(".data-cell-stack__cta")
+    ).toBeNull();
+    expect(
+      page.root.shadowRoot.querySelector(".data-cell-stack__header")
+    ).toBeNull();
   });
 
   it("renders without header when no label or description", async () => {
