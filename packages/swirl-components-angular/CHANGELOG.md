@@ -1,5 +1,22 @@
 # @getflip/swirl-components-angular
 
+## 0.545.0
+
+### Minor Changes
+
+- [#1866](https://github.com/getflip/swirl/pull/1866)
+  [`cc00f2d8a`](https://github.com/getflip/swirl/commit/cc00f2d8abb23ec92eca58a528477a1b396b2974)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - Show the thumbnailUrl of
+  swirl-file-viewer as the video poster and add a poster prop to
+  swirl-file-viewer-video
+
+### Patch Changes
+
+- Updated dependencies
+  [[`cc00f2d8a`](https://github.com/getflip/swirl/commit/cc00f2d8abb23ec92eca58a528477a1b396b2974),
+  [`adf39620e`](https://github.com/getflip/swirl/commit/adf39620e8aaddbeebc4481ec7ef0f32d2a110ef)]:
+  - @getflip/swirl-components@0.545.0
+
 ## 0.544.0
 
 ### Patch Changes
