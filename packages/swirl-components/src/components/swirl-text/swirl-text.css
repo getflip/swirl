@@ -39,6 +39,10 @@
   color: var(--s-text-highlight);
 }
 
+.text--color-info {
+  color: var(--s-text-info);
+}
+
 .text--color-on-action-primary {
   color: var(--s-text-on-action-primary);
 }

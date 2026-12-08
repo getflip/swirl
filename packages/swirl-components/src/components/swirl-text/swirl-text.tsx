@@ -10,6 +10,7 @@ export type SwirlTextColor =
   | "default"
   | "disabled"
   | "highlight"
+  | "info"
   | "on-action-primary"
   | "on-image"
   | "on-status"
