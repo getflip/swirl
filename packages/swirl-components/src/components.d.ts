@@ -2754,6 +2754,14 @@ export namespace Components {
          */
         "size": SwirlIconSize;
     }
+    interface SwirlIconPauseFilled {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size": SwirlIconSize;
+    }
     interface SwirlIconPeopleAlt {
         "color"?: SwirlIconColor1;
         "label"?: string;
@@ -2851,6 +2859,14 @@ export namespace Components {
         "size": SwirlIconSize;
     }
     interface SwirlIconPlayArrow {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size": SwirlIconSize;
+    }
+    interface SwirlIconPlayArrowFilled {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -3251,6 +3267,14 @@ export namespace Components {
         "size": SwirlIconSize;
     }
     interface SwirlIconStopCircle {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size": SwirlIconSize;
+    }
+    interface SwirlIconStopFilled {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -7897,6 +7921,12 @@ declare global {
         prototype: HTMLSwirlIconPauseCircleElement;
         new (): HTMLSwirlIconPauseCircleElement;
     };
+    interface HTMLSwirlIconPauseFilledElement extends Components.SwirlIconPauseFilled, HTMLStencilElement {
+    }
+    var HTMLSwirlIconPauseFilledElement: {
+        prototype: HTMLSwirlIconPauseFilledElement;
+        new (): HTMLSwirlIconPauseFilledElement;
+    };
     interface HTMLSwirlIconPeopleAltElement extends Components.SwirlIconPeopleAlt, HTMLStencilElement {
     }
     var HTMLSwirlIconPeopleAltElement: {
@@ -7974,6 +8004,12 @@ declare global {
     var HTMLSwirlIconPlayArrowElement: {
         prototype: HTMLSwirlIconPlayArrowElement;
         new (): HTMLSwirlIconPlayArrowElement;
+    };
+    interface HTMLSwirlIconPlayArrowFilledElement extends Components.SwirlIconPlayArrowFilled, HTMLStencilElement {
+    }
+    var HTMLSwirlIconPlayArrowFilledElement: {
+        prototype: HTMLSwirlIconPlayArrowFilledElement;
+        new (): HTMLSwirlIconPlayArrowFilledElement;
     };
     interface HTMLSwirlIconPollElement extends Components.SwirlIconPoll, HTMLStencilElement {
     }
@@ -8274,6 +8310,12 @@ declare global {
     var HTMLSwirlIconStopCircleElement: {
         prototype: HTMLSwirlIconStopCircleElement;
         new (): HTMLSwirlIconStopCircleElement;
+    };
+    interface HTMLSwirlIconStopFilledElement extends Components.SwirlIconStopFilled, HTMLStencilElement {
+    }
+    var HTMLSwirlIconStopFilledElement: {
+        prototype: HTMLSwirlIconStopFilledElement;
+        new (): HTMLSwirlIconStopFilledElement;
     };
     interface HTMLSwirlIconStrikethroughElement extends Components.SwirlIconStrikethrough, HTMLStencilElement {
     }
@@ -10464,6 +10506,7 @@ declare global {
         "swirl-icon-patient-list": HTMLSwirlIconPatientListElement;
         "swirl-icon-pause": HTMLSwirlIconPauseElement;
         "swirl-icon-pause-circle": HTMLSwirlIconPauseCircleElement;
+        "swirl-icon-pause-filled": HTMLSwirlIconPauseFilledElement;
         "swirl-icon-people-alt": HTMLSwirlIconPeopleAltElement;
         "swirl-icon-person": HTMLSwirlIconPersonElement;
         "swirl-icon-person-check": HTMLSwirlIconPersonCheckElement;
@@ -10477,6 +10520,7 @@ declare global {
         "swirl-icon-pin-off": HTMLSwirlIconPinOffElement;
         "swirl-icon-place": HTMLSwirlIconPlaceElement;
         "swirl-icon-play-arrow": HTMLSwirlIconPlayArrowElement;
+        "swirl-icon-play-arrow-filled": HTMLSwirlIconPlayArrowFilledElement;
         "swirl-icon-poll": HTMLSwirlIconPollElement;
         "swirl-icon-post-approval": HTMLSwirlIconPostApprovalElement;
         "swirl-icon-present": HTMLSwirlIconPresentElement;
@@ -10527,6 +10571,7 @@ declare global {
         "swirl-icon-sticky-note": HTMLSwirlIconStickyNoteElement;
         "swirl-icon-stop": HTMLSwirlIconStopElement;
         "swirl-icon-stop-circle": HTMLSwirlIconStopCircleElement;
+        "swirl-icon-stop-filled": HTMLSwirlIconStopFilledElement;
         "swirl-icon-strikethrough": HTMLSwirlIconStrikethroughElement;
         "swirl-icon-sunny": HTMLSwirlIconSunnyElement;
         "swirl-icon-swap-vert": HTMLSwirlIconSwapVertElement;
@@ -13305,6 +13350,14 @@ declare namespace LocalJSX {
          */
         "size"?: SwirlIconSize;
     }
+    interface SwirlIconPauseFilled {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size"?: SwirlIconSize;
+    }
     interface SwirlIconPeopleAlt {
         "color"?: SwirlIconColor1;
         "label"?: string;
@@ -13402,6 +13455,14 @@ declare namespace LocalJSX {
         "size"?: SwirlIconSize;
     }
     interface SwirlIconPlayArrow {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size"?: SwirlIconSize;
+    }
+    interface SwirlIconPlayArrowFilled {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -13802,6 +13863,14 @@ declare namespace LocalJSX {
         "size"?: SwirlIconSize;
     }
     interface SwirlIconStopCircle {
+        "color"?: SwirlIconColor1;
+        "label"?: string;
+        /**
+          * @default 24
+         */
+        "size"?: SwirlIconSize;
+    }
+    interface SwirlIconStopFilled {
         "color"?: SwirlIconColor1;
         "label"?: string;
         /**
@@ -17804,6 +17873,11 @@ declare namespace LocalJSX {
         "label": string;
         "size": SwirlIconSize;
     }
+    interface SwirlIconPauseFilledAttributes {
+        "color": SwirlIconColor;
+        "label": string;
+        "size": SwirlIconSize;
+    }
     interface SwirlIconPeopleAltAttributes {
         "color": SwirlIconColor;
         "label": string;
@@ -17865,6 +17939,11 @@ declare namespace LocalJSX {
         "size": SwirlIconSize;
     }
     interface SwirlIconPlayArrowAttributes {
+        "color": SwirlIconColor;
+        "label": string;
+        "size": SwirlIconSize;
+    }
+    interface SwirlIconPlayArrowFilledAttributes {
         "color": SwirlIconColor;
         "label": string;
         "size": SwirlIconSize;
@@ -18115,6 +18194,11 @@ declare namespace LocalJSX {
         "size": SwirlIconSize;
     }
     interface SwirlIconStopCircleAttributes {
+        "color": SwirlIconColor;
+        "label": string;
+        "size": SwirlIconSize;
+    }
+    interface SwirlIconStopFilledAttributes {
         "color": SwirlIconColor;
         "label": string;
         "size": SwirlIconSize;
@@ -19568,6 +19652,7 @@ declare namespace LocalJSX {
         "swirl-icon-patient-list": Omit<SwirlIconPatientList, keyof SwirlIconPatientListAttributes> & { [K in keyof SwirlIconPatientList & keyof SwirlIconPatientListAttributes]?: SwirlIconPatientList[K] } & { [K in keyof SwirlIconPatientList & keyof SwirlIconPatientListAttributes as `attr:${K}`]?: SwirlIconPatientListAttributes[K] } & { [K in keyof SwirlIconPatientList & keyof SwirlIconPatientListAttributes as `prop:${K}`]?: SwirlIconPatientList[K] };
         "swirl-icon-pause": Omit<SwirlIconPause, keyof SwirlIconPauseAttributes> & { [K in keyof SwirlIconPause & keyof SwirlIconPauseAttributes]?: SwirlIconPause[K] } & { [K in keyof SwirlIconPause & keyof SwirlIconPauseAttributes as `attr:${K}`]?: SwirlIconPauseAttributes[K] } & { [K in keyof SwirlIconPause & keyof SwirlIconPauseAttributes as `prop:${K}`]?: SwirlIconPause[K] };
         "swirl-icon-pause-circle": Omit<SwirlIconPauseCircle, keyof SwirlIconPauseCircleAttributes> & { [K in keyof SwirlIconPauseCircle & keyof SwirlIconPauseCircleAttributes]?: SwirlIconPauseCircle[K] } & { [K in keyof SwirlIconPauseCircle & keyof SwirlIconPauseCircleAttributes as `attr:${K}`]?: SwirlIconPauseCircleAttributes[K] } & { [K in keyof SwirlIconPauseCircle & keyof SwirlIconPauseCircleAttributes as `prop:${K}`]?: SwirlIconPauseCircle[K] };
+        "swirl-icon-pause-filled": Omit<SwirlIconPauseFilled, keyof SwirlIconPauseFilledAttributes> & { [K in keyof SwirlIconPauseFilled & keyof SwirlIconPauseFilledAttributes]?: SwirlIconPauseFilled[K] } & { [K in keyof SwirlIconPauseFilled & keyof SwirlIconPauseFilledAttributes as `attr:${K}`]?: SwirlIconPauseFilledAttributes[K] } & { [K in keyof SwirlIconPauseFilled & keyof SwirlIconPauseFilledAttributes as `prop:${K}`]?: SwirlIconPauseFilled[K] };
         "swirl-icon-people-alt": Omit<SwirlIconPeopleAlt, keyof SwirlIconPeopleAltAttributes> & { [K in keyof SwirlIconPeopleAlt & keyof SwirlIconPeopleAltAttributes]?: SwirlIconPeopleAlt[K] } & { [K in keyof SwirlIconPeopleAlt & keyof SwirlIconPeopleAltAttributes as `attr:${K}`]?: SwirlIconPeopleAltAttributes[K] } & { [K in keyof SwirlIconPeopleAlt & keyof SwirlIconPeopleAltAttributes as `prop:${K}`]?: SwirlIconPeopleAlt[K] };
         "swirl-icon-person": Omit<SwirlIconPerson, keyof SwirlIconPersonAttributes> & { [K in keyof SwirlIconPerson & keyof SwirlIconPersonAttributes]?: SwirlIconPerson[K] } & { [K in keyof SwirlIconPerson & keyof SwirlIconPersonAttributes as `attr:${K}`]?: SwirlIconPersonAttributes[K] } & { [K in keyof SwirlIconPerson & keyof SwirlIconPersonAttributes as `prop:${K}`]?: SwirlIconPerson[K] };
         "swirl-icon-person-check": Omit<SwirlIconPersonCheck, keyof SwirlIconPersonCheckAttributes> & { [K in keyof SwirlIconPersonCheck & keyof SwirlIconPersonCheckAttributes]?: SwirlIconPersonCheck[K] } & { [K in keyof SwirlIconPersonCheck & keyof SwirlIconPersonCheckAttributes as `attr:${K}`]?: SwirlIconPersonCheckAttributes[K] } & { [K in keyof SwirlIconPersonCheck & keyof SwirlIconPersonCheckAttributes as `prop:${K}`]?: SwirlIconPersonCheck[K] };
@@ -19581,6 +19666,7 @@ declare namespace LocalJSX {
         "swirl-icon-pin-off": Omit<SwirlIconPinOff, keyof SwirlIconPinOffAttributes> & { [K in keyof SwirlIconPinOff & keyof SwirlIconPinOffAttributes]?: SwirlIconPinOff[K] } & { [K in keyof SwirlIconPinOff & keyof SwirlIconPinOffAttributes as `attr:${K}`]?: SwirlIconPinOffAttributes[K] } & { [K in keyof SwirlIconPinOff & keyof SwirlIconPinOffAttributes as `prop:${K}`]?: SwirlIconPinOff[K] };
         "swirl-icon-place": Omit<SwirlIconPlace, keyof SwirlIconPlaceAttributes> & { [K in keyof SwirlIconPlace & keyof SwirlIconPlaceAttributes]?: SwirlIconPlace[K] } & { [K in keyof SwirlIconPlace & keyof SwirlIconPlaceAttributes as `attr:${K}`]?: SwirlIconPlaceAttributes[K] } & { [K in keyof SwirlIconPlace & keyof SwirlIconPlaceAttributes as `prop:${K}`]?: SwirlIconPlace[K] };
         "swirl-icon-play-arrow": Omit<SwirlIconPlayArrow, keyof SwirlIconPlayArrowAttributes> & { [K in keyof SwirlIconPlayArrow & keyof SwirlIconPlayArrowAttributes]?: SwirlIconPlayArrow[K] } & { [K in keyof SwirlIconPlayArrow & keyof SwirlIconPlayArrowAttributes as `attr:${K}`]?: SwirlIconPlayArrowAttributes[K] } & { [K in keyof SwirlIconPlayArrow & keyof SwirlIconPlayArrowAttributes as `prop:${K}`]?: SwirlIconPlayArrow[K] };
+        "swirl-icon-play-arrow-filled": Omit<SwirlIconPlayArrowFilled, keyof SwirlIconPlayArrowFilledAttributes> & { [K in keyof SwirlIconPlayArrowFilled & keyof SwirlIconPlayArrowFilledAttributes]?: SwirlIconPlayArrowFilled[K] } & { [K in keyof SwirlIconPlayArrowFilled & keyof SwirlIconPlayArrowFilledAttributes as `attr:${K}`]?: SwirlIconPlayArrowFilledAttributes[K] } & { [K in keyof SwirlIconPlayArrowFilled & keyof SwirlIconPlayArrowFilledAttributes as `prop:${K}`]?: SwirlIconPlayArrowFilled[K] };
         "swirl-icon-poll": Omit<SwirlIconPoll, keyof SwirlIconPollAttributes> & { [K in keyof SwirlIconPoll & keyof SwirlIconPollAttributes]?: SwirlIconPoll[K] } & { [K in keyof SwirlIconPoll & keyof SwirlIconPollAttributes as `attr:${K}`]?: SwirlIconPollAttributes[K] } & { [K in keyof SwirlIconPoll & keyof SwirlIconPollAttributes as `prop:${K}`]?: SwirlIconPoll[K] };
         "swirl-icon-post-approval": Omit<SwirlIconPostApproval, keyof SwirlIconPostApprovalAttributes> & { [K in keyof SwirlIconPostApproval & keyof SwirlIconPostApprovalAttributes]?: SwirlIconPostApproval[K] } & { [K in keyof SwirlIconPostApproval & keyof SwirlIconPostApprovalAttributes as `attr:${K}`]?: SwirlIconPostApprovalAttributes[K] } & { [K in keyof SwirlIconPostApproval & keyof SwirlIconPostApprovalAttributes as `prop:${K}`]?: SwirlIconPostApproval[K] };
         "swirl-icon-present": Omit<SwirlIconPresent, keyof SwirlIconPresentAttributes> & { [K in keyof SwirlIconPresent & keyof SwirlIconPresentAttributes]?: SwirlIconPresent[K] } & { [K in keyof SwirlIconPresent & keyof SwirlIconPresentAttributes as `attr:${K}`]?: SwirlIconPresentAttributes[K] } & { [K in keyof SwirlIconPresent & keyof SwirlIconPresentAttributes as `prop:${K}`]?: SwirlIconPresent[K] };
@@ -19631,6 +19717,7 @@ declare namespace LocalJSX {
         "swirl-icon-sticky-note": Omit<SwirlIconStickyNote, keyof SwirlIconStickyNoteAttributes> & { [K in keyof SwirlIconStickyNote & keyof SwirlIconStickyNoteAttributes]?: SwirlIconStickyNote[K] } & { [K in keyof SwirlIconStickyNote & keyof SwirlIconStickyNoteAttributes as `attr:${K}`]?: SwirlIconStickyNoteAttributes[K] } & { [K in keyof SwirlIconStickyNote & keyof SwirlIconStickyNoteAttributes as `prop:${K}`]?: SwirlIconStickyNote[K] };
         "swirl-icon-stop": Omit<SwirlIconStop, keyof SwirlIconStopAttributes> & { [K in keyof SwirlIconStop & keyof SwirlIconStopAttributes]?: SwirlIconStop[K] } & { [K in keyof SwirlIconStop & keyof SwirlIconStopAttributes as `attr:${K}`]?: SwirlIconStopAttributes[K] } & { [K in keyof SwirlIconStop & keyof SwirlIconStopAttributes as `prop:${K}`]?: SwirlIconStop[K] };
         "swirl-icon-stop-circle": Omit<SwirlIconStopCircle, keyof SwirlIconStopCircleAttributes> & { [K in keyof SwirlIconStopCircle & keyof SwirlIconStopCircleAttributes]?: SwirlIconStopCircle[K] } & { [K in keyof SwirlIconStopCircle & keyof SwirlIconStopCircleAttributes as `attr:${K}`]?: SwirlIconStopCircleAttributes[K] } & { [K in keyof SwirlIconStopCircle & keyof SwirlIconStopCircleAttributes as `prop:${K}`]?: SwirlIconStopCircle[K] };
+        "swirl-icon-stop-filled": Omit<SwirlIconStopFilled, keyof SwirlIconStopFilledAttributes> & { [K in keyof SwirlIconStopFilled & keyof SwirlIconStopFilledAttributes]?: SwirlIconStopFilled[K] } & { [K in keyof SwirlIconStopFilled & keyof SwirlIconStopFilledAttributes as `attr:${K}`]?: SwirlIconStopFilledAttributes[K] } & { [K in keyof SwirlIconStopFilled & keyof SwirlIconStopFilledAttributes as `prop:${K}`]?: SwirlIconStopFilled[K] };
         "swirl-icon-strikethrough": Omit<SwirlIconStrikethrough, keyof SwirlIconStrikethroughAttributes> & { [K in keyof SwirlIconStrikethrough & keyof SwirlIconStrikethroughAttributes]?: SwirlIconStrikethrough[K] } & { [K in keyof SwirlIconStrikethrough & keyof SwirlIconStrikethroughAttributes as `attr:${K}`]?: SwirlIconStrikethroughAttributes[K] } & { [K in keyof SwirlIconStrikethrough & keyof SwirlIconStrikethroughAttributes as `prop:${K}`]?: SwirlIconStrikethrough[K] };
         "swirl-icon-sunny": Omit<SwirlIconSunny, keyof SwirlIconSunnyAttributes> & { [K in keyof SwirlIconSunny & keyof SwirlIconSunnyAttributes]?: SwirlIconSunny[K] } & { [K in keyof SwirlIconSunny & keyof SwirlIconSunnyAttributes as `attr:${K}`]?: SwirlIconSunnyAttributes[K] } & { [K in keyof SwirlIconSunny & keyof SwirlIconSunnyAttributes as `prop:${K}`]?: SwirlIconSunny[K] };
         "swirl-icon-swap-vert": Omit<SwirlIconSwapVert, keyof SwirlIconSwapVertAttributes> & { [K in keyof SwirlIconSwapVert & keyof SwirlIconSwapVertAttributes]?: SwirlIconSwapVert[K] } & { [K in keyof SwirlIconSwapVert & keyof SwirlIconSwapVertAttributes as `attr:${K}`]?: SwirlIconSwapVertAttributes[K] } & { [K in keyof SwirlIconSwapVert & keyof SwirlIconSwapVertAttributes as `prop:${K}`]?: SwirlIconSwapVert[K] };
@@ -20130,6 +20217,7 @@ declare module "@stencil/core" {
             "swirl-icon-patient-list": LocalJSX.IntrinsicElements["swirl-icon-patient-list"] & JSXBase.HTMLAttributes<HTMLSwirlIconPatientListElement>;
             "swirl-icon-pause": LocalJSX.IntrinsicElements["swirl-icon-pause"] & JSXBase.HTMLAttributes<HTMLSwirlIconPauseElement>;
             "swirl-icon-pause-circle": LocalJSX.IntrinsicElements["swirl-icon-pause-circle"] & JSXBase.HTMLAttributes<HTMLSwirlIconPauseCircleElement>;
+            "swirl-icon-pause-filled": LocalJSX.IntrinsicElements["swirl-icon-pause-filled"] & JSXBase.HTMLAttributes<HTMLSwirlIconPauseFilledElement>;
             "swirl-icon-people-alt": LocalJSX.IntrinsicElements["swirl-icon-people-alt"] & JSXBase.HTMLAttributes<HTMLSwirlIconPeopleAltElement>;
             "swirl-icon-person": LocalJSX.IntrinsicElements["swirl-icon-person"] & JSXBase.HTMLAttributes<HTMLSwirlIconPersonElement>;
             "swirl-icon-person-check": LocalJSX.IntrinsicElements["swirl-icon-person-check"] & JSXBase.HTMLAttributes<HTMLSwirlIconPersonCheckElement>;
@@ -20143,6 +20231,7 @@ declare module "@stencil/core" {
             "swirl-icon-pin-off": LocalJSX.IntrinsicElements["swirl-icon-pin-off"] & JSXBase.HTMLAttributes<HTMLSwirlIconPinOffElement>;
             "swirl-icon-place": LocalJSX.IntrinsicElements["swirl-icon-place"] & JSXBase.HTMLAttributes<HTMLSwirlIconPlaceElement>;
             "swirl-icon-play-arrow": LocalJSX.IntrinsicElements["swirl-icon-play-arrow"] & JSXBase.HTMLAttributes<HTMLSwirlIconPlayArrowElement>;
+            "swirl-icon-play-arrow-filled": LocalJSX.IntrinsicElements["swirl-icon-play-arrow-filled"] & JSXBase.HTMLAttributes<HTMLSwirlIconPlayArrowFilledElement>;
             "swirl-icon-poll": LocalJSX.IntrinsicElements["swirl-icon-poll"] & JSXBase.HTMLAttributes<HTMLSwirlIconPollElement>;
             "swirl-icon-post-approval": LocalJSX.IntrinsicElements["swirl-icon-post-approval"] & JSXBase.HTMLAttributes<HTMLSwirlIconPostApprovalElement>;
             "swirl-icon-present": LocalJSX.IntrinsicElements["swirl-icon-present"] & JSXBase.HTMLAttributes<HTMLSwirlIconPresentElement>;
@@ -20193,6 +20282,7 @@ declare module "@stencil/core" {
             "swirl-icon-sticky-note": LocalJSX.IntrinsicElements["swirl-icon-sticky-note"] & JSXBase.HTMLAttributes<HTMLSwirlIconStickyNoteElement>;
             "swirl-icon-stop": LocalJSX.IntrinsicElements["swirl-icon-stop"] & JSXBase.HTMLAttributes<HTMLSwirlIconStopElement>;
             "swirl-icon-stop-circle": LocalJSX.IntrinsicElements["swirl-icon-stop-circle"] & JSXBase.HTMLAttributes<HTMLSwirlIconStopCircleElement>;
+            "swirl-icon-stop-filled": LocalJSX.IntrinsicElements["swirl-icon-stop-filled"] & JSXBase.HTMLAttributes<HTMLSwirlIconStopFilledElement>;
             "swirl-icon-strikethrough": LocalJSX.IntrinsicElements["swirl-icon-strikethrough"] & JSXBase.HTMLAttributes<HTMLSwirlIconStrikethroughElement>;
             "swirl-icon-sunny": LocalJSX.IntrinsicElements["swirl-icon-sunny"] & JSXBase.HTMLAttributes<HTMLSwirlIconSunnyElement>;
             "swirl-icon-swap-vert": LocalJSX.IntrinsicElements["swirl-icon-swap-vert"] & JSXBase.HTMLAttributes<HTMLSwirlIconSwapVertElement>;
