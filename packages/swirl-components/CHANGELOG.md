@@ -1,5 +1,14 @@
 # @getflip/swirl-components
 
+## 0.546.0
+
+### Minor Changes
+
+- [#1869](https://github.com/getflip/swirl/pull/1869)
+  [`4470f4564`](https://github.com/getflip/swirl/commit/4470f456432a02ddcbed9afc5f396e286def49c3)
+  Thanks [@lukasballier](https://github.com/lukasballier)! - Add info color to
+  swirl-text
+
 ## 0.545.1
 
 ### Patch Changes
