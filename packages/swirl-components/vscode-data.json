@@ -26959,6 +26959,9 @@
               "name": "highlight"
             },
             {
+              "name": "info"
+            },
+            {
               "name": "on-action-primary"
             },
             {
