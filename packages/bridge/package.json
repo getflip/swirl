@@ -1,6 +1,6 @@
 {
   "name": "@getflip/bridge",
-  "version": "0.12.9",
+  "version": "0.12.10",
   "description": "Flip JavaScript Bridge for external integrations.",
   "main": "dist/index.cjs.js",
   "module": "dist/index.mjs",
@@ -22,7 +22,7 @@
     "test:watch": "jest --watchAll"
   },
   "dependencies": {
-    "@getflip/swirl-components": "0.545.1"
+    "@getflip/swirl-components": "0.546.0"
   },
   "devDependencies": {
     "@babel/core": "7.20.12",
