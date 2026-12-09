@@ -1970,6 +1970,13 @@
               "fieldName": "placeholder"
             },
             {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "readonly"
+            },
+            {
               "name": "required",
               "type": {
                 "text": "boolean"
@@ -2116,6 +2123,15 @@
               },
               "readonly": true,
               "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "attribute": "readonly"
             },
             {
               "kind": "field",
@@ -4095,6 +4111,14 @@
               "fieldName": "swirlAriaDescribedby"
             },
             {
+              "name": "swirl-aria-disabled",
+              "description": "Looks and acts disabled, but stays focusable and hoverable, e.g. so a\nwrapping swirl-tooltip can explain why.",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "swirlAriaDisabled"
+            },
+            {
               "name": "swirl-aria-expanded",
               "type": {
                 "text": "string"
@@ -4367,6 +4391,16 @@
             },
             {
               "kind": "field",
+              "name": "swirlAriaDisabled",
+              "description": "Looks and acts disabled, but stays focusable and hoverable, e.g. so a\nwrapping swirl-tooltip can explain why.",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "attribute": "swirl-aria-disabled"
+            },
+            {
+              "kind": "field",
               "name": "swirlAriaExpanded",
               "type": {
                 "text": "string"
@@ -4460,6 +4494,10 @@
             {
               "name": "icon",
               "description": "Icon to be displayed inside the button."
+            },
+            {
+              "name": "label",
+              "description": "Custom label markup. Replaces the label prop visually, which is still used as accessible name when the label is hidden."
             },
             {
               "name": "tag",
@@ -9418,6 +9456,13 @@
               "fieldName": "multiple"
             },
             {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "readonly"
+            },
+            {
               "name": "show-dropzone",
               "type": {
                 "text": "boolean"
@@ -9558,6 +9603,15 @@
               },
               "readonly": true,
               "attribute": "multiple"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "attribute": "readonly"
             },
             {
               "kind": "field",
@@ -10877,6 +10931,13 @@
                 "text": "string"
               },
               "fieldName": "file"
+            },
+            {
+              "name": "poster",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "poster"
             }
           ],
           "members": [
@@ -10906,6 +10967,15 @@
               },
               "readonly": true,
               "attribute": "file"
+            },
+            {
+              "kind": "field",
+              "name": "poster",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "attribute": "poster"
             }
           ],
           "events": [
@@ -22395,6 +22465,117 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/swirl-icon/icons/swirl-icon-folder-supervised.tsx",
+      "declarations": [
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "swirl-icon-folder-supervised",
+          "name": "SwirlIconFolderSupervised",
+          "attributes": [
+            {
+              "name": "color",
+              "type": {
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"strong\" | \"success\" | \"warning\"",
+                "references": [
+                  {
+                    "name": "SwirlIconColor",
+                    "module": "../swirl-icon"
+                  }
+                ]
+              },
+              "fieldName": "color"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "16 | 20 | 24 | 28",
+                "references": [
+                  {
+                    "name": "SwirlIconSize",
+                    "module": "../swirl-icon.types"
+                  }
+                ]
+              },
+              "default": "24",
+              "fieldName": "size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"strong\" | \"success\" | \"warning\"",
+                "references": [
+                  {
+                    "name": "SwirlIconColor",
+                    "module": "../swirl-icon"
+                  }
+                ]
+              },
+              "readonly": true,
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "16 | 20 | 24 | 28",
+                "references": [
+                  {
+                    "name": "SwirlIconSize",
+                    "module": "../swirl-icon.types"
+                  }
+                ]
+              },
+              "default": "24",
+              "readonly": true,
+              "attribute": "size"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "icon"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SwirlIconFolderSupervised",
+          "declaration": {
+            "name": "SwirlIconFolderSupervised"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "swirl-icon-folder-supervised",
+          "declaration": {
+            "name": "SwirlIconFolderSupervised"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/swirl-icon/icons/swirl-icon-format-h-one.tsx",
       "declarations": [
         {
@@ -22833,6 +23014,117 @@
           "name": "swirl-icon-forward",
           "declaration": {
             "name": "SwirlIconForward"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/swirl-icon/icons/swirl-icon-forward10.tsx",
+      "declarations": [
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "swirl-icon-forward10",
+          "name": "SwirlIconForward10",
+          "attributes": [
+            {
+              "name": "color",
+              "type": {
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"strong\" | \"success\" | \"warning\"",
+                "references": [
+                  {
+                    "name": "SwirlIconColor",
+                    "module": "../swirl-icon"
+                  }
+                ]
+              },
+              "fieldName": "color"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "16 | 20 | 24 | 28",
+                "references": [
+                  {
+                    "name": "SwirlIconSize",
+                    "module": "../swirl-icon.types"
+                  }
+                ]
+              },
+              "default": "24",
+              "fieldName": "size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"strong\" | \"success\" | \"warning\"",
+                "references": [
+                  {
+                    "name": "SwirlIconColor",
+                    "module": "../swirl-icon"
+                  }
+                ]
+              },
+              "readonly": true,
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "16 | 20 | 24 | 28",
+                "references": [
+                  {
+                    "name": "SwirlIconSize",
+                    "module": "../swirl-icon.types"
+                  }
+                ]
+              },
+              "default": "24",
+              "readonly": true,
+              "attribute": "size"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "icon"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SwirlIconForward10",
+          "declaration": {
+            "name": "SwirlIconForward10"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "swirl-icon-forward10",
+          "declaration": {
+            "name": "SwirlIconForward10"
           }
         }
       ]
@@ -24720,6 +25012,117 @@
           "name": "swirl-icon-hr-resting",
           "declaration": {
             "name": "SwirlIconHrResting"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/swirl-icon/icons/swirl-icon-hub.tsx",
+      "declarations": [
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "swirl-icon-hub",
+          "name": "SwirlIconHub",
+          "attributes": [
+            {
+              "name": "color",
+              "type": {
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"strong\" | \"success\" | \"warning\"",
+                "references": [
+                  {
+                    "name": "SwirlIconColor",
+                    "module": "../swirl-icon"
+                  }
+                ]
+              },
+              "fieldName": "color"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "16 | 20 | 24 | 28",
+                "references": [
+                  {
+                    "name": "SwirlIconSize",
+                    "module": "../swirl-icon.types"
+                  }
+                ]
+              },
+              "default": "24",
+              "fieldName": "size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"strong\" | \"success\" | \"warning\"",
+                "references": [
+                  {
+                    "name": "SwirlIconColor",
+                    "module": "../swirl-icon"
+                  }
+                ]
+              },
+              "readonly": true,
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "16 | 20 | 24 | 28",
+                "references": [
+                  {
+                    "name": "SwirlIconSize",
+                    "module": "../swirl-icon.types"
+                  }
+                ]
+              },
+              "default": "24",
+              "readonly": true,
+              "attribute": "size"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "icon"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SwirlIconHub",
+          "declaration": {
+            "name": "SwirlIconHub"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "swirl-icon-hub",
+          "declaration": {
+            "name": "SwirlIconHub"
           }
         }
       ]
@@ -30720,6 +31123,117 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/swirl-icon/icons/swirl-icon-palette.tsx",
+      "declarations": [
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "swirl-icon-palette",
+          "name": "SwirlIconPalette",
+          "attributes": [
+            {
+              "name": "color",
+              "type": {
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"strong\" | \"success\" | \"warning\"",
+                "references": [
+                  {
+                    "name": "SwirlIconColor",
+                    "module": "../swirl-icon"
+                  }
+                ]
+              },
+              "fieldName": "color"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "16 | 20 | 24 | 28",
+                "references": [
+                  {
+                    "name": "SwirlIconSize",
+                    "module": "../swirl-icon.types"
+                  }
+                ]
+              },
+              "default": "24",
+              "fieldName": "size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"strong\" | \"success\" | \"warning\"",
+                "references": [
+                  {
+                    "name": "SwirlIconColor",
+                    "module": "../swirl-icon"
+                  }
+                ]
+              },
+              "readonly": true,
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "16 | 20 | 24 | 28",
+                "references": [
+                  {
+                    "name": "SwirlIconSize",
+                    "module": "../swirl-icon.types"
+                  }
+                ]
+              },
+              "default": "24",
+              "readonly": true,
+              "attribute": "size"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "icon"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SwirlIconPalette",
+          "declaration": {
+            "name": "SwirlIconPalette"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "swirl-icon-palette",
+          "declaration": {
+            "name": "SwirlIconPalette"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/swirl-icon/icons/swirl-icon-passkey.tsx",
       "declarations": [
         {
@@ -32712,6 +33226,117 @@
           "name": "swirl-icon-play-arrow",
           "declaration": {
             "name": "SwirlIconPlayArrow"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/swirl-icon/icons/swirl-icon-podcast.tsx",
+      "declarations": [
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "swirl-icon-podcast",
+          "name": "SwirlIconPodcast",
+          "attributes": [
+            {
+              "name": "color",
+              "type": {
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"strong\" | \"success\" | \"warning\"",
+                "references": [
+                  {
+                    "name": "SwirlIconColor",
+                    "module": "../swirl-icon"
+                  }
+                ]
+              },
+              "fieldName": "color"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "16 | 20 | 24 | 28",
+                "references": [
+                  {
+                    "name": "SwirlIconSize",
+                    "module": "../swirl-icon.types"
+                  }
+                ]
+              },
+              "default": "24",
+              "fieldName": "size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"strong\" | \"success\" | \"warning\"",
+                "references": [
+                  {
+                    "name": "SwirlIconColor",
+                    "module": "../swirl-icon"
+                  }
+                ]
+              },
+              "readonly": true,
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "16 | 20 | 24 | 28",
+                "references": [
+                  {
+                    "name": "SwirlIconSize",
+                    "module": "../swirl-icon.types"
+                  }
+                ]
+              },
+              "default": "24",
+              "readonly": true,
+              "attribute": "size"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "icon"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SwirlIconPodcast",
+          "declaration": {
+            "name": "SwirlIconPodcast"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "swirl-icon-podcast",
+          "declaration": {
+            "name": "SwirlIconPodcast"
           }
         }
       ]
@@ -35154,6 +35779,117 @@
           "name": "swirl-icon-repeat",
           "declaration": {
             "name": "SwirlIconRepeat"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/swirl-icon/icons/swirl-icon-replay10.tsx",
+      "declarations": [
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "swirl-icon-replay10",
+          "name": "SwirlIconReplay10",
+          "attributes": [
+            {
+              "name": "color",
+              "type": {
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"strong\" | \"success\" | \"warning\"",
+                "references": [
+                  {
+                    "name": "SwirlIconColor",
+                    "module": "../swirl-icon"
+                  }
+                ]
+              },
+              "fieldName": "color"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "16 | 20 | 24 | 28",
+                "references": [
+                  {
+                    "name": "SwirlIconSize",
+                    "module": "../swirl-icon.types"
+                  }
+                ]
+              },
+              "default": "24",
+              "fieldName": "size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"strong\" | \"success\" | \"warning\"",
+                "references": [
+                  {
+                    "name": "SwirlIconColor",
+                    "module": "../swirl-icon"
+                  }
+                ]
+              },
+              "readonly": true,
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "16 | 20 | 24 | 28",
+                "references": [
+                  {
+                    "name": "SwirlIconSize",
+                    "module": "../swirl-icon.types"
+                  }
+                ]
+              },
+              "default": "24",
+              "readonly": true,
+              "attribute": "size"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "icon"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SwirlIconReplay10",
+          "declaration": {
+            "name": "SwirlIconReplay10"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "swirl-icon-replay10",
+          "declaration": {
+            "name": "SwirlIconReplay10"
           }
         }
       ]
@@ -44170,7 +44906,7 @@
             {
               "name": "size",
               "type": {
-                "text": "\"m\" | \"s\"",
+                "text": "\"m\" | \"s\" | \"xs\"",
                 "references": [
                   {
                     "name": "SwirlInlineErrorSize"
@@ -44195,7 +44931,7 @@
               "kind": "field",
               "name": "size",
               "type": {
-                "text": "\"m\" | \"s\"",
+                "text": "\"m\" | \"s\" | \"xs\"",
                 "references": [
                   {
                     "name": "SwirlInlineErrorSize"
@@ -44917,6 +45653,13 @@
               "fieldName": "level"
             },
             {
+              "name": "max-height",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "maxHeight"
+            },
+            {
               "name": "mobile-back-button-label",
               "type": {
                 "text": "string"
@@ -45002,6 +45745,15 @@
               },
               "default": "0",
               "attribute": "level"
+            },
+            {
+              "kind": "field",
+              "name": "maxHeight",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "attribute": "max-height"
             },
             {
               "kind": "field",
@@ -49036,7 +49788,7 @@
             {
               "name": "size",
               "type": {
-                "text": "\"l\" | \"m\" | \"s\" | \"xs\"",
+                "text": "\"l\" | \"m\" | \"s\" | \"xl\" | \"xs\"",
                 "references": [
                   {
                     "name": "SwirlProgressIndicatorSize"
@@ -49082,7 +49834,7 @@
               "kind": "field",
               "name": "size",
               "type": {
-                "text": "\"l\" | \"m\" | \"s\" | \"xs\"",
+                "text": "\"l\" | \"m\" | \"s\" | \"xl\" | \"xs\"",
                 "references": [
                   {
                     "name": "SwirlProgressIndicatorSize"
@@ -49177,6 +49929,13 @@
               "fieldName": "disabled"
             },
             {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "icon"
+            },
+            {
               "name": "input-id",
               "type": {
                 "text": "string"
@@ -49266,6 +50025,15 @@
               "default": "false",
               "readonly": true,
               "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "attribute": "icon"
             },
             {
               "kind": "field",
@@ -51057,6 +51825,13 @@
               "fieldName": "multiSelect"
             },
             {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "readonly"
+            },
+            {
               "name": "required",
               "type": {
                 "text": "boolean"
@@ -51180,6 +51955,15 @@
               },
               "readonly": true,
               "attribute": "multi-select"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "attribute": "readonly"
             },
             {
               "kind": "field",
@@ -61675,6 +62459,14 @@
               "fieldName": "enableDragDrop"
             },
             {
+              "name": "enable-virtualization",
+              "description": "Draws only the rows near the visible area. Render the rows from\n`virtualizationRowsChange`, each with its 0-based index in `data-index`.\nRequires `virtualizationRowCount`. Doesn't work with drag & drop or row\ngroups.",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "enableVirtualization"
+            },
+            {
               "name": "label",
               "type": {
                 "text": "string"
@@ -61687,6 +62479,32 @@
                 "text": "boolean"
               },
               "fieldName": "loading"
+            },
+            {
+              "name": "virtualization-estimated-row-height",
+              "description": "Height in px assumed for rows not drawn yet.",
+              "type": {
+                "text": "number"
+              },
+              "default": "56",
+              "fieldName": "virtualizationEstimatedRowHeight"
+            },
+            {
+              "name": "virtualization-overscan",
+              "description": "Number of extra rows drawn above and below the visible ones.",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "fieldName": "virtualizationOverscan"
+            },
+            {
+              "name": "virtualization-row-count",
+              "description": "Total number of rows when virtualized.",
+              "type": {
+                "text": "number"
+              },
+              "fieldName": "virtualizationRowCount"
             }
           ],
           "members": [
@@ -61738,6 +62556,16 @@
             },
             {
               "kind": "field",
+              "name": "enableVirtualization",
+              "description": "Draws only the rows near the visible area. Render the rows from\n`virtualizationRowsChange`, each with its 0-based index in `data-index`.\nRequires `virtualizationRowCount`. Doesn't work with drag & drop or row\ngroups.",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "attribute": "enable-virtualization"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string"
@@ -61753,6 +62581,48 @@
               },
               "readonly": true,
               "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "virtualizationEstimatedRowHeight",
+              "description": "Height in px assumed for rows not drawn yet.",
+              "type": {
+                "text": "number"
+              },
+              "default": "56",
+              "readonly": true,
+              "attribute": "virtualization-estimated-row-height"
+            },
+            {
+              "kind": "field",
+              "name": "virtualizationKeepRowsRendered",
+              "description": "Indexes of rows to keep drawn when out of view, e.g. a row with an open\nmenu. The focused row is always kept.",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "virtualizationOverscan",
+              "description": "Number of extra rows drawn above and below the visible ones.",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "readonly": true,
+              "attribute": "virtualization-overscan"
+            },
+            {
+              "kind": "field",
+              "name": "virtualizationRowCount",
+              "description": "Total number of rows when virtualized.",
+              "type": {
+                "text": "number"
+              },
+              "readonly": true,
+              "attribute": "virtualization-row-count"
             },
             {
               "kind": "method",
@@ -61779,6 +62649,18 @@
                 "references": [
                   {
                     "name": "SwirlTableDropRowEvent"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "virtualizationRowsChange",
+              "description": "Emits the indexes of the rows to render.",
+              "type": {
+                "text": "CustomEvent<{ indexes: number[]; }>",
+                "references": [
+                  {
+                    "name": "SwirlTableVirtualizationRows"
                   }
                 ]
               }
@@ -62810,7 +63692,7 @@
             {
               "name": "color",
               "type": {
-                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"subdued\" | \"success\" | \"warning\"",
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"subdued\" | \"success\" | \"warning\"",
                 "references": [
                   {
                     "name": "SwirlTextColor"
@@ -62960,7 +63842,7 @@
               "kind": "field",
               "name": "color",
               "type": {
-                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"subdued\" | \"success\" | \"warning\"",
+                "text": "\"critical\" | \"default\" | \"disabled\" | \"highlight\" | \"info\" | \"on-action-primary\" | \"on-image\" | \"on-status\" | \"on-surface-highlight\" | \"on-surface-highlight-subdued\" | \"subdued\" | \"success\" | \"warning\"",
                 "references": [
                   {
                     "name": "SwirlTextColor"
@@ -65384,6 +66266,13 @@
               "fieldName": "active"
             },
             {
+              "name": "allow-html",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "allowHtml"
+            },
+            {
               "name": "content",
               "type": {
                 "text": "string"
@@ -65464,6 +66353,15 @@
               "default": "true",
               "readonly": true,
               "attribute": "active"
+            },
+            {
+              "kind": "field",
+              "name": "allowHtml",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "attribute": "allow-html"
             },
             {
               "kind": "field",

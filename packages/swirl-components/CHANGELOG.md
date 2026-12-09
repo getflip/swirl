@@ -1,5 +1,246 @@
 # @getflip/swirl-components
 
+## 0.546.0
+
+### Minor Changes
+
+- [#1869](https://github.com/getflip/swirl/pull/1869)
+  [`4470f4564`](https://github.com/getflip/swirl/commit/4470f456432a02ddcbed9afc5f396e286def49c3)
+  Thanks [@lukasballier](https://github.com/lukasballier)! - Add info color to
+  swirl-text
+
+## 0.545.1
+
+### Patch Changes
+
+- [#1867](https://github.com/getflip/swirl/pull/1867)
+  [`d0c7139c7`](https://github.com/getflip/swirl/commit/d0c7139c70e7d676d2c3007ec0e584e030819438)
+  Thanks [@nunofaria11](https://github.com/nunofaria11)! - Show a
+  swirl-data-cell-stack CTA that is added or removed after the stack first
+  renders
+
+## 0.545.0
+
+### Minor Changes
+
+- [#1866](https://github.com/getflip/swirl/pull/1866)
+  [`cc00f2d8a`](https://github.com/getflip/swirl/commit/cc00f2d8abb23ec92eca58a528477a1b396b2974)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - Show the thumbnailUrl of
+  swirl-file-viewer as the video poster and add a poster prop to
+  swirl-file-viewer-video
+
+### Patch Changes
+
+- [#1858](https://github.com/getflip/swirl/pull/1858)
+  [`adf39620e`](https://github.com/getflip/swirl/commit/adf39620e8aaddbeebc4481ec7ef0f32d2a110ef)
+  Thanks [@nunofaria11](https://github.com/nunofaria11)! - swirl-modal now
+  updates the line above the footer when its content or sidebar content changes
+  size while it is open. Content that only overflows by its bottom padding no
+  longer shows the line flush against it.
+
+## 0.544.0
+
+### Minor Changes
+
+- [#1863](https://github.com/getflip/swirl/pull/1863)
+  [`14cfeba11`](https://github.com/getflip/swirl/commit/14cfeba11487d887a2a1cca1785c4b684d9cb083)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - BREAKING: swirl-tooltip now
+  renders `content` as plain text. Set the new `allowHtml` prop to render HTML,
+  and escape any user data in HTML content.
+
+## 0.543.0
+
+### Minor Changes
+
+- [#1861](https://github.com/getflip/swirl/pull/1861)
+  [`846ab5a1d`](https://github.com/getflip/swirl/commit/846ab5a1de3af233c65e1fbda6a4f402a69448b8)
+  Thanks [@joseabernardes](https://github.com/joseabernardes)! - Add podcast
+  icon
+
+### Patch Changes
+
+- Updated dependencies
+  [[`846ab5a1d`](https://github.com/getflip/swirl/commit/846ab5a1de3af233c65e1fbda6a4f402a69448b8)]:
+  - @getflip/swirl-icons@0.101.0
+
+## 0.542.0
+
+### Patch Changes
+
+- Updated dependencies
+  [[`51afeb339`](https://github.com/getflip/swirl/commit/51afeb339c097df4426dcb380927aa4445e5d154)]:
+  - @getflip/swirl-icons@0.100.0
+
+## 0.541.0
+
+### Minor Changes
+
+- [#1855](https://github.com/getflip/swirl/pull/1855)
+  [`133e8d986`](https://github.com/getflip/swirl/commit/133e8d9868c70d70ddd1b8c64388a4d611071b15)
+  Thanks [@joseabernardes](https://github.com/joseabernardes)! - Add replay-10
+  and forward-10 icons
+
+### Patch Changes
+
+- [#1856](https://github.com/getflip/swirl/pull/1856)
+  [`bb61e0aa7`](https://github.com/getflip/swirl/commit/bb61e0aa70d2cd92f1cfeb675c427dbcfd77a58b)
+  Thanks [@nunofaria11](https://github.com/nunofaria11)! - A swirl-switch in the
+  `content` slot of swirl-data-cell now takes the full width of the cell, like
+  swirl-checkbox and swirl-radio. With `labelPosition="start"`, the toggle sits
+  at the end of the cell. The cell is interactive: it shows the pointer cursor
+  and hover state, and a click anywhere in the cell toggles the switch.
+  swirl-switch now shows the pointer cursor over its label too, not only over
+  the toggle.
+- Updated dependencies
+  [[`133e8d986`](https://github.com/getflip/swirl/commit/133e8d9868c70d70ddd1b8c64388a4d611071b15)]:
+  - @getflip/swirl-icons@0.99.0
+
+## 0.540.0
+
+### Minor Changes
+
+- [#1853](https://github.com/getflip/swirl/pull/1853)
+  [`98f5b53fd`](https://github.com/getflip/swirl/commit/98f5b53fdf7a581e5fc5e63f91718468e5a30163)
+  Thanks [@nunofaria11](https://github.com/nunofaria11)! - swirl-radio has a new
+  `icon` prop for the card variant. A card with an icon shows a large icon tile
+  above a centred label and description, with the radio circle in the top-right
+  corner. swirl-radio and swirl-checkbox cards now show the focus ring only for
+  keyboard focus, so a mouse click no longer adds a second border.
+
+* [#1852](https://github.com/getflip/swirl/pull/1852)
+  [`32b8a63da`](https://github.com/getflip/swirl/commit/32b8a63da89e342387792c39d8599e35d1ab7fc4)
+  Thanks [@nunofaria11](https://github.com/nunofaria11)! - Add hub and
+  folder-supervised icons
+
+### Patch Changes
+
+- Updated dependencies
+  [[`32b8a63da`](https://github.com/getflip/swirl/commit/32b8a63da89e342387792c39d8599e35d1ab7fc4)]:
+  - @getflip/swirl-icons@0.98.0
+
+## 0.539.0
+
+### Minor Changes
+
+- [#1850](https://github.com/getflip/swirl/pull/1850)
+  [`caea8df81`](https://github.com/getflip/swirl/commit/caea8df8135fa8484775efa3a59950a03ffd3b30)
+  Thanks [@fabio-carvalho88](https://github.com/fabio-carvalho88)! -
+  swirl-button has a new `swirlAriaDisabled` prop. The button looks and acts
+  disabled but stays focusable and hoverable, so a wrapping swirl-tooltip can
+  explain why it is disabled.
+
+### Patch Changes
+
+- [#1846](https://github.com/getflip/swirl/pull/1846)
+  [`cbd91620b`](https://github.com/getflip/swirl/commit/cbd91620b3fd7f39c7be04dccb9d1ab9e81deb7f)
+  Thanks [@brunosantos-flip](https://github.com/brunosantos-flip)! - Keep empty
+  multi-line inputs in swirl-form-control at their rows height instead of
+  collapsing them to a single line
+
+## 0.538.0
+
+### Minor Changes
+
+- [#1845](https://github.com/getflip/swirl/pull/1845)
+  [`1e2467866`](https://github.com/getflip/swirl/commit/1e2467866d4cf7d03b6077008c6a576511a46ceb)
+  Thanks [@brunosantos-flip](https://github.com/brunosantos-flip)! - Fix long
+  sub menus of swirl-menu overflowing the viewport.
+
+### Patch Changes
+
+- [#1848](https://github.com/getflip/swirl/pull/1848)
+  [`5663a7c76`](https://github.com/getflip/swirl/commit/5663a7c76d81b7f559d836c418eea932d04383ae)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - swirl-form-control no longer
+  leaves a contenteditable control uneditable after it is re-enabled, when the
+  app also sets `contenteditable` on it.
+
+* [#1843](https://github.com/getflip/swirl/pull/1843)
+  [`78e0efabe`](https://github.com/getflip/swirl/commit/78e0efabee863fba0976244e060de3d65352add3)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - Empty date and time inputs in
+  swirl-form-control collapse again when they lose focus, like other inputs.
+  Their format placeholder now only shows while the field is focused.
+
+## 0.537.0
+
+### Minor Changes
+
+- [#1841](https://github.com/getflip/swirl/pull/1841)
+  [`0d03bdeb5`](https://github.com/getflip/swirl/commit/0d03bdeb599d7c6a984aa852e51bc0e5a913afe4)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - Fix form controls remaining
+  interactive when `swirl-form-control` is readonly.
+
+  - swirl-select: add `readonly` prop. A readonly select does not open its
+    options and its multi-select tags can't be removed.
+  - swirl-autocomplete: add `readonly` prop. A readonly autocomplete doesn't
+    accept input or show suggestions, and its multi-select tags can't be
+    removed.
+  - swirl-file-uploader: add `readonly` prop. A readonly file uploader doesn't
+    open the file picker or accept dropped files.
+  - swirl-form-control: readonly and disabled now also turn off editing of
+    slotted contenteditable controls.
+
+## 0.536.0
+
+### Minor Changes
+
+- [#1840](https://github.com/getflip/swirl/pull/1840)
+  [`56cab5836`](https://github.com/getflip/swirl/commit/56cab583602615ea1bc46a33ed3b2970fb2ae417)
+  Thanks [@brunosantos-flip](https://github.com/brunosantos-flip)! -
+  swirl-tooltip: the `focus` trigger now only opens the tooltip on keyboard
+  focus (`:focus-visible`). Focus caused by a mouse click, or moved by a script
+  after a mouse interaction (e.g. a popover returning focus to its trigger on
+  close), no longer opens it. Use `show()` to open the tooltip programmatically.
+
+### Patch Changes
+
+- [#1836](https://github.com/getflip/swirl/pull/1836)
+  [`f5a35f769`](https://github.com/getflip/swirl/commit/f5a35f769ed2a62f63934284a026b0d92ecbed67)
+  Thanks [@joseabernardes](https://github.com/joseabernardes)! - Update
+  dependencies
+
+## 0.535.0
+
+### Minor Changes
+
+- [#1835](https://github.com/getflip/swirl/pull/1835)
+  [`3f839ba01`](https://github.com/getflip/swirl/commit/3f839ba010f3baacc04f522bba11d85308d0ce25)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - Make swirl-form-control more
+  compact. Add `xs` size swirl-inline-error.
+
+## 0.534.1
+
+### Patch Changes
+
+- [#1833](https://github.com/getflip/swirl/pull/1833)
+  [`f9dabc109`](https://github.com/getflip/swirl/commit/f9dabc10943c65d19fd803520b45e6e8372d2a38)
+  Thanks [@fabio-carvalho88](https://github.com/fabio-carvalho88)! -
+  swirl-table: keep virtualized rows aligned with the columns while scrolling
+
+## 0.534.0
+
+### Minor Changes
+
+- [#1824](https://github.com/getflip/swirl/pull/1824)
+  [`61bd35040`](https://github.com/getflip/swirl/commit/61bd3504027d106f9f8eb3061d90e67f3c44fd4c)
+  Thanks [@fabio-carvalho88](https://github.com/fabio-carvalho88)! -
+  swirl-table: add opt-in row virtualization
+
+## 0.533.0
+
+### Minor Changes
+
+- [#1831](https://github.com/getflip/swirl/pull/1831)
+  [`ea425cddc`](https://github.com/getflip/swirl/commit/ea425cddc10d67d9089a6ebec667c1f03c2eb061)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - SwirlButton: add a `label` slot
+  for custom label markup. The slotted content replaces the `label` prop
+  visually; the prop is still used as accessible name when the label is hidden.
+
+* [#1829](https://github.com/getflip/swirl/pull/1829)
+  [`7ad8729e6`](https://github.com/getflip/swirl/commit/7ad8729e6eb5aab0db54b63ac0a7c87e0aece309)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - SwirlProgressIndicator: add an
+  `xl` size (12px) to the bar variant, use full-round corners for the bar, and
+  animate the fill in when the indicator first renders
+
 ## 0.532.1
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@getflip/swirl-mcp",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "MCP server for Swirl Design System — lets AI agents discover and use Swirl components",
   "author": "Flip GmbH",
   "repository": {
@@ -12,9 +12,7 @@
     "url": "https://github.com/getflip/swirl/issues"
   },
   "type": "module",
-  "bin": {
-    "swirl-mcp": "dist/transports/stdio.js"
-  },
+  "bin": "dist/transports/stdio.js",
   "files": [
     "dist",
     "README.md"
@@ -43,7 +41,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.27.1",
-    "zod": "3.24.0"
+    "zod": "3.25.76"
   },
   "devDependencies": {
     "@types/node": "25.3.0",

@@ -1,5 +1,240 @@
 # @getflip/swirl-components-angular
 
+## 0.546.0
+
+### Minor Changes
+
+- [#1869](https://github.com/getflip/swirl/pull/1869)
+  [`4470f4564`](https://github.com/getflip/swirl/commit/4470f456432a02ddcbed9afc5f396e286def49c3)
+  Thanks [@lukasballier](https://github.com/lukasballier)! - Add info color to
+  swirl-text
+
+### Patch Changes
+
+- Updated dependencies
+  [[`4470f4564`](https://github.com/getflip/swirl/commit/4470f456432a02ddcbed9afc5f396e286def49c3)]:
+  - @getflip/swirl-components@0.546.0
+
+## 0.545.1
+
+### Patch Changes
+
+- [#1867](https://github.com/getflip/swirl/pull/1867)
+  [`d0c7139c7`](https://github.com/getflip/swirl/commit/d0c7139c70e7d676d2c3007ec0e584e030819438)
+  Thanks [@nunofaria11](https://github.com/nunofaria11)! - Show a
+  swirl-data-cell-stack CTA that is added or removed after the stack first
+  renders
+
+- Updated dependencies
+  [[`d0c7139c7`](https://github.com/getflip/swirl/commit/d0c7139c70e7d676d2c3007ec0e584e030819438)]:
+  - @getflip/swirl-components@0.545.1
+
+## 0.545.0
+
+### Minor Changes
+
+- [#1866](https://github.com/getflip/swirl/pull/1866)
+  [`cc00f2d8a`](https://github.com/getflip/swirl/commit/cc00f2d8abb23ec92eca58a528477a1b396b2974)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - Show the thumbnailUrl of
+  swirl-file-viewer as the video poster and add a poster prop to
+  swirl-file-viewer-video
+
+### Patch Changes
+
+- Updated dependencies
+  [[`cc00f2d8a`](https://github.com/getflip/swirl/commit/cc00f2d8abb23ec92eca58a528477a1b396b2974),
+  [`adf39620e`](https://github.com/getflip/swirl/commit/adf39620e8aaddbeebc4481ec7ef0f32d2a110ef)]:
+  - @getflip/swirl-components@0.545.0
+
+## 0.544.0
+
+### Patch Changes
+
+- Updated dependencies
+  [[`14cfeba11`](https://github.com/getflip/swirl/commit/14cfeba11487d887a2a1cca1785c4b684d9cb083)]:
+  - @getflip/swirl-components@0.544.0
+
+## 0.543.0
+
+### Minor Changes
+
+- [#1861](https://github.com/getflip/swirl/pull/1861)
+  [`846ab5a1d`](https://github.com/getflip/swirl/commit/846ab5a1de3af233c65e1fbda6a4f402a69448b8)
+  Thanks [@joseabernardes](https://github.com/joseabernardes)! - Add podcast
+  icon
+
+### Patch Changes
+
+- Updated dependencies
+  [[`846ab5a1d`](https://github.com/getflip/swirl/commit/846ab5a1de3af233c65e1fbda6a4f402a69448b8)]:
+  - @getflip/swirl-components@0.543.0
+
+## 0.542.0
+
+### Minor Changes
+
+- [#1859](https://github.com/getflip/swirl/pull/1859)
+  [`51afeb339`](https://github.com/getflip/swirl/commit/51afeb339c097df4426dcb380927aa4445e5d154)
+  Thanks [@matvlaovi-flip](https://github.com/matvlaovi-flip)! - Add palette
+  icon
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @getflip/swirl-components@0.542.0
+
+## 0.541.0
+
+### Minor Changes
+
+- [#1855](https://github.com/getflip/swirl/pull/1855)
+  [`133e8d986`](https://github.com/getflip/swirl/commit/133e8d9868c70d70ddd1b8c64388a4d611071b15)
+  Thanks [@joseabernardes](https://github.com/joseabernardes)! - Add replay-10
+  and forward-10 icons
+
+### Patch Changes
+
+- Updated dependencies
+  [[`133e8d986`](https://github.com/getflip/swirl/commit/133e8d9868c70d70ddd1b8c64388a4d611071b15),
+  [`bb61e0aa7`](https://github.com/getflip/swirl/commit/bb61e0aa70d2cd92f1cfeb675c427dbcfd77a58b)]:
+  - @getflip/swirl-components@0.541.0
+
+## 0.540.0
+
+### Minor Changes
+
+- [#1852](https://github.com/getflip/swirl/pull/1852)
+  [`32b8a63da`](https://github.com/getflip/swirl/commit/32b8a63da89e342387792c39d8599e35d1ab7fc4)
+  Thanks [@nunofaria11](https://github.com/nunofaria11)! - Add hub and
+  folder-supervised icons
+
+### Patch Changes
+
+- Updated dependencies
+  [[`98f5b53fd`](https://github.com/getflip/swirl/commit/98f5b53fdf7a581e5fc5e63f91718468e5a30163),
+  [`32b8a63da`](https://github.com/getflip/swirl/commit/32b8a63da89e342387792c39d8599e35d1ab7fc4)]:
+  - @getflip/swirl-components@0.540.0
+
+## 0.539.0
+
+### Patch Changes
+
+- [#1846](https://github.com/getflip/swirl/pull/1846)
+  [`cbd91620b`](https://github.com/getflip/swirl/commit/cbd91620b3fd7f39c7be04dccb9d1ab9e81deb7f)
+  Thanks [@brunosantos-flip](https://github.com/brunosantos-flip)! - Keep empty
+  multi-line inputs in swirl-form-control at their rows height instead of
+  collapsing them to a single line
+- Updated dependencies
+  [[`caea8df81`](https://github.com/getflip/swirl/commit/caea8df8135fa8484775efa3a59950a03ffd3b30),
+  [`cbd91620b`](https://github.com/getflip/swirl/commit/cbd91620b3fd7f39c7be04dccb9d1ab9e81deb7f)]:
+  - @getflip/swirl-components@0.539.0
+
+## 0.538.0
+
+### Minor Changes
+
+- [#1845](https://github.com/getflip/swirl/pull/1845)
+  [`1e2467866`](https://github.com/getflip/swirl/commit/1e2467866d4cf7d03b6077008c6a576511a46ceb)
+  Thanks [@brunosantos-flip](https://github.com/brunosantos-flip)! - Fix long
+  sub menus of swirl-menu overflowing the viewport.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`5663a7c76`](https://github.com/getflip/swirl/commit/5663a7c76d81b7f559d836c418eea932d04383ae),
+  [`78e0efabe`](https://github.com/getflip/swirl/commit/78e0efabee863fba0976244e060de3d65352add3),
+  [`1e2467866`](https://github.com/getflip/swirl/commit/1e2467866d4cf7d03b6077008c6a576511a46ceb)]:
+  - @getflip/swirl-components@0.538.0
+
+## 0.537.0
+
+### Minor Changes
+
+- [#1841](https://github.com/getflip/swirl/pull/1841)
+  [`0d03bdeb5`](https://github.com/getflip/swirl/commit/0d03bdeb599d7c6a984aa852e51bc0e5a913afe4)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - Fix form controls remaining
+  interactive when `swirl-form-control` is readonly.
+
+  - swirl-select: add `readonly` prop. A readonly select does not open its
+    options and its multi-select tags can't be removed.
+  - swirl-autocomplete: add `readonly` prop. A readonly autocomplete doesn't
+    accept input or show suggestions, and its multi-select tags can't be
+    removed.
+  - swirl-file-uploader: add `readonly` prop. A readonly file uploader doesn't
+    open the file picker or accept dropped files.
+  - swirl-form-control: readonly and disabled now also turn off editing of
+    slotted contenteditable controls.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`0d03bdeb5`](https://github.com/getflip/swirl/commit/0d03bdeb599d7c6a984aa852e51bc0e5a913afe4)]:
+  - @getflip/swirl-components@0.537.0
+
+## 0.536.0
+
+### Minor Changes
+
+- [#1840](https://github.com/getflip/swirl/pull/1840)
+  [`56cab5836`](https://github.com/getflip/swirl/commit/56cab583602615ea1bc46a33ed3b2970fb2ae417)
+  Thanks [@brunosantos-flip](https://github.com/brunosantos-flip)! -
+  swirl-tooltip: the `focus` trigger now only opens the tooltip on keyboard
+  focus (`:focus-visible`). Focus caused by a mouse click, or moved by a script
+  after a mouse interaction (e.g. a popover returning focus to its trigger on
+  close), no longer opens it. Use `show()` to open the tooltip programmatically.
+
+### Patch Changes
+
+- [#1836](https://github.com/getflip/swirl/pull/1836)
+  [`f5a35f769`](https://github.com/getflip/swirl/commit/f5a35f769ed2a62f63934284a026b0d92ecbed67)
+  Thanks [@joseabernardes](https://github.com/joseabernardes)! - Update
+  dependencies
+
+- Updated dependencies
+  [[`f5a35f769`](https://github.com/getflip/swirl/commit/f5a35f769ed2a62f63934284a026b0d92ecbed67),
+  [`56cab5836`](https://github.com/getflip/swirl/commit/56cab583602615ea1bc46a33ed3b2970fb2ae417)]:
+  - @getflip/swirl-components@0.536.0
+
+## 0.535.0
+
+### Patch Changes
+
+- Updated dependencies
+  [[`3f839ba01`](https://github.com/getflip/swirl/commit/3f839ba010f3baacc04f522bba11d85308d0ce25)]:
+  - @getflip/swirl-components@0.535.0
+
+## 0.534.1
+
+### Patch Changes
+
+- Updated dependencies
+  [[`f9dabc109`](https://github.com/getflip/swirl/commit/f9dabc10943c65d19fd803520b45e6e8372d2a38)]:
+  - @getflip/swirl-components@0.534.1
+
+## 0.534.0
+
+### Minor Changes
+
+- [#1824](https://github.com/getflip/swirl/pull/1824)
+  [`61bd35040`](https://github.com/getflip/swirl/commit/61bd3504027d106f9f8eb3061d90e67f3c44fd4c)
+  Thanks [@fabio-carvalho88](https://github.com/fabio-carvalho88)! -
+  swirl-table: add opt-in row virtualization
+
+### Patch Changes
+
+- Updated dependencies
+  [[`61bd35040`](https://github.com/getflip/swirl/commit/61bd3504027d106f9f8eb3061d90e67f3c44fd4c)]:
+  - @getflip/swirl-components@0.534.0
+
+## 0.533.0
+
+### Patch Changes
+
+- Updated dependencies
+  [[`ea425cddc`](https://github.com/getflip/swirl/commit/ea425cddc10d67d9089a6ebec667c1f03c2eb061),
+  [`7ad8729e6`](https://github.com/getflip/swirl/commit/7ad8729e6eb5aab0db54b63ac0a7c87e0aece309)]:
+  - @getflip/swirl-components@0.533.0
+
 ## 0.532.1
 
 ### Patch Changes

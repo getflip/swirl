@@ -49,6 +49,24 @@ function setVideoPlaybackState(
 }
 
 describe("swirl-file-viewer-video", () => {
+  it("sets the poster on the video", async () => {
+    const page = await newSpecPage({
+      components: [SwirlFileViewerVideo],
+      html: `<swirl-file-viewer-video file="/sample.mp4" poster="/sample.jpg"></swirl-file-viewer-video>`,
+    });
+
+    expect(getVideoElement(page).getAttribute("poster")).toBe("/sample.jpg");
+  });
+
+  it("renders no poster when none is set", async () => {
+    const page = await newSpecPage({
+      components: [SwirlFileViewerVideo],
+      html: `<swirl-file-viewer-video file="/sample.mp4"></swirl-file-viewer-video>`,
+    });
+
+    expect(getVideoElement(page).hasAttribute("poster")).toBe(false);
+  });
+
   it("emits playback events with numeric detail from native video listeners", async () => {
     const page = await newSpecPage({
       components: [SwirlFileViewerVideo],

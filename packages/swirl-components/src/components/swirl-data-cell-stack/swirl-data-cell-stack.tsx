@@ -1,4 +1,4 @@
-import { Component, Element, h, Host, Prop } from "@stencil/core";
+import { Component, Element, h, Host, Prop, State } from "@stencil/core";
 import classnames from "classnames";
 
 /**
@@ -17,7 +17,28 @@ export class SwirlDataCellStack {
   @Prop() hideLabel?: boolean = false;
   @Prop() label?: string;
 
+  @State() hasCta = false;
+
   private headerId = `data-cell-stack-header-${crypto.randomUUID()}`;
+  private mutationObserver: MutationObserver;
+
+  connectedCallback() {
+    this.updateCtaStatus();
+
+    this.mutationObserver = new MutationObserver(() => {
+      this.updateCtaStatus();
+    });
+
+    this.mutationObserver.observe(this.el, { childList: true });
+  }
+
+  disconnectedCallback() {
+    this.mutationObserver?.disconnect();
+  }
+
+  private updateCtaStatus() {
+    this.hasCta = Boolean(this.el.querySelector('[slot="cta"]'));
+  }
 
   private onSlotChange = (event: Event) => {
     const slot = event.target as HTMLSlotElement;
@@ -35,11 +56,10 @@ export class SwirlDataCellStack {
   };
 
   render() {
-    const hasCta = Boolean(this.el.querySelector('[slot="cta"]'));
     const showLabel = Boolean(this.label) && !this.hideLabel;
 
     const className = classnames("data-cell-stack", {
-      "data-cell-stack--has-cta": hasCta,
+      "data-cell-stack--has-cta": this.hasCta,
     });
 
     const labelId = showLabel ? `${this.headerId}-label` : undefined;
@@ -50,7 +70,7 @@ export class SwirlDataCellStack {
     return (
       <Host>
         <div class={className} part="data-cell-stack" role="group">
-          {(showLabel || this.description || hasCta) && (
+          {(showLabel || this.description || this.hasCta) && (
             <header class="data-cell-stack__header" id={this.headerId}>
               <div class="data-cell-stack__header-content">
                 {showLabel && (
@@ -64,7 +84,7 @@ export class SwirlDataCellStack {
                   </p>
                 )}
               </div>
-              {hasCta && (
+              {this.hasCta && (
                 <div class="data-cell-stack__cta">
                   <slot name="cta"></slot>
                 </div>

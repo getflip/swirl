@@ -48,4 +48,19 @@ describe("swirl-text", () => {
       </swirl-text>
     `);
   });
+
+  it("renders with info color", async () => {
+    const page = await newSpecPage({
+      components: [SwirlText],
+      html: `<swirl-text color="info">Info text</swirl-text>`,
+    });
+
+    expect(page.root).toEqualHtml(`
+      <swirl-text color="info">
+        <p class="text text--align-start text--color-info text--font-family-text text--font-style-normal text--responsive text--size-base text--truncate-direction-end text--weight-normal" style="white-space: normal;">
+          Info text
+        </p>
+      </swirl-text>
+    `);
+  });
 });
