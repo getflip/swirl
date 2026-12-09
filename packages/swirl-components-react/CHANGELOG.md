@@ -1,5 +1,32 @@
 # @getflip/swirl-components-react
 
+## 0.547.0
+
+### Minor Changes
+
+- [#1873](https://github.com/getflip/swirl/pull/1873)
+  [`9e23de25f`](https://github.com/getflip/swirl/commit/9e23de25fa814fefbedc5c95702729b2061e3e83)
+  Thanks [@guimarquesp](https://github.com/guimarquesp)! - Replace the
+  play-arrow, pause and stop icons with filled versions
+
+### Patch Changes
+
+- [#1872](https://github.com/getflip/swirl/pull/1872)
+  [`86f887232`](https://github.com/getflip/swirl/commit/86f887232999edb544ec383d2d43a648d87a1566)
+  Thanks [@lukasballier](https://github.com/lukasballier)! - Fix disabled
+  critical menu item icon color to grey
+
+* [#1871](https://github.com/getflip/swirl/pull/1871)
+  [`8d1378598`](https://github.com/getflip/swirl/commit/8d13785985c220c38a9f536728f7526999d65241)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - Apply swirl-visually-hidden
+  styles before the component renders, so content inserted above it no longer
+  makes scroll containers jump
+* Updated dependencies
+  [[`9e23de25f`](https://github.com/getflip/swirl/commit/9e23de25fa814fefbedc5c95702729b2061e3e83),
+  [`86f887232`](https://github.com/getflip/swirl/commit/86f887232999edb544ec383d2d43a648d87a1566),
+  [`8d1378598`](https://github.com/getflip/swirl/commit/8d13785985c220c38a9f536728f7526999d65241)]:
+  - @getflip/swirl-components@0.547.0
+
 ## 0.546.0
 
 ### Minor Changes

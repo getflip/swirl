@@ -1,5 +1,14 @@
 # @getflip/swirl-icons
 
+## 0.102.0
+
+### Minor Changes
+
+- [#1873](https://github.com/getflip/swirl/pull/1873)
+  [`9e23de25f`](https://github.com/getflip/swirl/commit/9e23de25fa814fefbedc5c95702729b2061e3e83)
+  Thanks [@guimarquesp](https://github.com/guimarquesp)! - Replace the
+  play-arrow, pause and stop icons with filled versions
+
 ## 0.101.0
 
 ### Minor Changes
