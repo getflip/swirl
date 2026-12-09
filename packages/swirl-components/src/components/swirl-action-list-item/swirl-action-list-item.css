@@ -76,11 +76,11 @@
 }
 
 .action-list-item--intent-critical {
-  & ::part(icon) {
-    color: var(--s-icon-critical);
-  }
-
   &:not(:disabled):not(.action-list-item--aria-disabled) {
+    & ::part(icon) {
+      color: var(--s-icon-critical);
+    }
+
     & .action-list-item__label {
       color: var(--s-text-critical);
     }

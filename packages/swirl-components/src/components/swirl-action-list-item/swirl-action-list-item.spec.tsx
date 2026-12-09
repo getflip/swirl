@@ -109,7 +109,9 @@ describe("swirl-action-list-item", () => {
     });
 
     expect(
-      page.root.shadowRoot.querySelector("button").getAttribute("aria-describedby")
+      page.root.shadowRoot
+        .querySelector("button")
+        .getAttribute("aria-describedby")
     ).toBe("tooltip-1");
   });
 
@@ -165,5 +167,35 @@ describe("swirl-action-list-item", () => {
     page.root.shadowRoot.querySelector("button").click();
 
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("applies critical intent styling only when not disabled", async () => {
+    const page = await newSpecPage({
+      components: [SwirlActionListItem],
+      html: `<swirl-action-list-item disabled="true" intent="critical" label="Delete"></swirl-action-list-item>`,
+    });
+
+    const button = page.root.shadowRoot.querySelector("button");
+
+    expect(button.classList.contains("action-list-item--intent-critical")).toBe(
+      true
+    );
+    expect(button.hasAttribute("disabled")).toBe(true);
+  });
+
+  it("applies critical intent styling only when not aria-disabled", async () => {
+    const page = await newSpecPage({
+      components: [SwirlActionListItem],
+      html: `<swirl-action-list-item intent="critical" label="Delete" swirl-aria-disabled="true"></swirl-action-list-item>`,
+    });
+
+    const button = page.root.shadowRoot.querySelector("button");
+
+    expect(button.classList.contains("action-list-item--intent-critical")).toBe(
+      true
+    );
+    expect(button.classList.contains("action-list-item--aria-disabled")).toBe(
+      true
+    );
   });
 });
