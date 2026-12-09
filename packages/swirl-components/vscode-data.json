@@ -14818,68 +14818,6 @@
       ]
     },
     {
-      "name": "swirl-icon-pause-filled",
-      "description": {
-        "kind": "markdown",
-        "value": ""
-      },
-      "attributes": [
-        {
-          "name": "color",
-          "description": "",
-          "values": [
-            {
-              "name": "critical"
-            },
-            {
-              "name": "default"
-            },
-            {
-              "name": "disabled"
-            },
-            {
-              "name": "highlight"
-            },
-            {
-              "name": "info"
-            },
-            {
-              "name": "on-action-primary"
-            },
-            {
-              "name": "on-image"
-            },
-            {
-              "name": "on-status"
-            },
-            {
-              "name": "on-surface-highlight"
-            },
-            {
-              "name": "on-surface-highlight-subdued"
-            },
-            {
-              "name": "strong"
-            },
-            {
-              "name": "success"
-            },
-            {
-              "name": "warning"
-            }
-          ]
-        },
-        {
-          "name": "label",
-          "description": ""
-        },
-        {
-          "name": "size",
-          "description": ""
-        }
-      ]
-    },
-    {
       "name": "swirl-icon-people-alt",
       "description": {
         "kind": "markdown",
@@ -15625,68 +15563,6 @@
     },
     {
       "name": "swirl-icon-play-arrow",
-      "description": {
-        "kind": "markdown",
-        "value": ""
-      },
-      "attributes": [
-        {
-          "name": "color",
-          "description": "",
-          "values": [
-            {
-              "name": "critical"
-            },
-            {
-              "name": "default"
-            },
-            {
-              "name": "disabled"
-            },
-            {
-              "name": "highlight"
-            },
-            {
-              "name": "info"
-            },
-            {
-              "name": "on-action-primary"
-            },
-            {
-              "name": "on-image"
-            },
-            {
-              "name": "on-status"
-            },
-            {
-              "name": "on-surface-highlight"
-            },
-            {
-              "name": "on-surface-highlight-subdued"
-            },
-            {
-              "name": "strong"
-            },
-            {
-              "name": "success"
-            },
-            {
-              "name": "warning"
-            }
-          ]
-        },
-        {
-          "name": "label",
-          "description": ""
-        },
-        {
-          "name": "size",
-          "description": ""
-        }
-      ]
-    },
-    {
-      "name": "swirl-icon-play-arrow-filled",
       "description": {
         "kind": "markdown",
         "value": ""
@@ -18787,68 +18663,6 @@
     },
     {
       "name": "swirl-icon-stop-circle",
-      "description": {
-        "kind": "markdown",
-        "value": ""
-      },
-      "attributes": [
-        {
-          "name": "color",
-          "description": "",
-          "values": [
-            {
-              "name": "critical"
-            },
-            {
-              "name": "default"
-            },
-            {
-              "name": "disabled"
-            },
-            {
-              "name": "highlight"
-            },
-            {
-              "name": "info"
-            },
-            {
-              "name": "on-action-primary"
-            },
-            {
-              "name": "on-image"
-            },
-            {
-              "name": "on-status"
-            },
-            {
-              "name": "on-surface-highlight"
-            },
-            {
-              "name": "on-surface-highlight-subdued"
-            },
-            {
-              "name": "strong"
-            },
-            {
-              "name": "success"
-            },
-            {
-              "name": "warning"
-            }
-          ]
-        },
-        {
-          "name": "label",
-          "description": ""
-        },
-        {
-          "name": "size",
-          "description": ""
-        }
-      ]
-    },
-    {
-      "name": "swirl-icon-stop-filled",
       "description": {
         "kind": "markdown",
         "value": ""

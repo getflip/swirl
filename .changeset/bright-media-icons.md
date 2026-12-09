@@ -5,4 +5,4 @@
 "@getflip/swirl-components-react": minor
 ---
 
-Add play-arrow-filled, pause-filled and stop-filled icons
+Replace the play-arrow, pause and stop icons with filled versions
