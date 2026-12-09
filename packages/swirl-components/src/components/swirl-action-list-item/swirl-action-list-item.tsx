@@ -1,4 +1,4 @@
-import { Component, Element, h, Host, Prop, Watch } from "@stencil/core";
+import { Component, Element, h, Host, Prop } from "@stencil/core";
 import classnames from "classnames";
 import { DesktopMediaQuery } from "../../services/media-query.service";
 
@@ -53,6 +53,11 @@ export class SwirlActionListItem {
     this.mediaQueryUnsubscribe = DesktopMediaQuery.subscribe((isDesktop) => {
       this.forceIconProps(isDesktop);
     });
+  }
+
+  // Rendering a new aria-describedby attribute resets ariaDescribedByElements,
+  // so the elements are set after every render, not when the prop changes.
+  componentDidRender() {
     this.updateAriaDescribedByElements();
   }
 
@@ -60,7 +65,6 @@ export class SwirlActionListItem {
     this.mediaQueryUnsubscribe();
   }
 
-  @Watch("swirlAriaDescribedby")
   private updateAriaDescribedByElements() {
     if (!this.buttonEl) {
       return;

@@ -28,6 +28,19 @@ const expectedHidden = `
   </span>
 </span>`;
 
+const mutationCallbacks: MutationCallback[] = [];
+
+(global as any).MutationObserver = class {
+  constructor(callback: MutationCallback) {
+    mutationCallbacks.push(callback);
+  }
+  disconnect() {}
+  observe() {}
+};
+
+const notifyMutationObservers = () =>
+  mutationCallbacks.forEach((callback) => callback([], undefined));
+
 describe("swirl-tooltip", () => {
   beforeAll(() => {
     class ResizeObserver {
@@ -250,6 +263,57 @@ describe("swirl-tooltip", () => {
       await page.waitForChanges();
 
       expect(page.root.lastElementChild.textContent).toBe("NEW: Reason");
+    });
+
+    it("separates lines of HTML content", async () => {
+      const page = await newSpecPage({
+        components: [SwirlTooltip],
+        html: `<swirl-tooltip allow-html="true"><button>Edit</button></swirl-tooltip>`,
+      });
+
+      page.root.content = "Line one<br>Line two<p>Line three</p>";
+      await page.waitForChanges();
+
+      expect(page.root.lastElementChild.textContent).toBe(
+        "Line one Line two Line three"
+      );
+    });
+
+    it("compares the content with the name after both changed", async () => {
+      const page = await newSpecPage({
+        components: [SwirlTooltip],
+        html: `<swirl-tooltip content="Collapse"><button>Collapse</button></swirl-tooltip>`,
+      });
+
+      const buttonEl = page.root.querySelector("button");
+
+      page.root.content = "Expand";
+      buttonEl.textContent = "Expand";
+      await page.waitForChanges();
+
+      expect(page.root.children.length).toBe(1);
+      expect(buttonEl.hasAttribute("aria-describedby")).toBe(false);
+    });
+
+    it("restores the description after swirlAriaDescribedby is overwritten", async () => {
+      const page = await newSpecPage({
+        components: [SwirlTooltip, SwirlButton],
+        html: `<swirl-tooltip content="Reason"><swirl-button label="Edit"></swirl-button></swirl-tooltip>`,
+      });
+
+      await page.waitForChanges();
+
+      const swirlButtonEl = page.root.querySelector("swirl-button");
+      const descriptionId = page.root.lastElementChild.id;
+
+      swirlButtonEl.swirlAriaDescribedby = "hint";
+      await page.waitForChanges();
+      notifyMutationObservers();
+      await page.waitForChanges();
+
+      expect(
+        page.root.querySelector("button").getAttribute("aria-describedby")
+      ).toBe(`hint ${descriptionId}`);
     });
 
     it("does not repeat the name of the wrapped element", async () => {

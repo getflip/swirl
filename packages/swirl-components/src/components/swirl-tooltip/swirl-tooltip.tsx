@@ -36,6 +36,9 @@ type DescribableElement = HTMLElement & {
 const normalizeWhitespace = (text: string | null | undefined) =>
   text?.replace(/\s+/g, " ").trim();
 
+const LINE_BREAKING_ELEMENTS =
+  "address, article, aside, blockquote, br, dd, div, dl, dt, footer, h1, h2, h3, h4, h5, h6, header, hr, li, ol, p, pre, section, table, td, th, tr, ul";
+
 /**
  * @slot slot - The element that triggers the tooltip (e.g. a button). The tooltip content is taken from the `content` prop.
  */
@@ -76,12 +79,16 @@ export class SwirlTooltip {
     .toString()
     .substring(2)}`;
   private describedEl: DescribableElement;
+  private describedbyObserver: MutationObserver;
+  private descriptionOutdated = false;
 
+  // A watcher runs before the parent's render reaches the wrapped element, so
+  // its name would still be the old one. The update waits for this render.
   @Watch("active")
   @Watch("allowHtml")
   @Watch("content")
   watchDescription() {
-    this.updateDescription();
+    this.descriptionOutdated = true;
   }
 
   @Watch("position")
@@ -130,6 +137,16 @@ export class SwirlTooltip {
     this.reposition();
   }
 
+  connectedCallback() {
+    if (Boolean(this.describedEl)) {
+      this.updateDescription();
+    }
+  }
+
+  disconnectedCallback() {
+    this.describedbyObserver?.disconnect();
+  }
+
   componentDidLoad() {
     if (this.positioning !== undefined) {
       console.warn(
@@ -138,6 +155,13 @@ export class SwirlTooltip {
     }
     this.updateOptions();
     this.updateDescription();
+  }
+
+  componentDidRender() {
+    if (this.descriptionOutdated) {
+      this.descriptionOutdated = false;
+      this.updateDescription();
+    }
   }
 
   @Method()
@@ -209,14 +233,24 @@ export class SwirlTooltip {
       return undefined;
     }
 
+    if (!this.allowHtml) {
+      return normalizeWhitespace(this.content);
+    }
+
     // DOMParser documents are inert: scripts and event handlers in the
     // content do not run.
-    const text = this.allowHtml
-      ? new DOMParser().parseFromString(this.content, "text/html").body
-          .textContent
-      : this.content;
+    const body = new DOMParser().parseFromString(
+      this.content,
+      "text/html"
+    ).body;
 
-    return normalizeWhitespace(text);
+    // textContent joins the text of separate lines without a space.
+    body.querySelectorAll(LINE_BREAKING_ELEMENTS).forEach((element) => {
+      element.insertAdjacentText("beforebegin", " ");
+      element.insertAdjacentText("afterend", " ");
+    });
+
+    return normalizeWhitespace(body.textContent);
   }
 
   // Chromium reads a description that repeats the name, e.g. the label of an
@@ -249,6 +283,7 @@ export class SwirlTooltip {
     }
 
     if (!shouldDescribe) {
+      this.describedbyObserver?.disconnect();
       this.descriptionEl?.remove();
       return;
     }
@@ -267,7 +302,27 @@ export class SwirlTooltip {
 
     this.setDescribedby(reference, true);
     this.describedEl = reference;
+    this.observeDescribedby(reference);
   };
+
+  // Frameworks write swirlAriaDescribedby again on later renders, which drops
+  // the description ID. The subtree covers the focusable element a scoped
+  // Swirl component renders from that prop.
+  private observeDescribedby(element: DescribableElement) {
+    if (!Boolean(this.describedbyObserver)) {
+      this.describedbyObserver = new MutationObserver(() => {
+        if (Boolean(this.describedEl)) {
+          this.setDescribedby(this.describedEl, true);
+        }
+      });
+    }
+
+    this.describedbyObserver.disconnect();
+    this.describedbyObserver.observe(element, {
+      attributeFilter: ["aria-describedby", "swirl-aria-describedby"],
+      subtree: true,
+    });
+  }
 
   // Swirl components render their focusable element internally, so they get
   // the ID through their own swirlAriaDescribedby prop.
@@ -286,6 +341,10 @@ export class SwirlTooltip {
     }
 
     const value = ids.length > 0 ? ids.join(" ") : undefined;
+
+    if (value === (current ?? undefined)) {
+      return;
+    }
 
     if (usesSwirlProp) {
       element.swirlAriaDescribedby = value;
