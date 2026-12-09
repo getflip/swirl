@@ -143,6 +143,27 @@ swirl-card swirl-modal {
   pointer-events: auto;
 }
 
+/*
+ * The scoped :host styles of swirl-visually-hidden only apply once Stencil has
+ * rendered the element. Until then it sits in normal flow, and switching it to
+ * position: absolute afterwards makes Chrome drop scroll anchoring for the
+ * surrounding scroll container, so content inserted above makes the view jump.
+ * Applying the same styles by tag name keeps it out of flow from the start.
+*/
+swirl-visually-hidden {
+  position: absolute;
+  display: inline;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  word-wrap: normal;
+  white-space: nowrap;
+  clip: rect(0, 0, 0, 0);
+}
+
 /* Responsive design helper classes to hide elements for specific viewports */
 
 .hide-from-mobile {
