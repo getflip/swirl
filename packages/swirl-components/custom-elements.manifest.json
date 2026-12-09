@@ -66486,10 +66486,6 @@
                     {
                       "name": "Promise",
                       "package": "global:"
-                    },
-                    {
-                      "name": "HTMLElement",
-                      "package": "global:"
                     }
                   ]
                 }

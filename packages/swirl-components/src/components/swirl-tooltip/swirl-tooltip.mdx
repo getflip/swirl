@@ -27,9 +27,8 @@ to an element.
 
 ## HTML content
 
-The `content` prop renders as plain text by default. Markup like
-`<strong>` shows up as literal text. To render HTML, set `allow-html`
-(`allowHtml`).
+The `content` prop renders as plain text by default. Markup like `<strong>`
+shows up as literal text. To render HTML, set `allow-html` (`allowHtml`).
 
 Only pass HTML you control. If HTML content includes user data (names, titles,
 messages), escape or sanitize that data first. Otherwise the tooltip can run
@@ -55,10 +54,10 @@ The component follows the
 [WAI-ARIA Tooltip Widget Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)
 (WIP).
 
-| ARIA               | Usage                                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `role="tooltip"`   | The tooltip container has the `tooltip` role.                                                                |
-| `aria-describedby` | The element that triggers the tooltip gets the `aria-describedby` attribute referencing the tooltip element. |
+| ARIA               | Usage                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `role="tooltip"`   | The tooltip container has the `tooltip` role.                                                                                                                                                                                                                                                                                                                                             |
+| `aria-describedby` | The wrapped element (the first child) is described by a hidden copy of the content as plain text, which the tooltip adds to its light DOM. A Swirl component gets the reference through its `swirlAriaDescribedby` prop, any other element through `aria-describedby`. Existing references are kept. If the content equals the element's label, or `active` is `false`, nothing is added. |
 
 ### Keyboard
 

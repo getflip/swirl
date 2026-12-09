@@ -27,6 +27,15 @@ export type SwirlTooltipPosition = "top" | "right" | "bottom" | "left";
 export type SwirlTooltipIntent = "default" | "info" | "primary";
 export type SwirlTooltipTrigger = "hover" | "focus";
 
+type DescribableElement = HTMLElement & {
+  label?: string;
+  swirlAriaDescribedby?: string;
+  swirlAriaLabel?: string;
+};
+
+const normalizeWhitespace = (text: string | null | undefined) =>
+  text?.replace(/\s+/g, " ").trim();
+
 /**
  * @slot slot - The element that triggers the tooltip (e.g. a button). The tooltip content is taken from the `content` prop.
  */
@@ -59,6 +68,21 @@ export class SwirlTooltip {
   private showTimeout: NodeJS.Timeout;
   private options: Partial<ComputePositionConfig>;
   private popperEl: HTMLSpanElement;
+
+  // The wrapped element can only reference an ID in its own tree, so the
+  // description lives in the light DOM and not next to the shadow DOM bubble.
+  private descriptionEl: HTMLSpanElement;
+  private descriptionId = `swirl-tooltip-description-${Math.random()
+    .toString()
+    .substring(2)}`;
+  private describedEl: DescribableElement;
+
+  @Watch("active")
+  @Watch("allowHtml")
+  @Watch("content")
+  watchDescription() {
+    this.updateDescription();
+  }
 
   @Watch("position")
   watchPosition() {
@@ -113,6 +137,7 @@ export class SwirlTooltip {
       );
     }
     this.updateOptions();
+    this.updateDescription();
   }
 
   @Method()
@@ -125,7 +150,7 @@ export class SwirlTooltip {
     this.visible = true;
 
     requestAnimationFrame(() => {
-      const referenceElement = this.el.children[0] as HTMLElement;
+      const referenceElement = this.getReferenceElement();
 
       if (!Boolean(referenceElement)) {
         return;
@@ -173,8 +198,106 @@ export class SwirlTooltip {
     }
   };
 
+  private getReferenceElement(): DescribableElement | undefined {
+    return Array.from(this.el.children).find(
+      (child) => child !== this.descriptionEl
+    ) as DescribableElement | undefined;
+  }
+
+  private getDescriptionText(): string | undefined {
+    if (!this.content) {
+      return undefined;
+    }
+
+    // DOMParser documents are inert: scripts and event handlers in the
+    // content do not run.
+    const text = this.allowHtml
+      ? new DOMParser().parseFromString(this.content, "text/html").body
+          .textContent
+      : this.content;
+
+    return normalizeWhitespace(text);
+  }
+
+  // Chromium reads a description that repeats the name, e.g. the label of an
+  // icon-only button, a second time.
+  private repeatsName(element: DescribableElement, description: string) {
+    const name =
+      element.getAttribute("aria-label") ||
+      element.swirlAriaLabel ||
+      element.label ||
+      element.textContent;
+
+    return normalizeWhitespace(name) === description;
+  }
+
+  private updateDescription = () => {
+    const description = this.getDescriptionText();
+    const reference = this.getReferenceElement();
+    const shouldDescribe =
+      this.active &&
+      Boolean(description) &&
+      Boolean(reference) &&
+      !this.repeatsName(reference, description);
+
+    if (
+      Boolean(this.describedEl) &&
+      (!shouldDescribe || this.describedEl !== reference)
+    ) {
+      this.setDescribedby(this.describedEl, false);
+      this.describedEl = undefined;
+    }
+
+    if (!shouldDescribe) {
+      this.descriptionEl?.remove();
+      return;
+    }
+
+    if (!Boolean(this.descriptionEl)) {
+      this.descriptionEl = document.createElement("span");
+      this.descriptionEl.hidden = true;
+      this.descriptionEl.id = this.descriptionId;
+    }
+
+    this.descriptionEl.textContent = description;
+
+    if (this.descriptionEl.parentElement !== this.el) {
+      this.el.append(this.descriptionEl);
+    }
+
+    this.setDescribedby(reference, true);
+    this.describedEl = reference;
+  };
+
+  // Swirl components render their focusable element internally, so they get
+  // the ID through their own swirlAriaDescribedby prop.
+  private setDescribedby(element: DescribableElement, describe: boolean) {
+    const usesSwirlProp = "swirlAriaDescribedby" in element;
+    const current = usesSwirlProp
+      ? element.swirlAriaDescribedby
+      : element.getAttribute("aria-describedby");
+
+    const ids = (current ?? "")
+      .split(/\s+/)
+      .filter((id) => Boolean(id) && id !== this.descriptionId);
+
+    if (describe) {
+      ids.push(this.descriptionId);
+    }
+
+    const value = ids.length > 0 ? ids.join(" ") : undefined;
+
+    if (usesSwirlProp) {
+      element.swirlAriaDescribedby = value;
+    } else if (Boolean(value)) {
+      element.setAttribute("aria-describedby", value);
+    } else {
+      element.removeAttribute("aria-describedby");
+    }
+  }
+
   private reposition = async () => {
-    const referenceElement = this.el.children[0] as HTMLElement;
+    const referenceElement = this.getReferenceElement();
 
     if (!Boolean(referenceElement) || !Boolean(this.popperEl)) {
       return;
@@ -263,12 +386,11 @@ export class SwirlTooltip {
         <span class={className}>
           <span
             class="tooltip__reference"
-            aria-describedby="tooltip"
             onFocusout={this.onFocusOut}
             onClick={this.hide}
             onFocusin={this.onFocusIn}
           >
-            <slot></slot>
+            <slot onSlotchange={this.updateDescription}></slot>
           </span>
           <span
             class="tooltip__popper"
