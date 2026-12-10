@@ -601,7 +601,8 @@
                 "text": "string"
               },
               "readonly": true,
-              "attribute": "swirl-aria-describedby"
+              "attribute": "swirl-aria-describedby",
+              "reflects": true
             },
             {
               "kind": "field",

@@ -36,7 +36,7 @@ export class SwirlActionListItem {
   @Prop() intent?: SwirlActionListItemIntent = "default";
   @Prop() label!: string;
   @Prop() size?: SwirlActionListItemSize = "m";
-  @Prop() swirlAriaDescribedby?: string;
+  @Prop({ reflect: true }) swirlAriaDescribedby?: string;
   @Prop() swirlAriaDisabled?: boolean;
   @Prop() swirlAriaExpanded?: string;
   @Prop() swirlAriaHaspopup?: string;

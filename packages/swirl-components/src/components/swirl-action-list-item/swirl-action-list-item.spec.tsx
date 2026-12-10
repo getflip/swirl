@@ -132,6 +132,18 @@ describe("swirl-action-list-item", () => {
     expect(button.ariaDescribedByElements).toEqual([tooltip1, tooltip2]);
   });
 
+  it("reflects swirlAriaDescribedby to the host", async () => {
+    const page = await newSpecPage({
+      components: [SwirlActionListItem],
+      html: `<swirl-action-list-item label="Label"></swirl-action-list-item>`,
+    });
+
+    page.root.swirlAriaDescribedby = "tooltip-1";
+    await page.waitForChanges();
+
+    expect(page.root.getAttribute("swirl-aria-describedby")).toBe("tooltip-1");
+  });
+
   it("keeps ariaDescribedByElements when swirlAriaDescribedby changes after load", async () => {
     const page = await newSpecPage({
       components: [SwirlActionListItem],
