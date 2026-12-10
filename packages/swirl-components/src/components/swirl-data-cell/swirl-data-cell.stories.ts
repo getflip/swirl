@@ -100,6 +100,22 @@ export const MultipleCells = () => {
   return stack;
 };
 
+export const LabelEmphasis = () => {
+  const stack = generateStoryElement("swirl-data-cell-stack", {});
+
+  stack.innerHTML = `
+    <!-- Title with a supporting description -->
+    <swirl-data-cell emphasis="label" label="Preview" value="Try out the assistant before you publish it. Answers are generated from the sources you selected." vertical>
+      <swirl-button slot="suffix" label="Open preview" variant="plain" icon="<swirl-icon-expand-more></swirl-icon-expand-more>" hide-label></swirl-button>
+    </swirl-data-cell>
+
+    <!-- Horizontal layout -->
+    <swirl-data-cell emphasis="label" label="Preview" value="Try out the assistant"></swirl-data-cell>
+  `;
+
+  return stack;
+};
+
 export const WithInput = () => {
   const stack = generateStoryElement("swirl-data-cell-stack", {});
 

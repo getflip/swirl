@@ -406,9 +406,7 @@ describe("swirl-data-cell", () => {
     });
 
     const dataCell = page.root.shadowRoot.querySelector(".data-cell");
-    expect(
-      dataCell?.classList.contains("data-cell--interactive")
-    ).toBeTruthy();
+    expect(dataCell?.classList.contains("data-cell--interactive")).toBeTruthy();
   });
 
   it("forwards clicks on the cell itself to a slotted switch", async () => {
@@ -475,9 +473,7 @@ describe("swirl-data-cell", () => {
 
     const dataCell = page.root.shadowRoot.querySelector(".data-cell");
     expect(dataCell?.tagName).toBe("DIV");
-    expect(
-      dataCell?.classList.contains("data-cell--interactive")
-    ).toBeFalsy();
+    expect(dataCell?.classList.contains("data-cell--interactive")).toBeFalsy();
   });
 
   it("renders as a button when interactive", async () => {
@@ -489,9 +485,7 @@ describe("swirl-data-cell", () => {
     const dataCell = page.root.shadowRoot.querySelector(".data-cell");
     expect(dataCell?.tagName).toBe("BUTTON");
     expect(dataCell?.getAttribute("type")).toBe("button");
-    expect(
-      dataCell?.classList.contains("data-cell--interactive")
-    ).toBeTruthy();
+    expect(dataCell?.classList.contains("data-cell--interactive")).toBeTruthy();
     expect(dataCell?.getAttribute("role")).toBeNull();
     expect(dataCell?.getAttribute("tabindex")).toBeNull();
   });
@@ -505,9 +499,7 @@ describe("swirl-data-cell", () => {
     const dataCell = page.root.shadowRoot.querySelector(".data-cell");
     expect(dataCell?.tagName).toBe("A");
     expect(dataCell?.getAttribute("href")).toBe("/channels/feedback");
-    expect(
-      dataCell?.classList.contains("data-cell--interactive")
-    ).toBeTruthy();
+    expect(dataCell?.classList.contains("data-cell--interactive")).toBeTruthy();
     expect(dataCell?.getAttribute("rel")).toBeNull();
   });
 
@@ -571,5 +563,30 @@ describe("swirl-data-cell", () => {
 
     const dataCell = page.root.shadowRoot.querySelector(".data-cell");
     expect(dataCell?.classList.contains("data-cell--size-s")).toBeTruthy();
+  });
+
+  it("emphasizes the value by default", async () => {
+    const page = await newSpecPage({
+      components: [SwirlDataCell],
+      html: `<swirl-data-cell label="Name" value="John Doe"></swirl-data-cell>`,
+    });
+
+    const dataCell = page.root.shadowRoot.querySelector(".data-cell");
+    expect(
+      dataCell?.classList.contains("data-cell--emphasis-value")
+    ).toBeTruthy();
+  });
+
+  it("emphasizes the label", async () => {
+    const page = await newSpecPage({
+      components: [SwirlDataCell],
+      html: `<swirl-data-cell emphasis="label" label="Preview" value="See how the assistant answers" vertical></swirl-data-cell>`,
+    });
+
+    const dataCell = page.root.shadowRoot.querySelector(".data-cell");
+    expect(
+      dataCell?.classList.contains("data-cell--emphasis-label")
+    ).toBeTruthy();
+    expect(dataCell?.classList.contains("data-cell--vertical")).toBeTruthy();
   });
 });

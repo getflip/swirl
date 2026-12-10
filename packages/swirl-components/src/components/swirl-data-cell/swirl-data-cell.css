@@ -212,6 +212,22 @@
   text-overflow: clip;
 }
 
+.data-cell.data-cell--emphasis-label {
+  & .data-cell__label {
+    color: var(--s-text-default);
+    font-weight: var(--s-font-weight-medium);
+  }
+
+  & .data-cell__value {
+    color: var(--s-text-subdued);
+    font-weight: var(--s-font-weight-normal);
+  }
+}
+
+.data-cell--vertical.data-cell--emphasis-label .data-cell__value-wrapper {
+  align-self: stretch;
+}
+
 .data-cell__suffix {
   flex-shrink: 0;
 }
