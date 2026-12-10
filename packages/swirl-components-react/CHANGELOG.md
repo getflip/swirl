@@ -1,5 +1,26 @@
 # @getflip/swirl-components-react
 
+## 0.548.0
+
+### Minor Changes
+
+- [#1877](https://github.com/getflip/swirl/pull/1877)
+  [`462c89865`](https://github.com/getflip/swirl/commit/462c89865b81f82832a9bfc9760dae61843987dc)
+  Thanks [@AshleyBekemeier](https://github.com/AshleyBekemeier)! - Add emphasis
+  prop to swirl-data-cell to emphasize the label instead of the value
+
+* [#1879](https://github.com/getflip/swirl/pull/1879)
+  [`606f6411c`](https://github.com/getflip/swirl/commit/606f6411c924246b1abcee4d5d8c96dad8a2f50c)
+  Thanks [@joseabernardes](https://github.com/joseabernardes)! - Add setFocus
+  method to swirl-button
+
+### Patch Changes
+
+- Updated dependencies
+  [[`462c89865`](https://github.com/getflip/swirl/commit/462c89865b81f82832a9bfc9760dae61843987dc),
+  [`606f6411c`](https://github.com/getflip/swirl/commit/606f6411c924246b1abcee4d5d8c96dad8a2f50c)]:
+  - @getflip/swirl-components@0.548.0
+
 ## 0.547.1
 
 ### Patch Changes
