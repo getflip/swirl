@@ -6985,6 +6985,19 @@
           "name": "SwirlDataCell",
           "attributes": [
             {
+              "name": "emphasis",
+              "type": {
+                "text": "\"label\" | \"value\"",
+                "references": [
+                  {
+                    "name": "SwirlDataCellEmphasis"
+                  }
+                ]
+              },
+              "default": "\"value\"",
+              "fieldName": "emphasis"
+            },
+            {
               "name": "href",
               "type": {
                 "text": "string"
@@ -7063,6 +7076,21 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "emphasis",
+              "type": {
+                "text": "\"label\" | \"value\"",
+                "references": [
+                  {
+                    "name": "SwirlDataCellEmphasis"
+                  }
+                ]
+              },
+              "default": "\"value\"",
+              "readonly": true,
+              "attribute": "emphasis"
+            },
             {
               "kind": "field",
               "name": "href",

@@ -2739,6 +2739,18 @@
       },
       "attributes": [
         {
+          "name": "emphasis",
+          "description": "",
+          "values": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "value"
+            }
+          ]
+        },
+        {
           "name": "href",
           "description": ""
         },

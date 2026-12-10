@@ -21,6 +21,8 @@ export type SwirlDataCellIntent =
 
 export type SwirlDataCellSize = "s" | "m";
 
+export type SwirlDataCellEmphasis = "value" | "label";
+
 /**
  * @slot media - Optional media content (e.g., swirl-avatar, icons). Only swirl-avatar and icon elements are styled.
  * @slot content - Optional content element (e.g., swirl-text-input, swirl-select). When provided, the value prop is ignored. Content automatically takes 100% width when no label is present.
@@ -34,6 +36,7 @@ export type SwirlDataCellSize = "s" | "m";
 export class SwirlDataCell {
   @Element() el: HTMLElement;
 
+  @Prop() emphasis?: SwirlDataCellEmphasis = "value";
   @Prop() href?: string;
   @Prop() intent?: SwirlDataCellIntent = "default";
   @Prop() interactive?: boolean = false;
@@ -105,16 +108,21 @@ export class SwirlDataCell {
     );
     const isInteractive = this.interactive || Boolean(this.href);
 
-    const className = classnames("data-cell", `data-cell--size-${this.size}`, {
-      "data-cell--vertical": this.vertical,
-      "data-cell--has-media": hasMedia,
-      "data-cell--has-suffix": hasSuffix,
-      "data-cell--has-content": hasContent,
-      "data-cell--no-label": !hasLabel,
-      "data-cell--interactive":
-        isInteractive || hasCheckbox || hasRadio || hasSwitch,
-      [`data-cell--intent-${this.intent}`]: this.intent,
-    });
+    const className = classnames(
+      "data-cell",
+      `data-cell--size-${this.size}`,
+      `data-cell--emphasis-${this.emphasis}`,
+      {
+        "data-cell--vertical": this.vertical,
+        "data-cell--has-media": hasMedia,
+        "data-cell--has-suffix": hasSuffix,
+        "data-cell--has-content": hasContent,
+        "data-cell--no-label": !hasLabel,
+        "data-cell--interactive":
+          isInteractive || hasCheckbox || hasRadio || hasSwitch,
+        [`data-cell--intent-${this.intent}`]: this.intent,
+      }
+    );
 
     const labelId = `${this.elementId}-label`;
     const valueId = `${this.elementId}-value`;
