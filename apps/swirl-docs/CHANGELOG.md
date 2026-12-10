@@ -1,5 +1,14 @@
 # swirl-docs
 
+## 0.3.376
+
+### Patch Changes
+
+- Updated dependencies
+  [[`f1161c2c5`](https://github.com/getflip/swirl/commit/f1161c2c5228363bd436444a9ffb50aeaf6110c3)]:
+  - @getflip/swirl-components@0.547.1
+  - @getflip/swirl-components-react@0.547.1
+
 ## 0.3.375
 
 ### Patch Changes

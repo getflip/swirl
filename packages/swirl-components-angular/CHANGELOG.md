@@ -1,5 +1,20 @@
 # @getflip/swirl-components-angular
 
+## 0.547.1
+
+### Patch Changes
+
+- [#1875](https://github.com/getflip/swirl/pull/1875)
+  [`f1161c2c5`](https://github.com/getflip/swirl/commit/f1161c2c5228363bd436444a9ffb50aeaf6110c3)
+  Thanks [@nunofaria11](https://github.com/nunofaria11)! - Fix swirl-tooltip
+  content not being read out by screen readers for the element it wraps. Remove
+  workarounds that point `swirlAriaDescribedby` at a copy of the tooltip text,
+  or screen readers read it twice. Fix swirl-action-list-item losing its
+  description when `swirlAriaDescribedby` changes after it loaded.
+- Updated dependencies
+  [[`f1161c2c5`](https://github.com/getflip/swirl/commit/f1161c2c5228363bd436444a9ffb50aeaf6110c3)]:
+  - @getflip/swirl-components@0.547.1
+
 ## 0.547.0
 
 ### Minor Changes
