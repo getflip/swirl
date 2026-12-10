@@ -58,15 +58,8 @@ const AriaDisabledTemplate = () => {
 
   element.innerHTML = `
     <swirl-tooltip content="You can't delete the main language.">
-      <swirl-button
-        label="Delete"
-        swirl-aria-describedby="delete-reason"
-        swirl-aria-disabled="true"
-      ></swirl-button>
+      <swirl-button label="Delete" swirl-aria-disabled="true"></swirl-button>
     </swirl-tooltip>
-    <swirl-visually-hidden id="delete-reason">
-      You can't delete the main language.
-    </swirl-visually-hidden>
   `;
 
   return element;

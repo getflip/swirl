@@ -3,6 +3,12 @@ import { newSpecPage } from "@stencil/core/testing";
 import { SwirlTooltip } from "../swirl-tooltip/swirl-tooltip";
 import { SwirlTabBar } from "./swirl-tab-bar";
 
+(global as any).MutationObserver = class {
+  constructor() {}
+  disconnect() {}
+  observe() {}
+};
+
 describe("swirl-tab-bar", () => {
   it("renders its tabs", async () => {
     const page = await newSpecPage({

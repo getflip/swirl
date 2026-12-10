@@ -132,6 +132,47 @@ describe("swirl-action-list-item", () => {
     expect(button.ariaDescribedByElements).toEqual([tooltip1, tooltip2]);
   });
 
+  it("reflects swirlAriaDescribedby to the host", async () => {
+    const page = await newSpecPage({
+      components: [SwirlActionListItem],
+      html: `<swirl-action-list-item label="Label"></swirl-action-list-item>`,
+    });
+
+    page.root.swirlAriaDescribedby = "tooltip-1";
+    await page.waitForChanges();
+
+    expect(page.root.getAttribute("swirl-aria-describedby")).toBe("tooltip-1");
+  });
+
+  it("keeps ariaDescribedByElements when swirlAriaDescribedby changes after load", async () => {
+    const page = await newSpecPage({
+      components: [SwirlActionListItem],
+      html: `
+        <swirl-action-list-item label="Label"></swirl-action-list-item>
+        <div id="tooltip-1">Reason</div>
+      `,
+    });
+
+    const button = page.root.shadowRoot.querySelector("button");
+    const setAttribute = button.setAttribute.bind(button);
+
+    // Browsers reset ariaDescribedByElements when the attribute is set.
+    button.setAttribute = (name: string, value: string) => {
+      setAttribute(name, value);
+
+      if (name === "aria-describedby") {
+        button.ariaDescribedByElements = null;
+      }
+    };
+
+    page.root.swirlAriaDescribedby = "tooltip-1";
+    await page.waitForChanges();
+
+    expect(button.ariaDescribedByElements).toEqual([
+      page.body.querySelector("#tooltip-1"),
+    ]);
+  });
+
   it("clears ariaDescribedByElements when swirlAriaDescribedby has no matching elements", async () => {
     const page = await newSpecPage({
       components: [SwirlActionListItem],

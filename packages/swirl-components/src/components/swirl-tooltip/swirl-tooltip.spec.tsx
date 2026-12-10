@@ -1,10 +1,11 @@
 import { newSpecPage } from "@stencil/core/testing";
 
+import { SwirlButton } from "../swirl-button/swirl-button";
 import { SwirlTooltip } from "./swirl-tooltip";
 
 const expectedVisible = `
 <span class="tooltip tooltip--actual-placement-undefined tooltip--intent-default tooltip--visible">
-  <span aria-describedby="tooltip" class="tooltip__reference">
+  <span class="tooltip__reference">
     <slot></slot>
   </span>
   <span class="tooltip__popper" popover="manual" style="max-width: 17.5rem;">
@@ -19,13 +20,26 @@ const expectedVisible = `
 
 const expectedHidden = `
 <span class="tooltip tooltip--actual-placement-bottom tooltip--intent-default">
-  <span aria-describedby="tooltip" class="tooltip__reference">
+  <span class="tooltip__reference">
     <slot></slot>
   </span>
   <span class="tooltip__popper" popover="manual" style="max-width: 17.5rem; top: 0px; left: NaNpx;">
     <span class="tooltip__arrow" style="visibility: hidden;"></span>
   </span>
 </span>`;
+
+const mutationCallbacks: MutationCallback[] = [];
+
+(global as any).MutationObserver = class {
+  constructor(callback: MutationCallback) {
+    mutationCallbacks.push(callback);
+  }
+  disconnect() {}
+  observe() {}
+};
+
+const notifyMutationObservers = () =>
+  mutationCallbacks.forEach((callback) => callback([], undefined));
 
 describe("swirl-tooltip", () => {
   beforeAll(() => {
@@ -44,8 +58,10 @@ describe("swirl-tooltip", () => {
       html: `<swirl-tooltip content="Tooltip" position="top"><swirl-button label="Trigger"></swirl-button></swirl-tooltip>`,
     });
 
+    const descriptionId = page.root.lastElementChild.id;
+
     expect(page.root.children[0]).toEqualHtml(
-      '<swirl-button label="Trigger"></swirl-button>'
+      `<swirl-button aria-describedby="${descriptionId}" label="Trigger"></swirl-button>`
     );
   });
 
@@ -192,6 +208,127 @@ describe("swirl-tooltip", () => {
     expect(
       page.root.shadowRoot.querySelector("tooltip--intent-primary")
     ).toBeDefined();
+  });
+
+  describe("description", () => {
+    it("describes a wrapped swirl-button with the content", async () => {
+      const page = await newSpecPage({
+        components: [SwirlTooltip, SwirlButton],
+        html: `<swirl-tooltip content="You don't have permission"><swirl-button label="Edit" swirl-aria-disabled="true"></swirl-button></swirl-tooltip>`,
+      });
+
+      await page.waitForChanges();
+
+      const descriptionEl = page.root.lastElementChild as HTMLElement;
+
+      expect(descriptionEl.hidden).toBe(true);
+      expect(descriptionEl.textContent).toBe("You don't have permission");
+      expect(
+        page.root.querySelector("button").getAttribute("aria-describedby")
+      ).toBe(descriptionEl.id);
+    });
+
+    it("keeps own descriptions and follows content and active", async () => {
+      const page = await newSpecPage({
+        components: [SwirlTooltip],
+        html: `<swirl-tooltip content="Reason"><button aria-describedby="hint">Edit</button></swirl-tooltip>`,
+      });
+
+      const buttonEl = page.root.querySelector("button");
+      const descriptionEl = page.root.lastElementChild as HTMLElement;
+
+      expect(buttonEl.getAttribute("aria-describedby")).toBe(
+        `hint ${descriptionEl.id}`
+      );
+
+      page.root.content = "New reason";
+      await page.waitForChanges();
+
+      expect(descriptionEl.textContent).toBe("New reason");
+
+      page.root.active = false;
+      await page.waitForChanges();
+
+      expect(buttonEl.getAttribute("aria-describedby")).toBe("hint");
+      expect(descriptionEl.isConnected).toBe(false);
+    });
+
+    it("uses the text of HTML content", async () => {
+      const page = await newSpecPage({
+        components: [SwirlTooltip],
+        html: `<swirl-tooltip allow-html="true"><button>Edit</button></swirl-tooltip>`,
+      });
+
+      page.root.content = "<b>NEW:</b> Reason";
+      await page.waitForChanges();
+
+      expect(page.root.lastElementChild.textContent).toBe("NEW: Reason");
+    });
+
+    it("separates lines of HTML content", async () => {
+      const page = await newSpecPage({
+        components: [SwirlTooltip],
+        html: `<swirl-tooltip allow-html="true"><button>Edit</button></swirl-tooltip>`,
+      });
+
+      page.root.content = "Line one<br>Line two<p>Line three</p>";
+      await page.waitForChanges();
+
+      expect(page.root.lastElementChild.textContent).toBe(
+        "Line one Line two Line three"
+      );
+    });
+
+    it("compares the content with the name after both changed", async () => {
+      const page = await newSpecPage({
+        components: [SwirlTooltip],
+        html: `<swirl-tooltip content="Collapse"><button>Collapse</button></swirl-tooltip>`,
+      });
+
+      const buttonEl = page.root.querySelector("button");
+
+      page.root.content = "Expand";
+      buttonEl.textContent = "Expand";
+      await page.waitForChanges();
+
+      expect(page.root.children.length).toBe(1);
+      expect(buttonEl.hasAttribute("aria-describedby")).toBe(false);
+    });
+
+    it("restores the description after swirlAriaDescribedby is overwritten", async () => {
+      const page = await newSpecPage({
+        components: [SwirlTooltip, SwirlButton],
+        html: `<swirl-tooltip content="Reason"><swirl-button label="Edit"></swirl-button></swirl-tooltip>`,
+      });
+
+      await page.waitForChanges();
+
+      const swirlButtonEl = page.root.querySelector("swirl-button");
+      const descriptionId = page.root.lastElementChild.id;
+
+      swirlButtonEl.swirlAriaDescribedby = "hint";
+      await page.waitForChanges();
+      notifyMutationObservers();
+      await page.waitForChanges();
+
+      expect(
+        page.root.querySelector("button").getAttribute("aria-describedby")
+      ).toBe(`hint ${descriptionId}`);
+    });
+
+    it("does not repeat the name of the wrapped element", async () => {
+      const page = await newSpecPage({
+        components: [SwirlTooltip, SwirlButton],
+        html: `<swirl-tooltip content="Edit"><swirl-button hide-label="true" icon="<swirl-icon-edit></swirl-icon-edit>" label="Edit"></swirl-button></swirl-tooltip>`,
+      });
+
+      await page.waitForChanges();
+
+      expect(page.root.children.length).toBe(1);
+      expect(
+        page.root.querySelector("button").hasAttribute("aria-describedby")
+      ).toBe(false);
+    });
   });
 
   describe("content rendering", () => {

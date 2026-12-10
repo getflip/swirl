@@ -41,6 +41,21 @@ SwirlTooltip.args = {
   position: "top",
 };
 
+const AriaDisabledButtonTemplate = (args) => {
+  const element = generateStoryElement("swirl-tooltip", args);
+
+  element.innerHTML = `<swirl-button label="Edit details" swirl-aria-disabled="true"></swirl-button>`;
+
+  return element;
+};
+
+export const WithAriaDisabledButton = AriaDisabledButtonTemplate.bind({});
+
+WithAriaDisabledButton.args = {
+  content: "You don't have permission to edit this role.",
+  position: "top",
+};
+
 export const WithHtml = Template.bind({});
 
 WithHtml.args = {
