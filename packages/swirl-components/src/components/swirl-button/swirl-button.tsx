@@ -1,4 +1,4 @@
-import { Component, Element, h, Host, Prop } from "@stencil/core";
+import { Component, Element, h, Host, Method, Prop } from "@stencil/core";
 import classnames from "classnames";
 import { DesktopMediaQuery } from "../../services/media-query.service";
 import { SwirlCursor } from "../../utils";
@@ -99,6 +99,14 @@ export class SwirlButton {
 
   disconnectedCallback() {
     this.mediaQueryUnsubscribe();
+  }
+
+  /**
+   * Moves focus to the inner button, or link if `href` is set.
+   */
+  @Method()
+  async setFocus(options?: FocusOptions) {
+    this.buttonEl?.focus(options);
   }
 
   private forceIconProps() {

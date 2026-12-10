@@ -196,4 +196,67 @@ describe("swirl-button", () => {
     expect(click.defaultPrevented).toBe(true);
     expect(middleClick.defaultPrevented).toBe(true);
   });
+
+  describe("setFocus", () => {
+    it("focuses the inner button", async () => {
+      const page = await newSpecPage({
+        components: [SwirlButton],
+        html: `<swirl-button label="Label"></swirl-button>`,
+      });
+
+      const spy = jest.spyOn(page.root.querySelector("button"), "focus");
+
+      await page.root.setFocus();
+
+      expect(spy).toHaveBeenCalledTimes(1);
+    });
+
+    it("focuses the inner link if href is set", async () => {
+      const page = await newSpecPage({
+        components: [SwirlButton],
+        html: `<swirl-button href="#" label="Label"></swirl-button>`,
+      });
+
+      const spy = jest.spyOn(page.root.querySelector("a"), "focus");
+
+      await page.root.setFocus();
+
+      expect(spy).toHaveBeenCalledTimes(1);
+    });
+
+    it("passes focus options to the inner button", async () => {
+      const page = await newSpecPage({
+        components: [SwirlButton],
+        html: `<swirl-button label="Label"></swirl-button>`,
+      });
+
+      const spy = jest.spyOn(page.root.querySelector("button"), "focus");
+
+      await page.root.setFocus({ preventScroll: true });
+
+      expect(spy).toHaveBeenCalledWith({ preventScroll: true });
+    });
+
+    it("focuses the inner button when called right after the element is created", async () => {
+      const page = await newSpecPage({
+        components: [SwirlButton],
+        html: `<div></div>`,
+      });
+
+      const spy = jest.spyOn(HTMLElement.prototype, "focus");
+
+      const button = page.doc.createElement("swirl-button");
+      button.label = "Label";
+      page.body.appendChild(button);
+      const focused = button.setFocus();
+
+      await page.waitForChanges();
+      await focused;
+
+      expect(spy).toHaveBeenCalledTimes(1);
+      expect(spy.mock.instances[0]).toBe(button.querySelector("button"));
+
+      spy.mockRestore();
+    });
+  });
 });

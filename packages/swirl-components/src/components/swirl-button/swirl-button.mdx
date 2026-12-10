@@ -54,6 +54,15 @@ the button's description.
 </swirl-tooltip>`}
 />
 
+## Moving focus
+
+`element.focus()` does nothing on a `swirl-button`. Use `setFocus()` instead.
+
+<Source
+  code={`const button = document.querySelector("swirl-button");
+
+await button.setFocus();`} />
+
 ## Related components
 
 No related components.
