@@ -4489,6 +4489,44 @@
               "default": "\"ghost\"",
               "readonly": true,
               "attribute": "variant"
+            },
+            {
+              "kind": "method",
+              "name": "setFocus",
+              "description": "Moves focus to the inner button, or link if `href` is set.",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions",
+                    "references": [
+                      {
+                        "name": "Promise",
+                        "package": "global:"
+                      },
+                      {
+                        "name": "FocusOptions",
+                        "package": "global:"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "Promise<void>",
+                  "references": [
+                    {
+                      "name": "Promise",
+                      "package": "global:"
+                    },
+                    {
+                      "name": "FocusOptions",
+                      "package": "global:"
+                    }
+                  ]
+                }
+              }
             }
           ],
           "slots": [

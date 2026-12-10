@@ -582,6 +582,10 @@ export namespace Components {
         "pill"?: boolean;
         "pressed"?: boolean;
         /**
+          * Moves focus to the inner button, or link if `href` is set.
+         */
+        "setFocus": (options?: FocusOptions) => Promise<void>;
+        /**
           * @default "m"
          */
         "size"?: SwirlButtonSize;
