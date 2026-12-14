@@ -21,8 +21,6 @@ parentheses.
 - `packages/bridge` (`README.md`): Messaging between embedded apps and the Flip
   App or Admin Console
 - `packages/error-code-generator` (`README.md`): Error codes from OpenAPI specs
-- `apps/swirl-docs` (`README.md`): Developer docs site (Next.js). Its tests need
-  secrets that only CI has.
 
 Bugs handed over from a Flip app are fixed here. Reproduce the consuming call
 site in a spec before changing the component.
@@ -75,7 +73,7 @@ Add optional heading prop to swirl-banner
 - Component changes list these three packages; they are released together.
 - `minor` for new optional props, events, values or icons, `patch` for fixes.
 - Other packages use their own name, e.g. `"@getflip/swirl-icons"`,
-  `"@getflip/swirl-mcp"`, `"swirl-docs"`.
+  `"@getflip/swirl-mcp"`.
 
 Avoid breaking changes. What counts as breaking is defined in
 [Update a Component](packages/swirl-components/src/docs/02-contributions/03-update-a-component.stories.mdx).
