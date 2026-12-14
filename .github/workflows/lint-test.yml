@@ -5,7 +5,6 @@ on:
     branches:
       - main
     paths-ignore:
-      - apps/swirl-docs/**/*
       - packages/swirl-icons/dart/lib/fonts/flip-legacy-icons.ttf
       - packages/swirl-icons/dart/lib/fonts/swirl-icons.ttf
       - packages/swirl-tokens/dart/lib/styles.dark.dart
@@ -13,7 +12,6 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, closed]
     paths-ignore:
-      - apps/swirl-docs/**/*
       - packages/swirl-icons/dart/lib/fonts/flip-legacy-icons.ttf
       - packages/swirl-icons/dart/lib/fonts/swirl-icons.ttf
       - packages/swirl-tokens/dart/lib/styles.dark.dart
@@ -22,17 +20,6 @@ on:
 jobs:
   lint_and_test_job:
     runs-on: ubuntu-latest
-    env:
-      TESTVARIABLE_ADAM: "adam"
-      ALGOLIA_SEARCH_ADMIN_KEY: ${{ secrets.ALGOLIA_SEARCH_ADMIN_KEY }}
-      SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
-      GITLAB_FLIP_REPO_ID: ${{ secrets.GITLAB_FLIP_REPO_ID }}
-      GITLAB_ACCESS_TOKEN: ${{ secrets.GITLAB_ACCESS_TOKEN }}
-      REFERENCE_BRANCH: ${{ secrets.REFERENCE_BRANCH }}
-      NEXT_PUBLIC_ALGOLIA_APP_ID: ${{ secrets.NEXT_PUBLIC_ALGOLIA_APP_ID }}
-      NEXT_PUBLIC_ALGOLIA_SEARCH_API_KEY:
-        ${{ secrets.NEXT_PUBLIC_ALGOLIA_SEARCH_API_KEY }}
-      NEXT_PUBLIC_DEPLOYMENT_STAGE: ${{ secrets.NEXT_PUBLIC_DEPLOYMENT_STAGE }}
     name: Lint and Test Job
     strategy:
       matrix:
@@ -48,6 +35,5 @@ jobs:
       - run: corepack enable
       - run: yarn install --mode=skip-build
       - run: yarn build --filter=@getflip/swirl-tokens
-      - run: yarn turbo run prebuild # needed for swirl-docs tests
       - run: yarn lint
       - run: yarn test
