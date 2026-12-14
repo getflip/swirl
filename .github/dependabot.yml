@@ -4,7 +4,6 @@ updates:
     directories:
       - "/"
       - "/packages/*"
-      - "/apps/*"
     schedule:
       interval: "weekly"
     # 0 disables version-update PRs; security updates are unaffected
