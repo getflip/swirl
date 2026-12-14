@@ -1,7 +1,7 @@
 # @getflip/swirl-mcp
 
 MCP server that lets AI agents discover and use
-[Swirl Design System](https://getflip.dev) components.
+[Swirl Design System](https://developers.getflip.com/docs/swirl) components.
 
 ## Setup
 
