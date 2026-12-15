@@ -1,4 +1,4 @@
-import { Component, h, Prop } from "@stencil/core";
+import { Component, Element, h, Prop } from "@stencil/core";
 import classnames from "classnames";
 
 @Component({
@@ -7,18 +7,34 @@ import classnames from "classnames";
   tag: "swirl-toggle-button",
 })
 export class SwirlToggleButton {
+  @Element() el: HTMLElement;
+
+  @Prop() disabled?: boolean;
   @Prop() identifier!: string;
   @Prop() label!: string;
   @Prop() icon?: string;
   @Prop({ mutable: true }) isPressed = false;
   @Prop() hideLabel?: boolean = false;
 
+  private isDisabled(): boolean {
+    return (
+      this.disabled || Boolean(this.el.closest("swirl-toggle-group")?.disabled)
+    );
+  }
+
   private onClick = (): void => {
+    if (this.isDisabled()) {
+      return;
+    }
+
     this.isPressed = true;
   };
 
   render() {
+    const disabled = this.isDisabled();
+
     const classNames = classnames("button", {
+      "button--disabled": disabled,
       "button--pressed": this.isPressed,
     });
 
@@ -30,6 +46,7 @@ export class SwirlToggleButton {
         type="button"
         aria-pressed={this.isPressed ? "true" : "false"}
         aria-label={ariaLabel}
+        disabled={disabled}
         onClick={this.onClick}
       >
         {this.icon && (

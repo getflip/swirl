@@ -5877,6 +5877,7 @@ export namespace Components {
         "toast": (newToast: SwirlToastConfig) => Promise<SwirlToastMessage>;
     }
     interface SwirlToggleButton {
+        "disabled"?: boolean;
         /**
           * @default false
          */
@@ -5890,6 +5891,7 @@ export namespace Components {
         "label": string;
     }
     interface SwirlToggleGroup {
+        "disabled"?: boolean;
         "elevated"?: boolean;
         "selectedToggleId": string;
         "swirlAriaLabel"?: string;
@@ -16462,6 +16464,7 @@ declare namespace LocalJSX {
         "globalDuration"?: number;
     }
     interface SwirlToggleButton {
+        "disabled"?: boolean;
         /**
           * @default false
          */
@@ -16475,6 +16478,7 @@ declare namespace LocalJSX {
         "label": string;
     }
     interface SwirlToggleGroup {
+        "disabled"?: boolean;
         "elevated"?: boolean;
         "onSelectedToggleChange"?: (event: SwirlToggleGroupCustomEvent<string>) => void;
         "selectedToggleId": string;
@@ -19533,6 +19537,7 @@ declare namespace LocalJSX {
         "globalDuration": number;
     }
     interface SwirlToggleButtonAttributes {
+        "disabled": boolean;
         "identifier": string;
         "label": string;
         "icon": string;
@@ -19540,6 +19545,7 @@ declare namespace LocalJSX {
         "hideLabel": boolean;
     }
     interface SwirlToggleGroupAttributes {
+        "disabled": boolean;
         "elevated": boolean;
         "variant": SwirlToggleGroupVariant;
         "swirlAriaLabel": string;

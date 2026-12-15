@@ -65989,6 +65989,13 @@
           "name": "SwirlToggleButton",
           "attributes": [
             {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "disabled"
+            },
+            {
               "name": "hide-label",
               "type": {
                 "text": "boolean"
@@ -66027,6 +66034,15 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "attribute": "disabled"
+            },
             {
               "kind": "field",
               "name": "hideLabel",
@@ -66104,6 +66120,13 @@
           "name": "SwirlToggleGroup",
           "attributes": [
             {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "disabled"
+            },
+            {
               "name": "elevated",
               "type": {
                 "text": "boolean"
@@ -66139,6 +66162,15 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "attribute": "disabled"
+            },
             {
               "kind": "field",
               "name": "elevated",

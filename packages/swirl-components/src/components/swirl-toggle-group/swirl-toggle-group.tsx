@@ -3,6 +3,7 @@ import {
   Element,
   Event,
   EventEmitter,
+  forceUpdate,
   h,
   Listen,
   Prop,
@@ -20,6 +21,7 @@ export type SwirlToggleGroupVariant = "flat" | "outline" | "translucent";
 export class SwirlToggleGroup {
   @Element() el: HTMLElement;
 
+  @Prop() disabled?: boolean;
   @Prop() elevated?: boolean;
   @Prop() variant?: SwirlToggleGroupVariant = "flat";
   @Prop() swirlAriaLabel?: string;
@@ -37,6 +39,11 @@ export class SwirlToggleGroup {
     }
   }
 
+  @Watch("disabled")
+  watchDisabled(): void {
+    this.toggleButtons.forEach((toggleButton) => forceUpdate(toggleButton));
+  }
+
   @Listen("click")
   onClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
@@ -45,6 +52,11 @@ export class SwirlToggleGroup {
       event.stopPropagation();
 
       const toggleButton = target as HTMLSwirlToggleButtonElement;
+
+      if (this.disabled || toggleButton.disabled) {
+        return;
+      }
+
       this.selectedToggleId = toggleButton.identifier;
     }
   }

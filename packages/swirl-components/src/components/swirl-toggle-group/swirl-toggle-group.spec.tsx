@@ -91,4 +91,84 @@ describe("swirl-toggle-group", () => {
     expect(toggleButtons[1].isPressed).toEqual(false);
     expect(toggleButtons[2].isPressed).toEqual(false);
   });
+
+  it("disables all toggle buttons and ignores clicks", async () => {
+    const page = await newSpecPage({
+      components: [SwirlToggleGroup, SwirlToggleButton],
+      html: `
+        <swirl-toggle-group disabled selected-toggle-id="toggle-2">
+          <swirl-toggle-button identifier="toggle-1" label="Toggle #1"></swirl-toggle-button>
+          <swirl-toggle-button identifier="toggle-2" label="Toggle #2"></swirl-toggle-button>
+        </swirl-toggle-group>`,
+    });
+
+    const slot = page.root.shadowRoot.querySelector("slot");
+    slot.dispatchEvent(new Event("slotchange"));
+
+    await page.waitForChanges();
+
+    const spy = jest.fn();
+    page.root.addEventListener("selectedToggleChange", spy);
+
+    const toggleButtons = Array.from(
+      page.root.querySelectorAll("swirl-toggle-button")
+    );
+
+    toggleButtons.forEach((toggleButton) => {
+      const button = toggleButton.shadowRoot.querySelector("button");
+      expect(button.hasAttribute("disabled")).toBe(true);
+    });
+
+    toggleButtons[0].click();
+
+    await page.waitForChanges();
+
+    expect(spy).not.toHaveBeenCalled();
+    expect(page.root.selectedToggleId).toEqual("toggle-2");
+    expect(toggleButtons[0].isPressed).toEqual(false);
+    expect(toggleButtons[1].isPressed).toEqual(true);
+
+    page.root.disabled = false;
+
+    await page.waitForChanges();
+
+    toggleButtons.forEach((toggleButton) => {
+      const button = toggleButton.shadowRoot.querySelector("button");
+      expect(button.hasAttribute("disabled")).toBe(false);
+    });
+
+    toggleButtons[0].click();
+
+    await page.waitForChanges();
+
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(toggleButtons[0].isPressed).toEqual(true);
+  });
+
+  it("ignores clicks on individually disabled toggle buttons", async () => {
+    const page = await newSpecPage({
+      components: [SwirlToggleGroup, SwirlToggleButton],
+      html: `
+        <swirl-toggle-group selected-toggle-id="toggle-2">
+          <swirl-toggle-button disabled identifier="toggle-1" label="Toggle #1"></swirl-toggle-button>
+          <swirl-toggle-button identifier="toggle-2" label="Toggle #2"></swirl-toggle-button>
+        </swirl-toggle-group>`,
+    });
+
+    const slot = page.root.shadowRoot.querySelector("slot");
+    slot.dispatchEvent(new Event("slotchange"));
+
+    await page.waitForChanges();
+
+    const toggleButtons = Array.from(
+      page.root.querySelectorAll("swirl-toggle-button")
+    );
+
+    toggleButtons[0].click();
+
+    await page.waitForChanges();
+
+    expect(page.root.selectedToggleId).toEqual("toggle-2");
+    expect(toggleButtons[0].isPressed).toEqual(false);
+  });
 });
