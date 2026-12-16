@@ -4,7 +4,7 @@ import type {
   HttpMethods,
   OASDocument,
   PathsObject,
-} from "oas/dist/rmoas.types";
+} from "oas/dist/types";
 import { Endpoint, TaggedEndpointsMap } from "../types";
 
 interface IOASBuilder {

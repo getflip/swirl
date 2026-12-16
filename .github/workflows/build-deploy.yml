@@ -11,7 +11,6 @@ on:
     paths:
       - packages/swirl-components/**/*
     # paths-ignore:
-    #   - apps/swirl-docs/**/*
     #   - packages/swirl-icons/dart/lib/fonts/flip-legacy-icons.ttf
     #   - packages/swirl-icons/dart/lib/fonts/swirl-icons.ttf
     #   - packages/swirl-tokens/dart/lib/styles.dark.dart
@@ -30,7 +29,7 @@ jobs:
           submodules: true
       - run: corepack enable
       - run: yarn install --mode=skip-build
-      - run: yarn turbo run build --filter=!swirl-docs
+      - run: yarn turbo run build
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1

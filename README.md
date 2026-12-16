@@ -16,7 +16,6 @@
     - [swirl-components-react](#swirl-components-react)
     - [bridge](#bridge)
     - [error-code-generator](#error-code-generator)
-    - [swirl-docs](#swirl-docs)
   - [Getting started](#getting-started)
     - [Install dependencies and build workspaces](#install-dependencies-and-build-workspaces)
     - [Run a command using Turbo](#run-a-command-using-turbo)
@@ -25,7 +24,7 @@
 
 ## About this repo
 
-The Flip/swirl repository is a monorepo made up of NPM packages and websites.
+The Flip/swirl repository is a monorepo made up of NPM packages.
 
 ```sh
 packages/
@@ -36,12 +35,11 @@ packages/
 ├── swirl-components-react      # React component wrappers of our Web Components
 ├── bridge                      # JS bridge to enable communication between our Web and native apps
 ├── error-code-generator        # Used to provide consistent error handling across our apps
-apps/
-├── swirl-docs                  # Documentation website for Swirl and our public APIs (getflip.dev)
 ```
 
 > [!NOTE]
-> Please see the README files inside the package and app directories for more information.
+> Please see the README files inside the package directories for more information.
+> The Swirl documentation is at [developers.getflip.com/docs/swirl](https://developers.getflip.com/docs/swirl).
 
 ### swirl-icons
 
@@ -92,12 +90,6 @@ and seamless communication in these scenarios.
 This package handles mapping server errors from our APIs to appropriate error
 messages for users.
 
-### swirl-docs
-
-Our documentation website provides API specs and Swirl-related information. The
-website is build using Next.js and Tailwind. API documentation is automatically
-generated from our OpenAPI specs.
-
 ## Getting started
 
 You need to have [Node.js](https://nodejs.org/en) installed on your machine (at
@@ -137,7 +129,7 @@ Run commands across all workspaces. This uses
 
 | Command          | Runs                              |
 | ---------------- | --------------------------------- |
-| `yarn dev`       | Start dev environment (Storybook, Next.js website project) |
+| `yarn dev`       | Start dev environment (Storybook) |
 | `yarn changeset` | Adds a new changelog entry        |
 | `yarn lint`      | Lints all workspaces              |
 | `yarn test`      | Tests all workspaces              |
@@ -146,8 +138,8 @@ Run commands across all workspaces. This uses
 
 ### Run commands directly
 
-You can also change to a specific package or app directory and run commands
-using `yarn`. E.g.
+You can also change to a specific package directory and run commands using
+`yarn`. E.g.
 
 ```sh
 cd packages/swirl-components

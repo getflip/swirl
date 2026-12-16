@@ -15,16 +15,14 @@
     "./packages/swirl-components-react",
     "./packages/swirl-icons",
     "./packages/swirl-tokens",
-    "./packages/error-code-generator",
-    "./apps/swirl-docs"
+    "./packages/error-code-generator"
   ],
   "private": true,
   "packageManager": "yarn@4.18.1+sha512.b2e1e7524f654f2749d32b4ebcb4622473cb5bcbc485df2007e12a154e50162a4d795526768bc5f5b8f81717bfd79deb2472813d86fb5ae2eb551fa9c872b08f",
   "scripts": {
     "build": "turbo run build",
     "build:packages": "turbo run build --filter='./packages/*'",
-    "dev": "turbo run dev --parallel --filter='!@getflip/error-code-generator' --filter='!@getflip/swirl-components-angular' --filter='!@getflip/swirl-components-react' --filter='!swirl-docs'",
-    "dev:docs": "turbo run dev --filter='swirl-docs'",
+    "dev": "turbo run dev --parallel --filter='!@getflip/error-code-generator' --filter='!@getflip/swirl-components-angular' --filter='!@getflip/swirl-components-react'",
     "lint": "turbo run lint",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",

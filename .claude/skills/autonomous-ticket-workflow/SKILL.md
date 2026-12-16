@@ -21,8 +21,7 @@ judgement call in the final summary.
 The Cursor Cloud environment is configured in the Cursor dashboard. Its install
 step runs `yarn` and `yarn build --filter=@getflip/swirl-tokens`. If
 `packages/swirl-tokens/dist/` is missing, run that build yourself before any
-Stencil command. `swirl-components` needs no secrets. `swirl-docs` tests need
-GitLab secrets — skip them and say so.
+Stencil command. `swirl-components` needs no secrets.
 
 ## Before implementation
 
