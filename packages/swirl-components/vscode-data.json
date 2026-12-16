@@ -27699,6 +27699,10 @@
       },
       "attributes": [
         {
+          "name": "disabled",
+          "description": ""
+        },
+        {
           "name": "hide-label",
           "description": ""
         },
@@ -27727,6 +27731,10 @@
         "value": ""
       },
       "attributes": [
+        {
+          "name": "disabled",
+          "description": ""
+        },
         {
           "name": "elevated",
           "description": ""

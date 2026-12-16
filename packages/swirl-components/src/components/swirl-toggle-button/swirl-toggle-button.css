@@ -23,11 +23,11 @@
   text-decoration: none;
   cursor: pointer;
 
-  &:hover {
+  &:hover:where(:not(:disabled):not(.button--disabled)) {
     background-color: var(--s-state-hovered);
   }
 
-  &:active {
+  &:active:where(:not(:disabled):not(.button--disabled)) {
     background-color: var(--s-state-pressed);
   }
 
@@ -47,6 +47,16 @@
 
     .button__icon {
       color: var(--s-icon-highlight);
+    }
+  }
+
+  &:disabled,
+  &.button--disabled {
+    color: var(--s-text-disabled);
+    cursor: default;
+
+    .button__icon {
+      color: var(--s-icon-disabled);
     }
   }
 

@@ -47,4 +47,23 @@ describe("swirl-toggle-button", () => {
       </swirl-toggle-button>
     `);
   });
+
+  it("can be disabled", async () => {
+    const page = await newSpecPage({
+      components: [SwirlToggleButton],
+      html: `<swirl-toggle-button disabled label="Label" identifier="identifier"></swirl-toggle-button>`,
+    });
+
+    const button =
+      page.root.shadowRoot.querySelector<HTMLButtonElement>("button");
+
+    expect(button.hasAttribute("disabled")).toBe(true);
+    expect(button.classList.contains("button--disabled")).toBe(true);
+
+    button.click();
+
+    await page.waitForChanges();
+
+    expect(page.root.isPressed).toBe(false);
+  });
 });
