@@ -1,5 +1,20 @@
 # @getflip/swirl-components-angular
 
+## 0.549.0
+
+### Minor Changes
+
+- [#1882](https://github.com/getflip/swirl/pull/1882)
+  [`9275fe0c9`](https://github.com/getflip/swirl/commit/9275fe0c937276f730335ad17c2724a8297dba96)
+  Thanks [@brunosantos-flip](https://github.com/brunosantos-flip)! - Add
+  disabled prop to swirl-toggle-group and swirl-toggle-button
+
+### Patch Changes
+
+- Updated dependencies
+  [[`9275fe0c9`](https://github.com/getflip/swirl/commit/9275fe0c937276f730335ad17c2724a8297dba96)]:
+  - @getflip/swirl-components@0.549.0
+
 ## 0.548.0
 
 ### Minor Changes
