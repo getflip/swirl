@@ -138,4 +138,42 @@ describe("swirl-tree-view-item", () => {
       overridingItem.querySelector("swirl-icon")?.getAttribute("glyph")
     ).toBe("folder-open");
   });
+
+  it("cannot be moved via keyboard when drag & drop is disabled", async () => {
+    const page = await newSpecPage({
+      components: [SwirlTreeView, SwirlTreeViewItem],
+      html: `
+        <swirl-tree-view label="Tree">
+          <swirl-tree-view-item item-id="1" label="Item 1"></swirl-tree-view-item>
+          <swirl-tree-view-item item-id="2" label="Item 2"></swirl-tree-view-item>
+        </swirl-tree-view>
+      `,
+    });
+
+    const item = page.root.querySelector(
+      '[item-id="2"]'
+    ) as HTMLSwirlTreeViewItemElement;
+    const link = item.querySelector(".tree-view-item__link");
+    const startKeyboardMoveSpy = jest.fn();
+
+    item.addEventListener("startKeyboardMove", startKeyboardMoveSpy);
+
+    const spaceEvent = new KeyboardEvent("keydown", {
+      bubbles: true,
+      cancelable: true,
+      code: "Space",
+    });
+
+    link.dispatchEvent(spaceEvent);
+    link.dispatchEvent(
+      new KeyboardEvent("keydown", { bubbles: true, code: "ArrowUp" })
+    );
+    await page.waitForChanges();
+
+    expect(spaceEvent.defaultPrevented).toBe(false);
+    expect(startKeyboardMoveSpy).not.toHaveBeenCalled();
+    expect(item.previousElementSibling).toBe(
+      page.root.querySelector('[item-id="1"]')
+    );
+  });
 });
