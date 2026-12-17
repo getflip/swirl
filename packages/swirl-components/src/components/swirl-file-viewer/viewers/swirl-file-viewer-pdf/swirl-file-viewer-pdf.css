@@ -75,7 +75,16 @@
   margin-left: auto;
 }
 
+/* pdf.js only sets custom properties on the text layer and its spans. The
+   rules that turn them into sizes are ported from pdfjs-dist/web/pdf_viewer.css,
+   which we don't load. */
 .file-viewer-pdf__text-container {
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+
   position: absolute;
   overflow: hidden;
   line-height: 1;
@@ -85,18 +94,40 @@
   text-size-adjust: none;
   forced-color-adjust: none;
 
-  & > * {
+  & :is(span, br) {
     position: absolute;
     color: transparent;
     white-space: pre;
     cursor: text;
     transform-origin: 0% 0%;
+  }
 
-    &.markedContent {
-      top: 0;
-      height: 0;
-    }
+  & > :not(.markedContent),
+  & .markedContent span:not(.markedContent) {
+    --font-height: 0;
+    --scale-x: 1;
+    --rotate: 0deg;
 
+    font-size: calc(var(--text-scale-factor) * var(--font-height));
+    transform: rotate(var(--rotate)) scaleX(var(--scale-x))
+      scale(var(--min-font-size-inv));
+  }
+
+  & .markedContent {
+    display: contents;
+  }
+
+  /* Without an explicit color, browsers paint selected text in the highlight
+     text color, which reveals the text layer on top of the canvas. Styling
+     ::selection drops the default highlight, so the background must be set
+     too. It stays translucent to keep the canvas text visible beneath. */
+  & ::selection {
+    background: rgba(0, 0, 255, 0.25);
+    background: color-mix(in srgb, AccentColor, transparent 50%);
+    color: transparent;
+  }
+
+  & > * {
     &.highlight {
       margin: -1px;
       padding: 1px;
@@ -158,6 +189,9 @@
 }
 
 .file-viewer-pdf__annotation-container {
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+
   position: absolute;
   overflow: hidden;
   inset: 0;

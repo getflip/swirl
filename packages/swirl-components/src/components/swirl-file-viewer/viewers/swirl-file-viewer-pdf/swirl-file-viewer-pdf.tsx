@@ -38,6 +38,8 @@ export type SwirlFileViewerPdfZoom = number | "auto";
 
 export type SwirlFileViewerPdfViewMode = "single" | "side-by-side";
 
+type PdfLinkService = Parameters<AnnotationLayer["render"]>[0]["linkService"];
+
 @Component({
   shadow: true,
   styleUrl: "swirl-file-viewer-pdf.css",
@@ -86,7 +88,7 @@ export class SwirlFileViewerPdf {
   }
 
   disconnectedCallback() {
-    this.doc?.destroy();
+    this.doc?.loadingTask.destroy();
   }
 
   @Listen("resize", { target: "window" })
@@ -142,7 +144,7 @@ export class SwirlFileViewerPdf {
 
         return page
           .render({
-            canvasContext: canvas.getContext("2d"),
+            canvas,
             viewport: page.getViewport({ scale: scale }),
           })
           .promise.then(function () {
@@ -202,12 +204,10 @@ export class SwirlFileViewerPdf {
 
     try {
       if (Boolean(this.doc)) {
-        this.doc.destroy();
+        this.doc.loadingTask.destroy();
       }
 
-      // Don't remove the isEvalSupported property. https://github.com/advisories/GHSA-wgrm-67xf-hhpq
       this.doc = await getDocument({
-        isEvalSupported: false,
         url: this.file,
         wasmUrl: this.wasmUrl,
       }).promise;
@@ -292,13 +292,12 @@ export class SwirlFileViewerPdf {
     const transform = [outputScale, 0, 0, outputScale, 0, 0];
 
     const viewport = page.getViewport({ scale });
-    const context = canvas.getContext("2d");
 
     canvas.height = Math.floor(viewport.height * outputScale);
     canvas.width = Math.floor(viewport.width * outputScale);
 
     const renderContext = {
-      canvasContext: context,
+      canvas,
       transform,
       viewport: viewport,
     };
@@ -415,6 +414,8 @@ export class SwirlFileViewerPdf {
       return;
     }
 
+    const linkService = this.getLinkService();
+
     const annotationLayer = new AnnotationLayer({
       div: container,
       page,
@@ -422,6 +423,9 @@ export class SwirlFileViewerPdf {
       accessibilityManager: null,
       annotationCanvasMap: null,
       annotationEditorUIManager: null,
+      annotationStorage: null,
+      commentManager: null,
+      linkService,
       structTreeLayer: null,
     });
 
@@ -430,44 +434,50 @@ export class SwirlFileViewerPdf {
       div: container,
       page,
       viewport,
-      linkService: {
-        externalLinkEnabled: true,
-        pagesCount: this.doc?.numPages ?? 0,
-        page: 0,
-        rotation: 0,
-        isInPresentationMode: false,
-        getDestinationHash: () => "#",
-        getAnchorUrl: () => "#",
-        setHash: () => {},
-        executeNamedAction: () => {},
-        executeSetOCGState: () => {},
-        addLinkAttributes: (link: HTMLAnchorElement, url: string) => {
-          link.href = url;
-          link.rel = "noopener noreferrer nofollow";
-          link.target = "_blank";
-        },
-        goToDestination: async (dest: string | any[]) => {
-          const explicitDest =
-            typeof dest === "string"
-              ? await this.doc.getDestination(dest)
-              : dest;
-
-          if (!explicitDest) {
-            return;
-          }
-
-          const pageIndex = await this.doc.getPageIndex(explicitDest[0]);
-
-          this.scrollToPage(pageIndex + 1);
-        },
-        goToPage: (val: number | string) => {
-          const pageNumber = typeof val === "string" ? parseInt(val, 10) : val;
-
-          this.scrollToPage(pageNumber);
-        },
-      },
+      linkService,
       renderForms: false,
     });
+  }
+
+  // A stub with only the members the annotation layer calls. The full
+  // PDFLinkService class lives in pdf.js's viewer bundle, which we don't load.
+  private getLinkService(): PdfLinkService {
+    const linkService = {
+      externalLinkEnabled: true,
+      pagesCount: this.doc?.numPages ?? 0,
+      page: 0,
+      rotation: 0,
+      isInPresentationMode: false,
+      getDestinationHash: () => "#",
+      getAnchorUrl: () => "#",
+      setHash: () => {},
+      executeNamedAction: () => {},
+      executeSetOCGState: () => {},
+      addLinkAttributes: (link: HTMLAnchorElement, url: string) => {
+        link.href = url;
+        link.rel = "noopener noreferrer nofollow";
+        link.target = "_blank";
+      },
+      goToDestination: async (dest: string | any[]) => {
+        const explicitDest =
+          typeof dest === "string" ? await this.doc.getDestination(dest) : dest;
+
+        if (!explicitDest) {
+          return;
+        }
+
+        const pageIndex = await this.doc.getPageIndex(explicitDest[0]);
+
+        this.scrollToPage(pageIndex + 1);
+      },
+      goToPage: (val: number | string) => {
+        const pageNumber = typeof val === "string" ? parseInt(val, 10) : val;
+
+        this.scrollToPage(pageNumber);
+      },
+    };
+
+    return linkService as unknown as PdfLinkService;
   }
 
   private scrollToPage(pageNumber: number) {
@@ -722,9 +732,8 @@ export class SwirlFileViewerPdf {
           ref={(el) => (this.scrollContainer = el)}
         >
           {this.pages.map((page) => {
-            const viewport = page.getViewport({
-              scale: this.getScale(page),
-            });
+            const scale = this.getScale(page);
+            const viewport = page.getViewport({ scale });
 
             const height = viewport.height;
             const width = viewport.width;
@@ -746,6 +755,7 @@ export class SwirlFileViewerPdf {
                 key={page.pageNumber}
                 role="region"
                 style={{
+                  "--total-scale-factor": String(scale),
                   width: `${width}px`,
                   height: `${height}px`,
                 }}
