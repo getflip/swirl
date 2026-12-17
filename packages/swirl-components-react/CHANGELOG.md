@@ -1,5 +1,18 @@
 # @getflip/swirl-components-react
 
+## 0.549.1
+
+### Patch Changes
+
+- [#1884](https://github.com/getflip/swirl/pull/1884)
+  [`5d491a285`](https://github.com/getflip/swirl/commit/5d491a28519d6c1318cda0470489ae7981355342)
+  Thanks [@Sqrrl](https://github.com/Sqrrl)! - Upgrade pdfjs-dist to 6.4.299 to
+  fix security vulnerabilities. Apps that serve the PDF worker and wasm files
+  themselves must deploy the new files from `dist/components/assets/pdfjs`.
+- Updated dependencies
+  [[`5d491a285`](https://github.com/getflip/swirl/commit/5d491a28519d6c1318cda0470489ae7981355342)]:
+  - @getflip/swirl-components@0.549.1
+
 ## 0.549.0
 
 ### Minor Changes
