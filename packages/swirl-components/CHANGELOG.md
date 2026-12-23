@@ -1,5 +1,14 @@
 # @getflip/swirl-components
 
+## 0.549.2
+
+### Patch Changes
+
+- [#1889](https://github.com/getflip/swirl/pull/1889)
+  [`e0976ddac`](https://github.com/getflip/swirl/commit/e0976ddacf76694b14d278fad6960ab065da99d0)
+  Thanks [@brunosantos-flip](https://github.com/brunosantos-flip)! - Prevent
+  keyboard reordering of swirl-tree-view-item when drag & drop is disabled
+
 ## 0.549.1
 
 ### Patch Changes
