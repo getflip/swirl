@@ -319,7 +319,7 @@ export class SwirlTreeViewItem {
   }
 
   private startKeyboardMove() {
-    if (this.disableDrag) {
+    if (!this.enableDragDrop || this.disableDrag) {
       return;
     }
 
@@ -450,6 +450,10 @@ export class SwirlTreeViewItem {
   };
 
   private onKeyDown = (event: KeyboardEvent) => {
+    if (!this.enableDragDrop) {
+      return;
+    }
+
     if (event.code === "Space") {
       event.preventDefault();
       this.toggleKeyboardMove();
